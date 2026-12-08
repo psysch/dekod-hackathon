@@ -7,7 +7,7 @@ Hackathon by SUMIT 2026, izazov **S2 · Digitalni studentski novčanik**. Tim: J
 ```bash
 npm run setup
 npm run dev        # http://localhost:5173  (API na :4510)
-npm test           # 14 testova backenda
+npm test           # 17 testova backenda
 npm start          # produkcija: sve na http://localhost:4510
 ```
 
@@ -21,7 +21,7 @@ npm start          # produkcija: sve na http://localhost:4510
 
 ## Dokumenti
 - [docs/TIM_START.md](docs/TIM_START.md): **tim počinje ovdje** (preuzmi, pokreni, kako radimo)
-- [docs/ARHITEKTURA.md](docs/ARHITEKTURA.md): kako sve radi, od baze do gumba (**počni ovdje**)
+- [docs/ARHITEKTURA.md](docs/ARHITEKTURA.md): kako sve radi, od baze do gumba
 - [docs/ZA_MAKIJA_PREGLED.md](docs/ZA_MAKIJA_PREGLED.md): 23 popravljena buga i kako se testira
 - [docs/APP_STORE_I_GOOGLE_PLAY.md](docs/APP_STORE_I_GOOGLE_PLAY.md): objašnjenje za tim (iPhone i Android)
 - [docs/DAN_HACKATHONA.md](docs/DAN_HACKATHONA.md): raspored 9.12. od 8 do 22 h
