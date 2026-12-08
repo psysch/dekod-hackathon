@@ -1,0 +1,10 @@
+*.log
+.DS_Store
+.env
+data/
+desktop/node_modules/
+desktop/release/
+node_modules/
+server/data/
+web/dist/
+.env.produkcija

@@ -1,0 +1,11 @@
+{
+  "appId": "ba.sum.mojsum",
+  "appName": "Moj SUM",
+  "webDir": "dist",
+  "ios": { "contentInset": "never", "backgroundColor": "#f5f4f0", "limitsNavigationsToAppBoundDomains": false },
+  "android": { "allowMixedContent": false, "backgroundColor": "#f5f4f0" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1500, "launchAutoHide": false, "backgroundColor": "#004379", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#004379" }
+  }
+}

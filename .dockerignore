@@ -1,0 +1,10 @@
+node_modules
+web/node_modules
+web/dist
+web/android
+web/ios
+desktop
+server/data
+.env
+.git
+*.log

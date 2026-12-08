@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moj SUM · Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4f0;--card:#fff;--ink:#0d1520;--ink2:#3d4756;--ink3:#7a8494;--line:#e7e5df;--navy:#004379;--navy9:#002747;--navy1:#dfeaf5;--red:#e4232b;--ok:#0f8a5f;--oks:#e3f4ec;--bad:#c8202a;--bads:#fde7e8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.s{position:absolute;width:1600px;height:900px;padding:96px 120px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.s.on{opacity:1;pointer-events:auto}
+.s.dark{background:var(--navy9);color:#fff}
+.k{font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:28px}
+.dark .k{color:#9fc2e3}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.025em;margin:0}
+h1{font-size:132px;line-height:.95}
+h2{font-size:84px;line-height:1.0;margin-bottom:34px}
+em{font-style:italic;color:var(--navy)}
+.dark em{color:#9fc2e3}
+p.l{font-size:31px;line-height:1.4;color:var(--ink2);max-width:1150px;margin:0}
+.dark p.l{color:rgba(255,255,255,.72)}
+.g{display:grid;gap:24px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.dark .c{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.c h3{font-size:29px;margin:0 0 10px;letter-spacing:-.015em;font-weight:600}
+.c p{font-size:20.5px;line-height:1.45;color:var(--ink3);margin:0}
+.dark .c p{color:rgba(255,255,255,.6)}
+.n{font-family:Newsreader,serif;font-size:72px;line-height:1;color:var(--navy)}
+.mark{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.sq{display:inline-block;width:.6em;height:.6em;background:var(--red)}
+.tag{display:inline-flex;font-size:19px;padding:8px 16px;border-radius:999px;margin:5px 6px 0 0;background:var(--oks);color:var(--ok);font-weight:500}
+.tag.off{background:rgba(13,21,32,.05);color:var(--ink3);text-decoration:line-through}
+table{border-collapse:collapse;width:100%;font-size:25px}
+td{padding:20px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--ink3);width:40%}
+td b{color:var(--ok);font-weight:600}
+.cmp td{font-size:22px} .cmp td:first-child{width:28%}
+.cmp th{font-size:16px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);text-align:left;padding:0 14px 12px;font-weight:500}
+.cmp .us{background:#eff5fa}
+.ph{color:#b45309}
+.big{font-family:Newsreader,serif;font-size:220px;line-height:.85;color:var(--navy)}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--navy);transition:width .4s}
+.cnt{position:fixed;right:24px;bottom:16px;font:13px "Geist Mono",monospace;color:var(--ink3)}
+.hint{position:fixed;left:24px;bottom:16px;font:13px Geist;color:var(--ink3)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--red);display:inline-block;animation:b 1.2s infinite}
+@keyframes b{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="s dark">
+  <div class="mark" style="position:absolute;top:80px;left:120px"><svg width="44" height="44" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M146 392V170l110 132 110-132v222" fill="none" stroke="#004379" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/><rect x="352" y="84" width="76" height="76" fill="#e4232b"/></svg> Moj SUM <span style="opacity:.5;font-weight:400;font-size:20px;margin-left:10px">tim Dekod</span></div>
+  <div class="k">Hackathon by SUMIT 2026 · izazov S2 · Digitalni studentski novčanik</div>
+  <h1>Cijeli studij.<br><em>U džepu.</em></h1>
+  <p class="l" style="margin-top:40px">Jedna aplikacija za 7.311 studenata Sveučilišta u Mostaru. Iskaznica, raspored, ispiti, menza i vodič za brucoše, a dijeliš samo ono što je nužno.</p>
+</section>
+
+<section class="s">
+  <div class="k">Ponedjeljak, 8:47, Kampus Rodoč</div>
+  <h2>Brucoš ima <em>pet lozinki</em>, dvije kartice<br>i ne zna gdje mu je predavanje.</h2>
+  <p class="l">eduID, ISS, Studomat, SUMARUM, e-mail. Raspored u PDF-u, obavijesti na pet mjesta, a za studentski popust daje kopiju osobne.</p>
+</section>
+
+<section class="s">
+  <div class="k">Problem</div>
+  <h2>Sve postoji. Ništa nije <em>na jednom mjestu</em>.</h2>
+  <div class="g g3">
+    <div class="c"><div class="n">5</div><h3>sustava, 5 prijava</h3><p>eduID, Informacijski sustav, Studomat, SUMARUM, iskaznica. Svaki svoj ekran i svoja logika.</p></div>
+    <div class="c"><div class="n">11</div><h3>podataka za jedan ručak</h3><p>Kartica pokazuje tko si. Menzi treba samo "aktivan student, ima subvenciju".</p></div>
+    <div class="c"><div class="n">0</div><h3>vodiča za prvi tjedan</h3><p>Savjeti starijih kolega žive u Discordu i hodnicima. Brucoš ih nađe kad je kasno.</p></div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="k">Rješenje</div>
+  <h2 style="font-size:96px"><em>Moj SUM</em> je studentska super-aplikacija<br>s iskaznicom koja dijeli samo nužno.</h2>
+  <p class="l">Jedna prijava preko eduID-a. Sve sveučilišne usluge u jednom džepu. Svaki podatak se provjerava bez poziva referadi.</p>
+</section>
+
+<section class="s">
+  <div class="k">Što je u aplikaciji</div>
+  <div class="g g4">
+    <div class="c"><h3>Danas</h3><p>Sljedeće predavanje i dvorana, odbrojavanje do kolokvija, menza danas, obavijesti.</p></div>
+    <div class="c"><h3>Studij</h3><p>Raspored po danima, prijava i odjava ispita, ocjene i ECTS napredak.</p></div>
+    <div class="c"><h3>Iskaznica</h3><p>Menza, knjižnica, popusti, događaji, 18+. QR koji vrijedi 2 minute.</p></div>
+    <div class="c"><h3>Kampus</h3><p>Tjedni jelovnik, mjesta i karta, kalendar godine, popusti partnera.</p></div>
+    <div class="c"><h3>Vodič</h3><p>Survival guide za brucoše: prvi tjedan, učenje, život, pomoć. Checklist.</p></div>
+    <div class="c"><h3>Skener</h3><p>Blagajna menze i partneri skeniraju QR mobitelom. Zeleno ili crveno za pola sekunde.</p></div>
+    <div class="c"><h3>Referada</h3><p>Statistike uživo, opoziv izgubljene iskaznice, obavijest svim studentima jednim klikom.</p></div>
+    <div class="c"><h3>Instalira se</h3><p>Radi kao aplikacija na iPhoneu i Androidu (PWA), bez App Storea.</p></div>
+  </div>
+</section>
+
+<section class="s" style="align-items:center;text-align:center">
+  <div class="k">Demo</div>
+  <div style="display:flex;align-items:center;gap:26px;font-size:150px;font-weight:700;letter-spacing:-.05em"><span class="dot" style="width:44px;height:44px"></span>UŽIVO</div>
+  <p class="l" style="margin-top:30px">Prijava → aktivacija licem → menza → zeleno na blagajni i obavijest na mobitelu → opoziv → crveno</p>
+</section>
+
+<section class="s">
+  <div class="k">Samo nužni podaci</div>
+  <h2>Svatko vidi samo <em>ono što mu treba.</em></h2>
+  <div class="g g2">
+    <div class="c"><h3>Menza (subvencionirani ručak)</h3><p style="margin-bottom:14px">Treba znati samo smiješ li jesti po studentskoj cijeni.</p><span class="tag">Aktivan student</span><span class="tag">Pravo na subvenciju</span><br><span class="tag off">Ime</span><span class="tag off">JMBAG</span><span class="tag off">Datum rođenja</span><span class="tag off">Fakultet</span></div>
+    <div class="c"><h3>Kino (studentski popust)</h3><p style="margin-bottom:14px">Treba znati samo jesi li student i imaš li manje od 26 godina.</p><span class="tag">Aktivan student</span><span class="tag">Mlađi od 26: DA</span><br><span class="tag off">Datum rođenja</span><span class="tag off">Ime</span><span class="tag off">Prezime</span><span class="tag off">Studij</span></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">SUM već ima digitalnu iskaznicu. Zašto mi?</div>
+  <table class="cmp">
+    <tr><th></th><th>Današnja iskaznica (NFC/QR)</th><th class="us">Moj SUM</th></tr>
+    <tr><td>Što vidi menza</td><td>tko si</td><td class="us"><b>samo "aktivan, ima subvenciju"</b></td></tr>
+    <tr><td>Screenshot QR-a</td><td>može proći</td><td class="us"><b>ne prolazi, vezano za mobitel</b></td></tr>
+    <tr><td>Partner provjerava</td><td>vjeruje kartici</td><td class="us"><b>potpis sveučilišta, za 12 ms</b></td></tr>
+    <tr><td>Izgubljen mobitel</td><td>nova kartica</td><td class="us"><b>opoziv u sekundi, javni zapis</b></td></tr>
+    <tr><td>Raspored, ispiti, menza, vodič</td><td>razni sustavi</td><td class="us"><b>jedna aplikacija</b></td></tr>
+  </table>
+</section>
+
+<section class="s dark">
+  <div class="k">Zašto Web3</div>
+  <h2>Jer je u igri <em>više strana koje si ne vjeruju.</em></h2>
+  <div class="g g3">
+    <div class="c"><h3>Provjera bez posrednika</h3><p>Menza, knjižnica, kino i druga sveučilišta provjeravaju potpis sami. Nitko ne zove referadu.</p></div>
+    <div class="c"><h3>Javni, nepromjenjiv registar</h3><p>Ključ sveučilišta i popis opozvanih. Promjena starog zapisa ruši lanac, i to se vidi.</p></div>
+    <div class="c"><h3>Nula osobnih podataka</h3><p>Na lancu su samo hashevi. GDPR minimizacija ugrađena u dizajn.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Sigurnost · testirano, 14 automatskih testova</div>
+  <h2>Pokušali smo ga probiti.</h2>
+  <table>
+    <tr><td>Screenshot tuđe iskaznice</td><td><b>Odbijeno</b>: potpis ključem vlasnikovog mobitela</td></tr>
+    <tr><td>Isti QR drugi put</td><td><b>Odbijeno</b>: kod je jednokratan, vrijedi 2 minute</td></tr>
+    <tr><td>"Ipak imam subvenciju"</td><td><b>Odbijeno</b>: hash ne odgovara potpisu sveučilišta</td></tr>
+    <tr><td>Kod iz menze pokazan u kinu</td><td><b>Odbijeno</b>: kriva svrha</td></tr>
+    <tr><td>Izgubljen mobitel</td><td><b>Odbijeno</b>: referada opozove, zapis je na lancu</td></tr>
+  </table>
+</section>
+
+<section class="s">
+  <div class="k">Nismo izmislili kotač</div>
+  <h2>Isti model kao <em>EU digitalni novčanik.</em></h2>
+  <div class="g g4">
+    <div class="c"><h3>EUDI Wallet</h3><p>eIDAS 2.0: izdavatelj, nositelj, provjeritelj.</p></div>
+    <div class="c"><h3>SD-JWT</h3><p>Standard za otkrivanje samo dijela podataka.</p></div>
+    <div class="c"><h3>EBSI</h3><p>Europska blockchain infrastruktura za diplome.</p></div>
+    <div class="c"><h3>eduID</h3><p>Ista prijava koju studenti SUM-a već imaju.</p></div>
+  </div>
+  <p class="l" style="margin-top:34px">Studo pokriva 400+ njemačkih sveučilišta kao super-aplikacija. Američka sveučilišta stavljaju iskaznicu u Apple Wallet. Mi spajamo oboje, s privatnošću po EU modelu.</p>
+</section>
+
+<section class="s">
+  <div class="k">Put do produkcije</div>
+  <div class="g g3">
+    <div class="c"><div class="n">1</div><h3>Pilot · ljetni semestar</h3><p>FSRE, menza i knjižnica. eduID prijava, ISS za raspored i ispite.</p></div>
+    <div class="c"><div class="n">2</div><h3>Cijeli SUM</h3><p>14 sastavnica, partneri u Mostaru, prijevoz, Studentski centar.</p></div>
+    <div class="c"><div class="n">3</div><h3>EUPeace i Erasmus</h3><p>Ista iskaznica nosi ispite i ECTS (S1). Dokaz stranom sveučilištu u minuti.</p></div>
+  </div>
+  <p class="l" style="margin-top:34px">Studentu besplatno. Sveučilište plaća godišnju licencu, a partneri koji daju popust ne plaćaju ništa.</p>
+</section>
+
+<section class="s">
+  <div class="k">Model · licenca za sveučilište</div>
+  <h2>Manje od <em>cijene jedne kave</em> po studentu mjesečno.</h2>
+  <div class="g g3">
+    <div class="c"><div class="n">0 KM</div><h3>Pilot · 1 semestar</h3><p>FSRE, menza i knjižnica. Mjerimo korištenje i vrijeme na blagajni.</p></div>
+    <div class="c"><div class="n">4 KM</div><h3>po studentu godišnje</h3><p>7.311 studenata ≈ 29.000 KM godišnje. Uključuje održavanje, sigurnost i nove module.</p></div>
+    <div class="c"><div class="n">1×</div><h3>Integracija</h3><p>Spajanje na eduID, ISS i Studomat kao jednokratni projekt. Može se financirati iz EU projekata (W3IH, Erasmus+).</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Tim</div>
+  <h2>Tim <em>Dekod</em></h2>
+  <div class="g" style="grid-template-columns:repeat(5,1fr)">
+    <div class="c"><h3>Jure</h3><p>Glavni inženjer · sigurnost</p></div>
+    <div class="c"><h3>Slavica</h3><p>Dizajn · pitch</p></div>
+    <div class="c"><h3>Ante</h3><p>Frontend · dizajn</p></div>
+    <div class="c"><h3>Maki</h3><p>Backend</p></div>
+    <div class="c"><h3>Boša</h3><p>Backend</p></div>
+  </div>
+</section>
+
+<section class="s dark">
+  <h1 style="font-size:116px">Moj SUM.<br>Nula lozinki.<br><em>Samo nužno.</em></h1>
+  <p class="l" style="margin-top:44px">Tražimo: pilot s FSRE-om, menzom i knjižnicom u ljetnom semestru 2027.</p>
+</section>
+
+</div>
+<div class="bar" id="bar"></div><div class="cnt" id="cnt"></div><div class="hint">← → · F cijeli ekran</div>
+<script>
+const S=[...document.querySelectorAll('.s')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);S.forEach(s=>s.style.transform=`scale(${k})`)}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));bar.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));addEventListener('resize',fit);fit();go(i);
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+// SUM AI — pomoćnik u aplikaciji Moj SUM. Odgovara na pitanja o Dekodu i studiju na SUM-u.
+// S ključem (ANTHROPIC_API_KEY) koristi Claude i šalje odgovor u dijelovima (stream).
+// Bez ključa odgovara iz ugrađene baze pitanja, da demo radi i offline.
+const Anthropic = require('@anthropic-ai/sdk');
+const SUM = require('./content/sum');
+
+const MODEL = process.env.DEKOD_AI_MODEL || 'claude-opus-5-5';
+const hasKey = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+let client = null;
+const getClient = () => (client ||= new (Anthropic.default || Anthropic)());
+
+// Stalni dio uputa (isti za sve studente → ide u prompt cache)
+const KNOWLEDGE = `Ti si SUM AI, pomoćnik u aplikaciji Moj SUM za studente Sveučilišta u Mostaru (SUM).
+Odgovaraš na hrvatskom, kratko i jasno (najviše 5 rečenica ili kratki popis koraka). Obraćaš se studentu s "ti".
+Ako nešto ne znaš ili nije u podacima ispod, reci to i uputi studenta na referadu svoje sastavnice ili SUMIT (IT podrška). Nikad ne izmišljaj datume, cijene, imena ni pravila.
+Ne tražiš i ne primaš lozinke, PIN-ove ni kodove za prijavu.
+
+KAKO SE KORISTI APLIKACIJA MOJ SUM
+- Danas: sljedeće predavanje i dvorana, raspored za danas, menza danas s preostalim obrocima, odbrojavanje do sljedećeg ispita, obavijesti, knjige za vratiti.
+- Studij: Raspored (po danima), Ispiti (gumb Prijavi/Odjavi, prijave se zatvaraju 5 dana prije ispita), Ocjene (ECTS napredak i prosjek).
+- Iskaznica: digitalna studentska iskaznica potpisana od Sveučilišta. "Pokaži za" → odabereš svrhu (Menza, Knjižnica, Popust, Događaj, 18+) → vidiš što se dijeli, a što ostaje skriveno → "Podijeli licem" → pokažeš QR kod ili 6-znamenkasti kod blagajni. Kod vrijedi 2 minute i koristi se jednom.
+- Što se dijeli: Menza vidi samo "aktivan student" i "pravo na subvenciju". Knjižnica vidi ime, prezime, JMBAG i status. Popust kod partnera (npr. kino) vidi samo "aktivan student" i "mlađi od 26". Ulaz 18+ vidi samo "stariji od 18". Datum rođenja se nikad ne dijeli.
+- Kampus: tjedni jelovnik menze, mjesta s kartom, sveučilišni sustavi (eduID, Informacijski sustav, Studomat, SUMARUM), akademski kalendar, događaji, studentski popusti, sve obavijesti.
+- Vodič: checklist za brucoše (prvi tjedan, učenje i ispiti, život na kampusu, pomoć).
+- Postavke: izgled (Sustav, Svijetlo, Tamno), instalacija aplikacije, obavijesti, odjava. Do Postavki se dolazi dodirom na svoju sliku (inicijale) gore desno, ili preko izbornika na računalu.
+- Instalacija: iPhone (Safari) → Dijeli → Dodaj na početni zaslon. Android (Chrome) → izbornik ⋮ → Instaliraj aplikaciju. Računalo (Chrome/Edge) → ikona za instalaciju u adresnoj traci.
+- Izgubljen ili novi mobitel: referada opozove staru iskaznicu, a na novom mobitelu se prijaviš i aktiviraš je ponovno. Stara odmah prestaje vrijediti.
+- Sigurnost: iskaznica je vezana za tajni ključ mobitela, pa screenshot ne prolazi. Na javnom zapisu (lancu) nema osobnih podataka.
+
+SVEUČILIŠTE U MOSTARU
+- Sastavnice: ${SUM.FACULTIES.map((f) => `${f.naziv} (${f.kratica}, ${f.lokacija})`).join('; ')}.
+- Akademska godina 2026./27.: ${SUM.CALENDAR.map((c) => `${c.naziv}: ${c.od} do ${c.do}`).join('; ')}.
+- Sustavi: ${SUM.SYSTEMS.map((s) => `${s.naziv} (${s.url}): ${s.opis}`).join('; ')}.
+- Mjesta: ${SUM.PLACES.map((p) => `${p.naziv}: ${p.adresa}${p.opis ? ' — ' + p.opis : ''}${p.radnoVrijeme ? ', radno vrijeme ' + p.radnoVrijeme : ''}`).join('; ')}.
+- eduID: preuzima se na eduid.sum.ba; u roku od 48 sati promijeni lozinku i učitaj fotografiju. Studentski e-mail je ime.prezime@sastavnica.sum.ba.
+- Vodič za brucoše: ${SUM.GUIDE.flatMap((g) => g.items.map((i) => `${i.naslov}: ${i.tekst}`)).join(' ')}`;
+
+// ---------- offline odgovori (kad nema ključa) ----------
+const FAQ = [
+  [/menz|ruč|jelovnik|obrok|jest/, 'Za menzu otvori **Iskaznica → Menza → Podijeli licem** i pokaži QR blagajni. Menza vidi samo da si aktivan student s pravom na subvenciju. Jelovnik za cijeli tjedan je u **Kampus → Menza**, a preostale obroke vidiš na ekranu Danas.'],
+  [/prijav.*ispit|ispit.*prijav|odjav|kolokvij|rok/, 'Ispite prijavljuješ u **Studij → Ispiti**: dodirni **Prijavi** pored ispita. Prijave se zatvaraju 5 dana prije ispita. Zimski ispitni rok je od 25.1. do 26.2.2027.'],
+  [/raspored|predavanj|dvoran|sat/, 'Raspored je u **Studij → Raspored** (na mobitelu dan po dan). Sljedeće predavanje s dvoranom i vremenom je uvijek na vrhu ekrana **Danas**.'],
+  [/ocjen|ects|prosjek/, 'Ocjene, prosjek i ECTS napredak su u **Studij → Ocjene**. Podaci dolaze iz Informacijskog sustava (is.sum.ba).'],
+  [/instal|aplikacij|početn|ikon|preuzm/, 'iPhone: u Safariju **Dijeli → Dodaj na početni zaslon**. Android: Chrome izbornik **⋮ → Instaliraj aplikaciju**. Računalo: ikona za instalaciju u adresnoj traci Chromea ili Edgea. Isto je i u **Postavke → Instaliraj Dekod**.'],
+  [/tam|svijetl|tema|izgled|dark|white/, 'Izgled mijenjaš u **Postavke → Izgled**: Sustav, Svijetlo ili Tamno. Do Postavki dođeš dodirom na svoje inicijale gore desno.'],
+  [/izgubi|ukrad|nov.*mobitel|mobitel.*nov/, 'Javi se referadi da opozove iskaznicu. Stara odmah prestaje vrijediti. Na novom mobitelu se prijaviš i dodirneš **Aktiviraj**, i dobiješ novu iskaznicu.'],
+  [/kino|popust|partner/, 'Za popust otvori **Iskaznica → Popust**. Partner vidi samo "aktivan student" i "mlađi od 26", a ne tvoj datum rođenja ni ime. Popis partnera je u **Kampus → Događaji**.'],
+  [/knji[žz]nic|posud|knjig/, 'Za knjižnicu otvori **Iskaznica → Knjižnica**. Knjižnica vidi ime, prezime, JMBAG i status studenta. Posuđene knjige i rok za vraćanje su na ekranu **Danas**. Sveučilišna knjižnica je u Kampusu Rodoč.'],
+  [/eduid|lozink|e-?mail|mail/, 'eduID preuzmi na **eduid.sum.ba** i u roku od 48 sati promijeni lozinku i učitaj fotografiju. Studentski e-mail je ime.prezime@sastavnica.sum.ba. Za zaključan račun javi se SUMIT-u.'],
+  [/erasmus|inozemstv|razmjen/, 'Erasmus+ vodi Ured za međunarodnu suradnju pri Rektoratu (Trg hrvatskih velikana 1). Preporučena razina engleskog je B1.'],
+  [/siguran|privatn|podac|screenshot/, 'Iskaznica je vezana za tajni ključ tvog mobitela, pa screenshot ne prolazi. Svaki put sam biraš što dijeliš, a QR vrijedi 2 minute i samo jednom.'],
+];
+function offlineAnswer(q) {
+  const t = q.toLowerCase();
+  const hit = FAQ.find(([re]) => re.test(t));
+  return hit ? hit[1] : 'Mogu ti pomoći s iskaznicom, menzom, rasporedom, ispitima, ocjenama, instalacijom aplikacije i snalaženjem na SUM-u. Pitaj, npr. "Kako prijavim ispit?" ili "Kako platim u menzi?"';
+}
+
+// ---------- glavni ulaz ----------
+// res je HTTP odgovor; šaljemo text/event-stream s događajima: delta, done, error
+async function chat(req, res, { messages, student }) {
+  res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache', Connection: 'keep-alive', 'X-Content-Type-Options': 'nosniff' });
+  let closed = false;
+  let stream = null;
+  // student je pritisnuo Stop ili zatvorio aplikaciju: prekini i odgovor kod AI-ja (da se ne troše tokeni)
+  res.on('close', () => { closed = true; stream?.abort(); });
+  const send = (ev, data) => { if (!closed) res.write(`event: ${ev}\ndata: ${JSON.stringify(data)}\n\n`); };
+  // razgovor mora počinjati pitanjem i izmjenjivati uloge (inače API vraća grešku)
+  const clean = [];
+  for (const m of (Array.isArray(messages) ? messages : []).slice(-12)) {
+    if ((m.role !== 'user' && m.role !== 'assistant') || typeof m.content !== 'string' || !m.content.trim()) continue;
+    const msg = { role: m.role, content: m.content.slice(0, 2000) };
+    if (!clean.length && msg.role !== 'user') continue;
+    if (clean.length && clean[clean.length - 1].role === msg.role) clean[clean.length - 1].content += '\n\n' + msg.content;
+    else clean.push(msg);
+  }
+  if (!clean.length || clean[clean.length - 1].role !== 'user') { send('error', { message: 'Prazno pitanje' }); return res.end(); }
+
+  if (!hasKey()) {
+    const text = offlineAnswer(clean[clean.length - 1].content);
+    for (const word of text.split(/(?<= )/)) { if (closed) return; send('delta', { text: word }); await new Promise((r) => setTimeout(r, 18)); }
+    send('done', { mode: 'offline' });
+    return res.end();
+  }
+
+  const context = student ? `Student s kojim razgovaraš: ${student.ime} ${student.prezime}, ${student.fakultet} (${student.kratica}), ${student.studij}, ${student.godina}. godina. Danas je ${new Intl.DateTimeFormat('hr-HR', { timeZone: 'Europe/Sarajevo', dateStyle: 'full' }).format(new Date())}.` : '';
+  try {
+    stream = getClient().beta.messages.stream({
+      model: MODEL,
+      max_tokens: 2000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low' },
+      system: [
+        { type: 'text', text: KNOWLEDGE, cache_control: { type: 'ephemeral' } },
+        ...(context ? [{ type: 'text', text: context }] : []),
+      ],
+      messages: clean,
+    });
+    for await (const event of stream) {
+      if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') send('delta', { text: event.delta.text });
+    }
+    const final = await stream.finalMessage();
+    if (final.stop_reason === 'refusal') send('delta', { text: '\n\nNa ovo ne mogu odgovoriti. Za pomoć se javi referadi.' });
+    send('done', { mode: 'ai' });
+  } catch (e) {
+    if (closed) return res.end();
+    const A = Anthropic.default || Anthropic;
+    const msg = e instanceof A.RateLimitError ? 'SUM AI je trenutno zauzet. Pokušaj za minutu.'
+      : e instanceof A.AuthenticationError ? 'SUM AI nije ispravno spojen (ključ). Javi timu.'
+      : e instanceof A.APIError ? 'SUM AI trenutno ne radi. Evo odgovora iz vodiča:'
+      : 'Veza sa SUM AI-jem je prekinuta.';
+    send('delta', { text: msg + (e instanceof A.APIError && !(e instanceof A.AuthenticationError) ? '\n\n' + offlineAnswer(clean[clean.length - 1].content) : '') });
+    send('done', { mode: 'error' });
+  }
+  res.end();
+}
+
+module.exports = { chat, hasKey };

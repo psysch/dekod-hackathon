@@ -1,0 +1,11 @@
+web/android
+web/ios
+web/resources
+desktop
+vsl
+_staro
+.env
+.env.produkcija
+server/data
+**/node_modules
+web/dist

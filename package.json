@@ -1,0 +1,20 @@
+{
+  "name": "dekod",
+  "private": true,
+  "description": "Dekod · studentska super-aplikacija i provjerljiva iskaznica za Sveučilište u Mostaru",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node --no-warnings --env-file-if-exists=.env server/index.js",
+    "build": "cd web && npm run build",
+    "start": "npm run build && node --no-warnings --env-file-if-exists=.env server/index.js",
+    "test": "node --no-warnings --test server/test/api.test.mjs",
+    "setup": "npm install && cd web && npm install",
+    "check": "npm test && cd web && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0"
+  }
+}

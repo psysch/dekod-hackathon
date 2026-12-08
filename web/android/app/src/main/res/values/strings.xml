@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Moj SUM</string>
+    <string name="title_activity_main">Moj SUM</string>
+    <string name="package_name">ba.sum.mojsum</string>
+    <string name="custom_url_scheme">ba.sum.mojsum</string>
+</resources>

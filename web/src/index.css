@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ───────────── Dekod dizajn sustav ─────────────
+   Boje i ton iz SUM identiteta: navy #004379 (znak), crveni kvadrat iz logotipa, serifni naslovi.
+   Pravilo: puno bijelog prostora, jedna boja naglaska po ekranu, crvena samo za hitno. */
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-navy-950: #00162a;
+  --color-navy-900: #002747;
+  --color-navy-800: #00365f;
+  --color-navy-700: #004379;
+  --color-navy-600: #0b5a98;
+  --color-navy-500: #2d76b5;
+  --color-navy-100: #dfeaf5;
+  --color-navy-50: #eff5fa;
+  --color-sum-red: #e4232b;
+  --color-ok: #0f8a5f;
+  --color-ok-soft: #e3f4ec;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf0dc;
+  --color-bad: #c8202a;
+  --color-bad-soft: #fde7e8;
+
+  --color-paper: #f5f4f0;
+  --color-card: #ffffff;
+  --color-ink: #0d1520;
+  --color-ink-2: #3d4756;
+  --color-ink-3: #7a8494;
+  --color-line: #e7e5df;
+  --color-line-2: #d9d6ce;
+
+  --radius-xl2: 1.25rem;
+  --radius-xl3: 1.75rem;
+  --shadow-card: 0 1px 0 rgba(13, 21, 32, 0.04), 0 1px 2px rgba(13, 21, 32, 0.04);
+  --shadow-float: 0 12px 40px -12px rgba(0, 39, 71, 0.28), 0 2px 6px rgba(0, 39, 71, 0.06);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+  }
+  ::selection { background: var(--color-navy-100); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-navy-600); outline-offset: 2px; border-radius: 8px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #0a0e14;
+    --color-card: #121821;
+    --color-ink: #eef2f7;
+    --color-ink-2: #b6bfcc;
+    --color-ink-3: #7c8796;
+    --color-line: #1e2632;
+    --color-line-2: #2a3442;
+    --color-navy-50: #0f1d2c;
+    --color-navy-100: #16304a;
+    --color-navy-700: #3381c4;
+    --color-navy-600: #5c9fdc;
+    --color-ok-soft: #0e2a1f;
+    --color-warn-soft: #2c1e0b;
+    --color-bad-soft: #2d1013;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0a0e14; --color-card: #121821; --color-ink: #eef2f7; --color-ink-2: #b6bfcc; --color-ink-3: #7c8796;
+  --color-line: #1e2632; --color-line-2: #2a3442; --color-navy-50: #0f1d2c; --color-navy-100: #16304a; --color-navy-700: #3381c4; --color-navy-600: #5c9fdc;
+  --color-ok-soft: #0e2a1f; --color-warn-soft: #2c1e0b; --color-bad-soft: #2d1013;
+}
+
+@layer components {
+  .card { @apply bg-card rounded-xl2 border border-line; box-shadow: var(--shadow-card); }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-ink-3; }
+  .display { @apply font-serif font-normal tracking-[-0.02em]; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .press { transition: transform 0.18s var(--ease-out-quint); }
+  .press:active { transform: scale(0.975); }
+  .safe-b { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+  .safe-t { padding-top: max(env(safe-area-inset-top), 12px); }
+  .hairline { box-shadow: inset 0 0 0 1px var(--color-line); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Iskaznica: suptilni sjaj kao na pravoj kartici */
+.card-sheen {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 45%),
+    radial-gradient(80% 80% at 0% 100%, rgba(45, 118, 181, 0.55) 0%, transparent 60%),
+    linear-gradient(160deg, #0b5a98 0%, #004379 45%, #002747 100%);
+}
+.card-sheen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 45%, transparent 60%);
+  background-size: 250% 100%; animation: sheen 6s var(--ease-out-quint) infinite;
+}
+@keyframes sheen { 0% { background-position: 120% 0; } 60%, 100% { background-position: -60% 0; } }
+
+@keyframes scanline { 0% { transform: translateY(0); } 100% { transform: translateY(calc(var(--h) - 4px)); } }
+.scanline { animation: scanline 2.2s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

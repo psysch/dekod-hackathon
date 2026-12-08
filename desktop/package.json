@@ -1,0 +1,44 @@
+{
+  "name": "moj-sum-desktop",
+  "productName": "Moj SUM",
+  "version": "1.0.0",
+  "description": "Moj SUM za računalo (Mac i Windows) · tim Dekod",
+  "main": "main.js",
+  "author": "Tim Dekod",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "ba.sum.mojsum",
+    "productName": "Moj SUM",
+    "files": [
+      "main.js",
+      "config.json",
+      "offline.html",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "shortcutName": "Moj SUM"
+    }
+  },
+  "devDependencies": {
+    "electron": "43.8.11",
+    "electron-builder": "26.18.1"
+  }
+}
