@@ -19,8 +19,7 @@ Brat Ivan može otići na šalter, ali treba mu punomoć.
 Za jednu registraciju potroši tjedan dana i novac.
 
 A onda dva problema.
-Prvi: kad je papir poslan, Ana ga više ne može povući.
-Drugi: službenik na šalteru ne može provjeriti je li taj papir pravi i vrijedi li još.
+Problem je što šalter ne može brzo provjeriti je li taj papir pravi i vrijedi li još. Ana ga može opozvati, ali službenik to ne vidi na vrijeme.
 
 I treći, novi problem: sve više ljudi ima AI asistenta. Ako mu želite dati da nešto obavi, danas mu dajete lozinku. Dakle, sve.
 
@@ -44,7 +43,7 @@ Pokazat ćemo vam.
 **[Slajd 5 · Demo] (1:40)**
 
 (Ana → Daj ovlast → Ivan → registracija → jednom, tjedan dana → potvrdi)
-Ana je upravo dala ovlast. Deset sekundi, bez notara.
+Ana je upravo dala ovlast, s mobitela.
 
 (Profil → Ivan → Pokaži QR → ekran šaltera)
 Ivan je na šalteru. Službenik skenira i vidi: zeleno, smije. Ime, posao, rok.
@@ -65,7 +64,8 @@ Prolazi za izvode iz matične knjige, državljanstvo, registraciju, mirovinu i p
 Ne prolazi za osobnu i putovnicu, jer se otisci uzimaju uživo, ni za nekretnine i nasljedstvo, jer tu treba notar. To kažemo otvoreno.
 
 Pitat ćete kako znamo da je to stvarno Ana. Ne provjeravamo mi, nego država.
-Ana jednom u životu aktivira besplatni državni e-potpis, e-IDDEEA. Danas ideš kod notara svaki put. S nama ideš jednom.
+Ana jednom, uživo, aktivira besplatni državni e-potpis, e-IDDEEA, i kasnije ga samo obnavlja. Danas ideš na ovjeru svaki put. S nama jednom.
+Pravna osnova postoji, a konkretan oblik mora potvrditi ustanova. Zato tražimo pilot.
 
 A šalteru ne treba novi sustav. Samo skenira QR.
 
@@ -89,7 +89,9 @@ Ovo je e-Punomoć. Ovlast za jednu stvar, a ne za cijeli život. Hvala.
 
 ## Ako pitaju
 
-- **„Kako znate da je to Ana?”** Identitet provjerava država. Jednom u životu e-IDDEEA, a danas notar svaki put. (Rezerva, slajd 10)
+- **„Kako znate da je to Ana?”** Identitet provjerava država. e-IDDEEA jednom, uživo, a danas ovjera svaki put. (Rezerva, slajd 10)
 - **„Naši ljudi ne koriste mobitele.”** Aplikaciju drži onaj tko daje ovlast, najčešće mladi iz dijaspore. Baka ne treba ništa: jednom ode na šalter, a sve dalje radi sin.
 - **„Je li ovo pravi blockchain?”** U demu je lanac otisaka na našem serveru. U pilotu ga dijelimo s ustanovama. Još nije riješeno, i to kažemo.
+- **„Postoji li ovo već?”** Da, npr. Finska ima Suomi.fi e-ovlaštenja. Ne tvrdimo da smo prvi. Naša razlika: fizički šalter, ovlast za jednu stvar, neovisna provjera opoziva i AI asistent s limitom.
+- **„Je li legalno?”** Pravna osnova postoji (ZUP FBiH, Zakon o el. potpisu). Konkretan oblik mora potvrditi nadležna ustanova, zato tražimo pilot.
 - **„Što je simulirano?”** Prijava, otisak prsta i kamera na šalteru. Potpisi, provjera, povlačenje i registar stvarno rade.

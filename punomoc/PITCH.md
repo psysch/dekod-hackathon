@@ -17,7 +17,7 @@ Nakon 5 minuta prekidaju. Glavnih slajdova je 8. Iza slajda „Rezerva” su sla
 > Ovo je Ana. Živi u Njemačkoj, a auto joj je u Mostaru i registracija ističe.
 > Brat Ivan može otići na šalter, ali treba mu punomoć.
 > Danas Ana ide u konzulat i plati 18 dolara po potpisu, ili kod njemačkog notara čeka apostille do dva tjedna. Onda papir šalje poštom.
-> Kad je papir poslan, Ana ga više ne može povući. A službenik na šalteru ne može brzo provjeriti je li papir pravi.
+> Ana papir može opozvati, ali službenik na šalteru to ne vidi na vrijeme i ne može brzo provjeriti je li papir pravi.
 > I sve više ljudi ima AI asistenta. Ako mu želiš dati da nešto obavi, danas mu daješ lozinku. To je kao da daš cijeli novčanik.
 
 ## Slajd 3 · Za koga (0:30)
@@ -69,7 +69,7 @@ Ako demo zapne: pustite snimljeni video.
 | Zašto ne obična baza? | MUP, općina i pošta provjeravaju istu ovlast, a nitko od njih ne smije biti vlasnik registra opoziva. U registru nema osobnih podataka. |
 | Je li ovo pravi blockchain? | U demu je lanac otisaka na našem serveru, svaki blok veže prethodni. U pilotu ga dijelimo s ustanovama ili sidrimo na javni lanac. To još nismo riješili, ali planiramo. |
 | Što ako Ivanu ukradu mobitel? | QR je potpisan ključem iz mobitela i vrijedi minutu. Ana povuče ovlast jednim dodirom i šalter to odmah vidi. |
-| Kako znate da je Ana stvarno Ana? | Ne provjeravamo mi, nego država. Ana jednom u životu, uživo, aktivira besplatni e-IDDEEA potpis u uredu IDDEEA (ima ga i Mostar). Svaku punomoć potpiše njime, a mi provjerimo državni certifikat. Ivan na šalteru pokaže QR i svoju osobnu. Danas ideš kod notara svaki put, s nama jednom. Slaba točka: dijaspora mora jednom doći, pa predlažemo aktivaciju u konzulatima. Rezervni slajd 1. |
+| Kako znate da je Ana stvarno Ana? | Ne provjeravamo mi, nego država. Ana jednom, uživo, aktivira besplatni e-IDDEEA potpis u uredu IDDEEA (ima ga i Mostar). Svaku punomoć potpiše njime, a mi provjerimo državni certifikat. Ivan na šalteru pokaže QR i svoju osobnu. Danas ideš kod notara svaki put, s nama jednom. Slaba točka: dijaspora mora jednom doći, pa predlažemo aktivaciju u konzulatima. Rezervni slajd 1. |
 | Što je s osobnom i putovnicom? | Ne može nitko umjesto tebe, jer se slika i otisci uzimaju uživo. Aplikacija to i kaže. |
 | Je li zakon o e-potpisu još na snazi? | Da, Sl. glasnik BiH 91/06, bez izmjena. Novi zakon je najavljen 2017., ali nije donesen. |
 | Tko plaća? | Građanin po punomoći (dijaspora više), ustanove i banke po provjeri. Pilot preko UNDP-a ili EU programa digitalizacije. |
