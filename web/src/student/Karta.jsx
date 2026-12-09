@@ -11,6 +11,7 @@ const VRSTE = [
 ];
 // Karta iz OpenStreetMap pločica (bez ključa i bez iframea): 3×3 pločice oko mjesta i pribadača točno na mjestu.
 const Z = 16;
+const ok = (v) => v && !/^(—|-|nije objavljeno.*)$/i.test(String(v).trim());
 function tile(lat, lng) {
   const n = 2 ** Z, x = ((lng + 180) / 360) * n;
   const r = (lat * Math.PI) / 180, y = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n;
@@ -56,8 +57,8 @@ export default function Karta() {
               <div className="mt-0.5 text-[13.5px] text-ink-3">{sel.adresa}</div>
               {sel.zasto && <div className="mt-2 text-[14px] text-ink-2">{sel.zasto}</div>}
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-3">
-                {sel.radnoVrijeme && <span className="inline-flex items-center gap-1.5"><Clock size={13} /> {sel.radnoVrijeme}</span>}
-                {sel.kontakt && <span className="inline-flex items-center gap-1.5"><Phone size={13} /> {sel.kontakt}</span>}
+                {ok(sel.radnoVrijeme) && <span className="inline-flex items-center gap-1.5"><Clock size={13} /> {sel.radnoVrijeme}</span>}
+                {ok(sel.kontakt) && <span className="inline-flex items-center gap-1.5"><Phone size={13} /> {sel.kontakt}</span>}
               </div>
               <div className="mt-3 flex gap-2">
                 <a href={`https://www.google.com/maps/dir/?api=1&destination=${q(sel)}`} target="_blank" rel="noreferrer" className="press inline-flex h-10 items-center gap-2 rounded-full bg-navy-700 px-4 text-[14px] font-medium text-white"><Navigation size={15} /> Upute</a>

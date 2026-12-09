@@ -1,0 +1,1273 @@
+{
+ "mjesta": [
+  {
+   "id": "rektorat",
+   "naziv": "Rektorat Sveučilišta u Mostaru",
+   "vrsta": "sluzba",
+   "adresa": "Trg hrvatskih velikana 1, 88000 Mostar",
+   "lat": 43.34172,
+   "lng": 17.8031,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 337 070 · mail@sum.ba · tehnička podrška +387 63 047 074",
+   "zasto": "Uprava Sveučilišta, Ured za međunarodnu suradnju (Erasmus+), natječaji Zaklade SUM.",
+   "izvor": "https://sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "kampus-1",
+   "naziv": "Sveučilišni kampus (Kampus 1, Matice hrvatske)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.3454,
+   "lng": 17.79627,
+   "radnoVrijeme": "—",
+   "kontakt": "—",
+   "zasto": "Najveći dio sveučilišnih zgrada: EF, FF, PF, FGAG, FPMOZ, FSRE, FARF, PiL.",
+   "izvor": "https://www.wikiwand.com/hr/articles/Sveu%C4%8Dili%C5%A1te_u_Mostaru",
+   "provjeriti": true
+  },
+  {
+   "id": "fsre",
+   "naziv": "Fakultet strojarstva, računarstva i elektrotehnike (FSRE)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.3454,
+   "lng": 17.79627,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 337 001 · fsre@sum.ba",
+   "zasto": "Nastava, referada i ispiti za strojarstvo, računarstvo i elektrotehniku.",
+   "izvor": "https://fsre.sum.ba/kontakt",
+   "provjeriti": true
+  },
+  {
+   "id": "ef",
+   "naziv": "Ekonomski fakultet (EF)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.34411,
+   "lng": 17.79631,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 355 100 · referada +387 36 355 104/102/103 · referada@ef.sum.ba",
+   "zasto": "Nastava i studentska služba EF-a.",
+   "izvor": "https://ef.sum.ba/hr/kontakt",
+   "provjeriti": false
+  },
+  {
+   "id": "ff",
+   "naziv": "Filozofski fakultet (FF)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske 11, 88000 Mostar",
+   "lat": 43.344,
+   "lng": 17.79725,
+   "radnoVrijeme": "Studentska služba: rad sa studentima 10:00–12:00",
+   "kontakt": "+387 36 355 400 · studentska.referada@ff.sum.ba",
+   "zasto": "Nastava, referada; u amfiteatru FF-a je Studentski zbor.",
+   "izvor": "https://ff.sum.ba/sluzbe/",
+   "provjeriti": false
+  },
+  {
+   "id": "pf",
+   "naziv": "Pravni fakultet (PF)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.34494,
+   "lng": 17.79644,
+   "radnoVrijeme": "Studentska služba: 10:00–13:00 svaki radni dan",
+   "kontakt": "+387 36 337 150 · referada +387 36 337 182 · referada@pf.sum.ba",
+   "zasto": "Nastava i studentska služba PF-a.",
+   "izvor": "https://pf.sum.ba/sluzbe/",
+   "provjeriti": false
+  },
+  {
+   "id": "fgag",
+   "naziv": "Fakultet građevinarstva, arhitekture i geodezije (FGAG)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.34645,
+   "lng": 17.79667,
+   "radnoVrijeme": "Studentska služba: rad sa studentima 10:00–14:00",
+   "kontakt": "+387 36 355 000 · referada +387 36 355 010 · fgag@sum.ba",
+   "zasto": "Nastava i studentska služba FGAG-a.",
+   "izvor": "https://fgag.sum.ba/o-fakultetu/sluzbe-fakulteta",
+   "provjeriti": false
+  },
+  {
+   "id": "fpmoz",
+   "naziv": "Fakultet prirodoslovno-matematičkih i odgojnih znanosti (FPMOZ)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.34516,
+   "lng": 17.79696,
+   "radnoVrijeme": "Referada: svakim radnim danom 10:00–13:00",
+   "kontakt": "+387 36 355 455 · referada +387 36 355 440 / 355 451 · referada.mostar@fpmoz.sum.ba (Rodoč: +387 36 445 454, referada.rodoc@fpmoz.sum.ba)",
+   "zasto": "Nastava i referada FPMOZ-a (dvije lokacije: Mostar i Rodoč).",
+   "izvor": "https://fpmoz.sum.ba/studentska_sluzba/",
+   "provjeriti": false
+  },
+  {
+   "id": "farf",
+   "naziv": "Farmaceutski fakultet (FARF)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.3454,
+   "lng": 17.79627,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 312 791 · farf@sum.ba",
+   "zasto": "Nastava i referada FARF-a.",
+   "izvor": "https://farf.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "mef",
+   "naziv": "Medicinski fakultet (MEF)",
+   "vrsta": "fakultet",
+   "adresa": "Kralja Petra Krešimira IV b.b. (Bijeli Brijeg), 88000 Mostar",
+   "lat": 43.34542,
+   "lng": 17.79034,
+   "radnoVrijeme": "Referada: rad sa studentima 10:00–13:00",
+   "kontakt": "+387 36 335 600 · referada medicina +387 36 335 616 · dentalna +387 36 335 641 · mef@sum.ba",
+   "zasto": "Nastava medicine i dentalne medicine, referada.",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": false
+  },
+  {
+   "id": "fzs",
+   "naziv": "Fakultet zdravstvenih studija (FZS)",
+   "vrsta": "fakultet",
+   "adresa": "Zrinskog Frankopana 34, 88000 Mostar",
+   "lat": 43.34569,
+   "lng": 17.78968,
+   "radnoVrijeme": "Studentska služba 08:00–15:00, rad sa studentima 09:30–12:30",
+   "kontakt": "+387 36 337 050 · referada 036/337-054 · referada@fzs.sum.ba",
+   "zasto": "Nastava (sestrinstvo, fizioterapija, primaljstvo, radiologija), referada.",
+   "izvor": "https://fzs.sum.ba/studentska-sluzba/",
+   "provjeriti": true
+  },
+  {
+   "id": "aptf",
+   "naziv": "Agronomski i prehrambeno-tehnološki fakultet (APTF)",
+   "vrsta": "fakultet",
+   "adresa": "Biskupa Čule b.b., 88000 Mostar",
+   "lat": 43.34137,
+   "lng": 17.79788,
+   "radnoVrijeme": "Studentska služba: pon–pet 9:00–12:00",
+   "kontakt": "+387 36 337 102 · studentska služba +387 36 337 100 · referada@aptf.sum.ba",
+   "zasto": "Nastava i studentska referada APTF-a.",
+   "izvor": "https://aptf.sum.ba/hr/fakultetske-službe/studenska-referada.html",
+   "provjeriti": false
+  },
+  {
+   "id": "alu",
+   "naziv": "Akademija likovnih umjetnosti (ALU)",
+   "vrsta": "fakultet",
+   "adresa": "Kardinala Stepinca 16, 88220 Široki Brijeg",
+   "lat": 43.3741,
+   "lng": 17.58516,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 39 708 632 · alu@sum.ba",
+   "zasto": "Jedina sastavnica izvan Mostara (Široki Brijeg).",
+   "izvor": "https://alu.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "tki",
+   "naziv": "Teološko-katehetski institut (TKI)",
+   "vrsta": "fakultet",
+   "adresa": "Nikole Šubića Zrinskog 7, 88000 Mostar",
+   "lat": 43.34238,
+   "lng": 17.80496,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 842 924 · tki@sum.ba",
+   "zasto": "Studij teologije.",
+   "izvor": "https://tki.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "pil",
+   "naziv": "Sveučilišni odjel Promet i logistika (PiL)",
+   "vrsta": "fakultet",
+   "adresa": "Matice hrvatske b.b., 88000 Mostar",
+   "lat": 43.3454,
+   "lng": 17.79627,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 370 424 · pil@pil.sum.ba",
+   "zasto": "Studij prometa i logistike.",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "knjiznica",
+   "naziv": "Sveučilišna knjižnica",
+   "vrsta": "knjiznica",
+   "adresa": "Kampus Rodoč, Mostar",
+   "lat": 43.30654,
+   "lng": 17.8041,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 325 443 · knjiznica@sum.ba",
+   "zasto": "Posudba literature, čitaonica, potvrda da nemaš zaduženja (traži se pred obranu rada).",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "studentski-centar",
+   "naziv": "Studentski centar Sveučilišta u Mostaru (studentski dom)",
+   "vrsta": "dom",
+   "adresa": "Stjepana Radića 84a, 88000 Mostar (adresa iz natječaja 2018.)",
+   "lat": 43.34863,
+   "lng": 17.79533,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Smještaj u studentskom domu (natječaj za brucoše krajem kolovoza–rujna).",
+   "izvor": "https://web-admin.sum.ba/api/storage/Newsletter%20kolovoz__1756461744_80.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "menza",
+   "naziv": "Studentska menza (Studentski centar)",
+   "vrsta": "menza",
+   "adresa": "u sklopu Studentskog centra, Mostar",
+   "lat": 43.34863,
+   "lng": 17.79533,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Ručak i večera za sve studente SUM-a (stanari doma imaju 3 obroka).",
+   "izvor": "https://www.grude-online.info/otvorena-studentska-menza-hraniti-se-mogu-svi-studenti-mostarskog-sveucilista",
+   "provjeriti": true
+  },
+  {
+   "id": "studentski-zbor",
+   "naziv": "Studentski zbor Sveučilišta",
+   "vrsta": "ostalo",
+   "adresa": "Matice hrvatske b.b. (amfiteatar Filozofskog fakulteta), Mostar",
+   "lat": 43.344,
+   "lng": 17.79725,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 311 947 · studentski.zbor@sum.ba",
+   "zasto": "Studentska prava, predstavnici u Senatu, događaji.",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": false
+  },
+  {
+   "id": "ussi",
+   "naziv": "Ured za studente s invaliditetom",
+   "vrsta": "sluzba",
+   "adresa": "Matice hrvatske b.b., zgrada FPMOZ-a",
+   "lat": 43.34516,
+   "lng": 17.79696,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 445 488 · ussi@sum.ba",
+   "zasto": "Podrška i prilagodbe za studente s invaliditetom.",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "zaklada-sum",
+   "naziv": "Zaklada SUM – Fond za socijalno ugrožene studente",
+   "vrsta": "sluzba",
+   "adresa": "Matice hrvatske b.b., Mostar",
+   "lat": 43.3454,
+   "lng": 17.79627,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 370 490 · zaklada@sum.ba",
+   "zasto": "Jednokratna financijska pomoć studentima slabijeg imovinskog stanja.",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "sumit",
+   "naziv": "SUMIT – Centar za informacijske tehnologije (Kampus 2, Rodoč)",
+   "vrsta": "sluzba",
+   "adresa": "Rodoč, Mostar",
+   "lat": 43.30654,
+   "lng": 17.8041,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "podrska@sum.ba · +387 63 047 074",
+   "zasto": "Zaključan eduID, e-mail, ISS/Studomat problemi (prvo SUMIT koordinator sastavnice).",
+   "izvor": "https://sumit.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "studentska-ambulanta",
+   "naziv": "Studentska ambulanta (u Domu zdravlja Mostar)",
+   "vrsta": "zdravlje",
+   "adresa": "Hrvatskih branitelja b.b., 88000 Mostar",
+   "lat": 43.3404,
+   "lng": 17.80818,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "036 311 151 · studentska@dzmostar.com",
+   "zasto": "Obiteljski liječnik, stomatolog i psiholog za redovite studente SUM-a.",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "dom-zdravlja",
+   "naziv": "Dom zdravlja Mostar",
+   "vrsta": "zdravlje",
+   "adresa": "Hrvatskih branitelja b.b., 88000 Mostar",
+   "lat": 43.3404,
+   "lng": 17.80818,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "info@dzmostar.com · hitna 124 ili 036/315-487",
+   "zasto": "Primarna zdravstvena zaštita; ovdje je i Studentska ambulanta.",
+   "izvor": "https://dzmostar.com/",
+   "provjeriti": false
+  },
+  {
+   "id": "skb-mostar",
+   "naziv": "Sveučilišna klinička bolnica Mostar (SKB)",
+   "vrsta": "zdravlje",
+   "adresa": "Kralja Tvrtka b.b., 88000 Mostar",
+   "lat": 43.34489,
+   "lng": 17.78927,
+   "radnoVrijeme": "0–24 (hitni prijem)",
+   "kontakt": "centrala +387 36 336 000 · ravnateljstvo@skbm.ba",
+   "zasto": "Bolnica i Centar za urgentnu medicinu i hitni prijam; nastavna baza MEF-a i FZS-a.",
+   "izvor": "https://www.skbm.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "mup-hnz",
+   "naziv": "MUP HNŽ – osobne iskaznice, prebivalište/boravište",
+   "vrsta": "sluzba",
+   "adresa": "Brune Bušića b.b., 88000 Mostar",
+   "lat": 43.34739,
+   "lng": 17.80139,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "centrala +387 36 383 111",
+   "zasto": "Osobna iskaznica (CIPS) i prijava boravišta kad se doseliš u Mostar.",
+   "izvor": "https://mup.hnzk.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "grad-mostar",
+   "naziv": "Grad Mostar – Gradska uprava (Gradska vijećnica)",
+   "vrsta": "grad",
+   "adresa": "Hrvatskih branitelja 2, 88000 Mostar",
+   "lat": 43.34213,
+   "lng": 17.80762,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 447 400 · grad.mostar@mostar.ba",
+   "zasto": "Gradske stipendije, javni pozivi, grantovi za mlade, službeni dokumenti.",
+   "izvor": "https://www.mostar.ba/kontakt/",
+   "provjeriti": false
+  },
+  {
+   "id": "pu-jugozapad",
+   "naziv": "Područni ured Grada Mostara Jugozapad",
+   "vrsta": "grad",
+   "adresa": "nije objavljeno (pokriva MZ Rodoč, Bijeli Brijeg, Cim, Ilići…)",
+   "lat": null,
+   "lng": null,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "036 337 906 · 036 337 903",
+   "zasto": "Najbliži gradski područni ured za kampus i Rodoč.",
+   "izvor": "https://www.mostar.ba/podrucni-uredi-i-mjesne-zajednice/",
+   "provjeriti": true
+  },
+  {
+   "id": "ministarstvo-hnz",
+   "naziv": "Ministarstvo prosvjete, znanosti, kulture i športa HNŽ-K",
+   "vrsta": "sluzba",
+   "adresa": "Stjepana Radića 3/III, 88000 Mostar",
+   "lat": 43.34544,
+   "lng": 17.80354,
+   "radnoVrijeme": "predaja prijava za stipendije radnim danom 11–14 h (natječaj 2025./26.)",
+   "kontakt": "nije objavljeno",
+   "zasto": "Županijske stipendije za studente – predaja dokumentacije.",
+   "izvor": "https://stolac.city/wp-content/uploads/2025/11/a29ua3Vyc2ktamF2bmktcG96aXZpL2F0dGFjaG1lbnRzLWhyLzAxS0FIUTBROTJNM1lSUU1TRkRGMkZKSlFNLnBkZg.pdf",
+   "provjeriti": false
+  },
+  {
+   "id": "bus-zapad",
+   "naziv": "Autobusni kolodvor Mostar – Zapad",
+   "vrsta": "promet",
+   "adresa": "Zgoni, Mostar",
+   "lat": 43.35187,
+   "lng": 17.7984,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Međugradski autobusi (prema Širokom Brijegu, Hrvatskoj…).",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=Autobusni+kolodvor+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "bus-istok",
+   "naziv": "Autobusna stanica Mostar – Istok (uz željeznički kolodvor)",
+   "vrsta": "promet",
+   "adresa": "Mostar (uz Željezničku stanicu)",
+   "lat": 43.34818,
+   "lng": 17.81352,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Međugradski autobusi; tik do vlaka.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=Autobusni+kolodvor+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "zeljeznicki-kolodvor",
+   "naziv": "Željeznička stanica Mostar",
+   "vrsta": "promet",
+   "adresa": "Mostar",
+   "lat": 43.34893,
+   "lng": 17.81358,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Vlak prema Sarajevu/Čapljini; ovdje je i prodajno mjesto Mostar Busa.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=%C5%BDeljezni%C4%8Dki+kolodvor+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "mostar-bus",
+   "naziv": "Mostar Bus (gradski prijevoz) – uprava",
+   "vrsta": "promet",
+   "adresa": "Bišće polje b.b., 88000 Mostar",
+   "lat": 43.30702,
+   "lng": 17.83082,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "+387 36 580 210",
+   "zasto": "Gradski autobusi; studentska mjesečna karta (kupnja i kroz aplikaciju).",
+   "izvor": "https://mostarbus.ba/",
+   "provjeriti": true
+  },
+  {
+   "id": "hrvatska-posta",
+   "naziv": "Hrvatska pošta Mostar",
+   "vrsta": "posta",
+   "adresa": "Tvrtka Miloša, Mostar",
+   "lat": 43.34671,
+   "lng": 17.80758,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Slanje prijava (npr. stipendije) preporučeno, uplatnice.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=Hrvatska+po%C5%A1ta+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "bh-posta",
+   "naziv": "BH Pošta Mostar (Braće Fejića)",
+   "vrsta": "posta",
+   "adresa": "Braće Fejića, Mostar",
+   "lat": 43.34389,
+   "lng": 17.81223,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Pošta, uplate.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=BH+Po%C5%A1ta+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "addiko-bank",
+   "naziv": "Addiko Bank (Trg hrvatskih velikana)",
+   "vrsta": "banka",
+   "adresa": "Trg hrvatskih velikana b.b., Mostar",
+   "lat": 43.34131,
+   "lng": 17.80273,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Tekući račun (traži se za stipendije), bankomat uz Rektorat.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=Addiko+Bank+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "asa-banka",
+   "naziv": "ASA Banka (Kralja Petra Krešimira IV)",
+   "vrsta": "banka",
+   "adresa": "Kralja Petra Krešimira IV., Mostar",
+   "lat": 43.34181,
+   "lng": 17.80176,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Tekući račun, bankomat blizu kampusa.",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=ASA+Banka+Mostar",
+   "provjeriti": true
+  },
+  {
+   "id": "raiffeisen-bank",
+   "naziv": "Raiffeisen Bank (Braće Fejića)",
+   "vrsta": "banka",
+   "adresa": "Braće Fejića, Mostar",
+   "lat": 43.34135,
+   "lng": 17.81348,
+   "radnoVrijeme": "nije objavljeno",
+   "kontakt": "nije objavljeno",
+   "zasto": "Tekući račun, bankomat (istočna strana grada).",
+   "izvor": "https://nominatim.openstreetmap.org/search?format=json&q=Raiffeisen+Bank+Mostar",
+   "provjeriti": true
+  }
+ ],
+ "obrasci": [
+  {
+   "id": "potvrda-o-statusu",
+   "naziv": "Potvrda o statusu studenta (i prijepis ocjena)",
+   "tko": "referada fakulteta (zahtjev kroz ISS)",
+   "kada": "za stipendiju, dom, zdravstveno, posao, popuste",
+   "prilozi": [],
+   "cijena": "nije objavljeno (ovisi o sastavnici)",
+   "rok": "—",
+   "kako": [
+    "Prijavi se u ISS (is.sum.ba) s eduID-om.",
+    "Pošalji zahtjev za potvrdu i navedi svrhu (npr. „za stipendiju”).",
+    "Referada izdaje potvrdu; preuzmi je u referadi."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBAG / broj indeksa",
+    "studij",
+    "godina",
+    "svrha potvrde"
+   ],
+   "url": "https://is.sum.ba",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": false
+  },
+  {
+   "id": "mirovanje-studija",
+   "naziv": "Zamolba za mirovanje prava i obveza studenata",
+   "tko": "referada fakulteta (n/r dekana)",
+   "kada": "bolest, trudnoća, služenje, drugi opravdani razlozi",
+   "prilozi": [
+    "preslik indeksa",
+    "dokaz razloga (npr. liječnička dokumentacija) – provjeriti"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "nije objavljeno",
+   "kako": [
+    "Preuzmi obrazac (primjer FZS).",
+    "Navedi akademsku godinu/razdoblje i razlog.",
+    "Potpiši i predaj u referadu."
+   ],
+   "polja": [
+    "ime (ime oca) prezime",
+    "datum i mjesto rođenja, adresa",
+    "broj indeksa",
+    "studijski smjer, godina i način studiranja",
+    "telefon i e-mail",
+    "akademska godina/razdoblje mirovanja",
+    "razlog"
+   ],
+   "url": "https://fzs.sum.ba/wp-content/uploads/2017/10/ZAMOLBA-ZA-MIROVANJE-STUDENTSKIH-PRAVA-I-OBVEZA.docx",
+   "izvor": "https://fzs.sum.ba/kategorija_dokument/formulari-za-studente/",
+   "provjeriti": false
+  },
+  {
+   "id": "ispis-sa-studija",
+   "naziv": "Zahtjev za ispis sa studija",
+   "tko": "referada fakulteta",
+   "kada": "kad prekidaš studij ili prelaziš na drugo sveučilište",
+   "prilozi": [
+    "indeks / iskaznica – provjeriti",
+    "potvrda knjižnice da nema zaduženja – provjeriti"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "—",
+   "kako": [
+    "Na fakultetu nije pronađen poseban obrazac – koristi opću zamolbu.",
+    "Predaj zamolbu u referadu.",
+    "Preuzmi ispisnicu i prijepis ocjena."
+   ],
+   "polja": [
+    "ime i prezime",
+    "broj indeksa",
+    "studij i godina",
+    "razlog ispisa",
+    "datum"
+   ],
+   "url": "https://fzs.sum.ba/wp-content/uploads/2017/03/ZAMOLBA-OPCENITA.docx",
+   "izvor": "https://fzs.sum.ba/kategorija_dokument/formulari-za-studente/",
+   "provjeriti": true
+  },
+  {
+   "id": "prijelaz",
+   "naziv": "Zahtjev za prijelaz s drugog fakulteta (primjer: MEF)",
+   "tko": "tajništvo/protokol fakulteta",
+   "kada": "kad prelaziš s drugog fakulteta na SUM",
+   "prilozi": [
+    "kopija indeksa",
+    "potvrda matičnog fakulteta o statusu i uvjetu za upis u višu godinu",
+    "prijepis ocjena s prosjekom i ECTS",
+    "službeni nastavni plan i program",
+    "ovjerene preslike prethodnih isprava",
+    "potvrda o prebivalištu",
+    "izjava o suglasnosti za provjeru obrazovanja"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "MEF: 1.–15. rujna tekuće godine",
+   "kako": [
+    "Provjeri uvjete (MEF: prosjek najmanje 3,5 ili 8; ne na 1. i 6. godinu).",
+    "Napiši obrazloženi zahtjev (opravdanost prijelaza).",
+    "Predaj na protokol u Tajništvu s prilozima."
+   ],
+   "polja": [
+    "ime i prezime",
+    "matični fakultet i studij",
+    "godina studija",
+    "prosjek ocjena",
+    "ECTS",
+    "obrazloženje prijelaza"
+   ],
+   "url": "https://mef.sum.ba/wp-content/uploads/2026/10/Prijelazi_studenata_MEF_Mostar-novo.pdf",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": false
+  },
+  {
+   "id": "priznavanje-razdoblja-studija",
+   "naziv": "Zahtjev za priznavanje razdoblja studija s druge visokoškolske ustanove",
+   "tko": "referada fakulteta (ALU, APTF imaju vlastite obrasce)",
+   "kada": "nastavak studija nakon studiranja negdje drugdje",
+   "prilozi": [
+    "prijepis položenih ispita",
+    "nastavni plan i program",
+    "izjava o suglasnosti podnositelja zahtjeva"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "nije objavljeno",
+   "kako": [
+    "Preuzmi obrazac svoje sastavnice.",
+    "Ispuni podatke o sebi i o ranijem studiju.",
+    "Predaj s prilozima u referadu."
+   ],
+   "polja": [
+    "ime i prezime (i rođeno prezime)",
+    "datum i mjesto rođenja",
+    "državljanstvo",
+    "adresa",
+    "e-adresa i telefon",
+    "naziv i adresa ranije ustanove",
+    "naziv i vrsta studija",
+    "način studiranja",
+    "datum upisa i zadnjeg ispita",
+    "broj završenih godina",
+    "datum ispisa",
+    "položeni ispiti po godinama"
+   ],
+   "url": "https://alu.sum.ba/wp-content/uploads/sites/5/2025/03/Zahtjev-za-priznavanje-razdoblja-studija-ALU.docx",
+   "izvor": "https://alu.sum.ba/dokumenti/",
+   "provjeriti": false
+  },
+  {
+   "id": "priznavanje-ispita",
+   "naziv": "Zamolba za priznavanje ispita",
+   "tko": "referada → predmetni nastavnik",
+   "kada": "ispit položen na drugom sveučilištu/studiju",
+   "prilozi": [
+    "prijepis ocjena",
+    "nastavni plan i program predmeta"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "nije objavljeno",
+   "kako": [
+    "Ispuni zamolbu (primjer FZS).",
+    "Priloži prijepis i program predmeta.",
+    "Nastavnik odlučuje: priznaje u cijelosti, djelomično ili ne."
+   ],
+   "polja": [
+    "ime i prezime",
+    "broj indeksa",
+    "studijski program",
+    "godina i način studiranja",
+    "e-mail i mobitel",
+    "naziv predmeta na fakultetu",
+    "sveučilište gdje je položen",
+    "naziv položenog predmeta"
+   ],
+   "url": "https://fzs.sum.ba/wp-content/uploads/2023/09/ZAMOLBA-ZA-PRIZNAVANJE-ISPITA.pdf",
+   "izvor": "https://fzs.sum.ba/kategorija_dokument/formulari-za-studente/",
+   "provjeriti": false
+  },
+  {
+   "id": "upis-visa-godina",
+   "naziv": "Upis u višu godinu studija",
+   "tko": "referada fakulteta",
+   "kada": "početkom akademske godine (rujan/listopad)",
+   "prilozi": [
+    "upisni list – provjeriti",
+    "dokaz o uplati – provjeriti"
+   ],
+   "cijena": "nije objavljeno (ovisi o sastavnici i statusu)",
+   "rok": "prema obavijesti fakulteta (npr. PF 2025.: 29.9.–15.10.)",
+   "kako": [
+    "Provjeri uvjete upisa svoje sastavnice (ECTS/predmeti).",
+    "Uplati troškove prema obavijesti.",
+    "Predaj upisne dokumente u referadu."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBAG",
+    "studij",
+    "godina u koju se upisuješ",
+    "status (redoviti/izvanredni)"
+   ],
+   "url": "https://mef.sum.ba/wp-content/uploads/2026/10/Odluka-o-uvjetima-za-upis-studenata-u-visu-godinu-na-Medicini-1.pdf",
+   "izvor": "https://mef.sum.ba/dokumenti-i-obrasci/",
+   "provjeriti": true
+  },
+  {
+   "id": "smjestaj-studentski-dom",
+   "naziv": "Prijava na natječaj za smještaj u Studentski centar (dom)",
+   "tko": "Studentski centar Sveučilišta u Mostaru",
+   "kada": "brucoši bez prebivališta u Mostaru; posebni natječaj za starije godine",
+   "prilozi": [
+    "dokumenti prema natječaju – provjeriti",
+    "liječnička potvrda pri useljenju (natječaj 2018.) – provjeriti"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "brucoši 2025./26.: 25. kolovoza – 15. rujna",
+   "kako": [
+    "Prati natječaj na sum.ba (kolovoz/rujan).",
+    "Predaj prijavu s dokumentacijom.",
+    "Prati rang-listu i žalbeni rok."
+   ],
+   "polja": [
+    "ime i prezime",
+    "prebivalište",
+    "fakultet i studij",
+    "godina studija",
+    "prosjek ocjena",
+    "socijalni status"
+   ],
+   "url": null,
+   "izvor": "https://web-admin.sum.ba/api/storage/Newsletter%20kolovoz__1756461744_80.pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "menza-iskaznica",
+   "naziv": "Pristup studentskoj menzi (iskaznica za prehranu)",
+   "tko": "Studentski centar – odjel smještaja",
+   "kada": "kad želiš jesti u menzi kao vanjski student",
+   "prilozi": [
+    "studentska/sveučilišna iskaznica – provjeriti"
+   ],
+   "cijena": "2,50 KM po obroku za vanjske studente (podatak iz 2017.) – provjeriti",
+   "rok": "—",
+   "kako": [
+    "Javi se odjelu smještaja Studentskog centra.",
+    "Preuzmi iskaznicu za menzu.",
+    "Ručak i večera u menzi."
+   ],
+   "polja": [
+    "ime i prezime",
+    "fakultet",
+    "broj indeksa"
+   ],
+   "url": null,
+   "izvor": "https://www.grude-online.info/otvorena-studentska-menza-hraniti-se-mogu-svi-studenti-mostarskog-sveucilista",
+   "provjeriti": true
+  },
+  {
+   "id": "sveucilisna-iskaznica",
+   "naziv": "Sveučilišna iskaznica i e-indeks (preko eduID-a)",
+   "tko": "SUMIT + referada fakulteta",
+   "kada": "odmah nakon upisa",
+   "prilozi": [
+    "fotografija (učitava se online)"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "fotografiju učitati u roku 48 sati od preuzimanja eduID-a",
+   "kako": [
+    "Preuzmi eduID na eduid.sum.ba/preuzimanje-identiteta (ime, prezime, JMBG/OIB, e-mail).",
+    "Promijeni lozinku u roku 48 h.",
+    "Učitaj fotografiju na eduid.sum.ba/korisnik.",
+    "Referada validira podatke → dobiješ digitalnu iskaznicu i e-indeks; za fizičku iskaznicu stiže e-mail."
+   ],
+   "polja": [
+    "ime",
+    "prezime",
+    "JMBG/OIB",
+    "e-mail",
+    "fotografija"
+   ],
+   "url": "https://eduid.sum.ba/preuzimanje-identiteta",
+   "izvor": "https://web-admin.sum.ba/api/storage/Prirucnik_za_nove_studente_v1_1699016089_76.pdf",
+   "provjeriti": false
+  },
+  {
+   "id": "stipendija-hnz",
+   "naziv": "Županijska stipendija HNŽ-K (osnovna + dodaci)",
+   "tko": "Ministarstvo prosvjete, znanosti, kulture i športa HNŽ-K",
+   "kada": "natječaj za 2025./26. raspisan 20.11.2025.",
+   "prilozi": [
+    "potvrda fakulteta o statusu redovitog studenta (i da ne obnavlja godinu)",
+    "uvjerenje o državljanstvu BiH",
+    "uvjerenja o prebivalištu studenta i roditelja (ne starija od 6 mj.)",
+    "ovjerena izjava da ne prima drugu javnu stipendiju",
+    "potvrda o tekućem računu"
+   ],
+   "cijena": "besplatno",
+   "rok": "15 dana od objave natječaja",
+   "kako": [
+    "Registriraj se na stipendije.monkshnk.gov.ba.",
+    "Ispuni online prijavu i dodatke (uspjeh, socijalni status, deficitarnost, dom).",
+    "Ispiši, potpiši i pošalji poštom ili predaj osobno (radnim danom 11–14 h), Stjepana Radića 3/III."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBG",
+    "fakultet i studij",
+    "godina studija",
+    "prosjek ocjena",
+    "prebivalište",
+    "broj tekućeg računa"
+   ],
+   "url": "https://stipendije.monkshnk.gov.ba",
+   "izvor": "https://stolac.city/wp-content/uploads/2025/11/a29ua3Vyc2ktamF2bmktcG96aXZpL2F0dGFjaG1lbnRzLWhyLzAxS0FIUTBROTJNM1lSUU1TRkRGMkZKSlFNLnBkZg.pdf",
+   "provjeriti": false
+  },
+  {
+   "id": "stipendija-grad-mostar",
+   "naziv": "Stipendija Grada Mostara",
+   "tko": "Grad Mostar",
+   "kada": "kad Grad raspiše natječaj",
+   "prilozi": [
+    "prema natječaju – provjeriti"
+   ],
+   "cijena": "besplatno",
+   "rok": "prema natječaju",
+   "kako": [
+    "Prati mostar.ba (javni pozivi).",
+    "Predaj prijavu prema natječaju.",
+    "Potpisuje se ugovor sa stipendistom."
+   ],
+   "polja": [
+    "ime i prezime",
+    "prebivalište",
+    "fakultet",
+    "prosjek"
+   ],
+   "url": "https://www.mostar.ba/category/investicije-gospodarstvo/javni-pozivi/",
+   "izvor": "https://www.mostar.ba/grad-mostar-za-stipendiranje-studenata-osigurao-357-000-km/",
+   "provjeriti": true
+  },
+  {
+   "id": "zaklada-sum-pomoc",
+   "naziv": "Jednokratna financijska pomoć – Zaklada SUM",
+   "tko": "Rektorat / Zaklada SUM",
+   "kada": "socijalno ugroženi studenti; natječaj 2023. bio otvoren 13.–27. listopada",
+   "prilozi": [
+    "dokaz o državljanstvu BiH",
+    "potvrda o statusu redovitog studenta (bez obnove godine) s brojem indeksa",
+    "ovjerena kućna lista",
+    "potvrda Porezne uprave o primanjima članova kućanstva",
+    "broj tekućeg računa",
+    "ostali dokazi prema kriterijima"
+   ],
+   "cijena": "besplatno",
+   "rok": "prema natječaju",
+   "kako": [
+    "Prati natječaj na sum.ba / zaklada@sum.ba.",
+    "Skupi dokumente.",
+    "Pošalji na Rektorat, Trg hrvatskih velikana 1, s naznakom natječaja."
+   ],
+   "polja": [
+    "ime i prezime",
+    "broj indeksa",
+    "fakultet",
+    "članovi kućanstva",
+    "primanja kućanstva",
+    "socijalni status"
+   ],
+   "url": null,
+   "izvor": "https://docs.google.com/document/d/1spbDhQX4z2thDW5IF_8GuqE2NH9M2n17/export?format=pdf",
+   "provjeriti": true
+  },
+  {
+   "id": "zdravstveno-osiguranje",
+   "naziv": "Zdravstveno osiguranje studenta",
+   "tko": "Zavod zdravstvenog osiguranja HNŽ-K (036/355-269) – provjeriti",
+   "kada": "nakon 18. godine dok si redoviti student",
+   "prilozi": [
+    "potvrda fakulteta o redovitom studiju – provjeriti"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "nije objavljeno",
+   "kako": [
+    "Pitaj ZZO HNŽ-K koje dokumente traži.",
+    "Uzmi potvrdu o statusu kroz ISS.",
+    "Predaj u ZZO i javi se u Studentsku ambulantu."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBG",
+    "fakultet",
+    "godina studija"
+   ],
+   "url": null,
+   "izvor": "https://dzmostar.com/",
+   "provjeriti": true
+  },
+  {
+   "id": "prijava-boravista",
+   "naziv": "Prijava boravišta u Mostaru",
+   "tko": "MUP HNŽ – Odsjek za administraciju i podršku",
+   "kada": "kad se doseliš u Mostar zbog studija",
+   "prilozi": [
+    "dokaz identiteta",
+    "dokaz o osnovi stanovanja: vlasništvo, ovjereni ugovor o (pod)najmu + dokaz vlasništva najmodavca, ili ovjerena izjava najmodavca"
+   ],
+   "cijena": "obrazac besplatan",
+   "rok": "odmah, najkasnije 15 dana od odjave s prethodne adrese",
+   "kako": [
+    "Uzmi obrazac na šalteru MUP-a.",
+    "Priloži dokaz identiteta i osnove stanovanja.",
+    "Predaj u odsjeku MUP-a."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBG",
+    "nova adresa",
+    "podaci o najmodavcu"
+   ],
+   "url": "https://mup.hnzk.ba/bs//portal/objava/prebivaliste-boraviste-3-635494849990000000",
+   "izvor": "https://mup.hnzk.ba/bs//portal/objava/prebivaliste-boraviste-3-635494849990000000",
+   "provjeriti": false
+  },
+  {
+   "id": "osobna-iskaznica",
+   "naziv": "Osobna iskaznica (prvo izdavanje / zamjena)",
+   "tko": "MUP HNŽ",
+   "kada": "prvo izdavanje u roku 60 dana od 18. rođendana; zamjena",
+   "prilozi": [
+    "izvod iz matične knjige rođenih",
+    "uvjerenje o državljanstvu",
+    "dokaz o uplati"
+   ],
+   "cijena": "18,00 KM",
+   "rok": "60 dana od punoljetnosti",
+   "kako": [
+    "Uplati 18 KM.",
+    "Ponesi dokumente na šalter MUP-a.",
+    "Ispuni obrazac (besplatan na šalteru)."
+   ],
+   "polja": [
+    "ime i prezime",
+    "JMBG",
+    "adresa prebivališta"
+   ],
+   "url": "https://mup.hnzk.ba/bs//portal/objava/licna-karta-635494849660000000",
+   "izvor": "https://mup.hnzk.ba/bs//portal/objava/licna-karta-635494849660000000",
+   "provjeriti": false
+  },
+  {
+   "id": "duplikat-indeksa",
+   "naziv": "Zamolba za izdavanje duplikata indeksa",
+   "tko": "referada fakulteta",
+   "kada": "izgubljen indeks",
+   "prilozi": [
+    "novi indeks",
+    "2 fotografije 4×6 cm",
+    "potvrda službenog lista o objavljenom gubitku",
+    "uplatnica",
+    "preslika osobne iskaznice"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "—",
+   "kako": [
+    "Objavi gubitak u službenom listu.",
+    "Ispuni zamolbu.",
+    "Predaj s prilozima u referadu."
+   ],
+   "polja": [
+    "ime (ime oca) prezime",
+    "datum i mjesto rođenja, adresa",
+    "broj indeksa",
+    "studijski smjer, godina i način studiranja",
+    "telefon i e-mail"
+   ],
+   "url": "https://fzs.sum.ba/wp-content/uploads/2017/10/ZAMOLBA-ZA-IZDAVANJE-DUPLIKATA-INDEKSA.docx",
+   "izvor": "https://fzs.sum.ba/kategorija_dokument/formulari-za-studente/",
+   "provjeriti": false
+  },
+  {
+   "id": "opca-zamolba",
+   "naziv": "Opća zamolba studenta",
+   "tko": "referada fakulteta",
+   "kada": "sve što nema poseban obrazac",
+   "prilozi": [
+    "preslika indeksa"
+   ],
+   "cijena": "nije objavljeno",
+   "rok": "—",
+   "kako": [
+    "Preuzmi obrazac.",
+    "Opiši što tražiš.",
+    "Potpiši i predaj u referadu."
+   ],
+   "polja": [
+    "ime (ime oca) prezime",
+    "datum i mjesto rođenja, adresa",
+    "broj indeksa",
+    "studijski smjer, godina i način studiranja",
+    "telefon i e-mail",
+    "sadržaj zamolbe"
+   ],
+   "url": "https://fzs.sum.ba/wp-content/uploads/2017/03/ZAMOLBA-OPCENITA.docx",
+   "izvor": "https://fzs.sum.ba/kategorija_dokument/formulari-za-studente/",
+   "provjeriti": false
+  },
+  {
+   "id": "prijava-ispita",
+   "naziv": "Prijava i odjava ispita",
+   "tko": "ISS (is.sum.ba)",
+   "kada": "svaki ispitni rok",
+   "prilozi": [],
+   "cijena": "besplatno",
+   "rok": "MEF: prijava najkasnije 5 dana prije, odjava 2 dana prije (APTF: prijava 4 dana prije)",
+   "kako": [
+    "Prijavi se u ISS/Studomat s eduID-om.",
+    "Prijavi ispit u roku.",
+    "Ako ne možeš doći, odjavi ga na vrijeme."
+   ],
+   "polja": [
+    "predmet",
+    "ispitni rok"
+   ],
+   "url": "https://studomat.sum.ba",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": false
+  },
+  {
+   "id": "mjesecna-karta",
+   "naziv": "Studentska mjesečna karta – Mostar Bus",
+   "tko": "Mostar Bus",
+   "kada": "svaki mjesec",
+   "prilozi": [
+    "dokaz statusa studenta – provjeriti"
+   ],
+   "cijena": "Zona 1: 45 KM · Zona 2: 65 KM · Zona 3: 75 KM",
+   "rok": "—",
+   "kako": [
+    "Preuzmi aplikaciju Mostar Bus.",
+    "Odaberi zonu i kupi kartu."
+   ],
+   "polja": [
+    "ime i prezime",
+    "zona"
+   ],
+   "url": "https://mostarbus.ba/mjesecne-karte-za-srednjoskolce-i-studente/",
+   "izvor": "https://mostarbus.ba/mjesecne-karte-za-srednjoskolce-i-studente/",
+   "provjeriti": true
+  }
+ ],
+ "kontakti": [
+  {
+   "sastavnica": "APTF",
+   "referada_email": "referada@aptf.sum.ba",
+   "telefon": "+387 36 337 100",
+   "izvor": "https://aptf.sum.ba/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "ALU",
+   "referada_email": "alu@sum.ba",
+   "telefon": "+387 39 708 632",
+   "izvor": "https://alu.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "EF",
+   "referada_email": "referada@ef.sum.ba",
+   "telefon": "+387 36 355 104",
+   "izvor": "https://ef.sum.ba/hr/kontakt",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "FARF",
+   "referada_email": "farf@sum.ba",
+   "telefon": "+387 36 312 791",
+   "izvor": "https://farf.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "FF",
+   "referada_email": "studentska.referada@ff.sum.ba",
+   "telefon": "+387 36 355 404 (preddiplomski) · 355 504 (diplomski)",
+   "izvor": "https://ff.sum.ba/sluzbe/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "FGAG",
+   "referada_email": "fgag@sum.ba",
+   "telefon": "+387 36 355 010",
+   "izvor": "https://fgag.sum.ba/o-fakultetu/sluzbe-fakulteta",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "FPMOZ",
+   "referada_email": "referada.mostar@fpmoz.sum.ba",
+   "telefon": "+387 36 355 440 · 355 451 (Rodoč: 445 454)",
+   "izvor": "https://fpmoz.sum.ba/studentska_sluzba/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "FSRE",
+   "referada_email": "fsre@sum.ba",
+   "telefon": "+387 36 337 001",
+   "izvor": "https://fsre.sum.ba/kontakt",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "FZS",
+   "referada_email": "referada@fzs.sum.ba",
+   "telefon": "036/337-054",
+   "izvor": "https://fzs.sum.ba/studentska-sluzba/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "MEF",
+   "referada_email": "mef@sum.ba",
+   "telefon": "+387 36 335 616 (medicina) · 335 641 (dentalna)",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "PF",
+   "referada_email": "referada@pf.sum.ba",
+   "telefon": "+387 36 337 182",
+   "izvor": "https://pf.sum.ba/sluzbe/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "TKI",
+   "referada_email": "tki@sum.ba",
+   "telefon": "+387 36 842 924",
+   "izvor": "https://tki.sum.ba/",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "PiL",
+   "referada_email": "pil@pil.sum.ba",
+   "telefon": "+387 36 370 424",
+   "izvor": "https://mef.sum.ba/wp-content/uploads/2026/10/Vodic-za-buduce-studente_2026-2027_web-verzija_1779953058_34-1.pdf",
+   "provjeriti": true
+  },
+  {
+   "sastavnica": "Rektorat",
+   "referada_email": "mail@sum.ba",
+   "telefon": "+387 36 337 070",
+   "izvor": "https://sum.ba/",
+   "provjeriti": false
+  },
+  {
+   "sastavnica": "SUMIT (IT podrška)",
+   "referada_email": "podrska@sum.ba",
+   "telefon": "+387 63 047 074",
+   "izvor": "https://sumit.sum.ba/",
+   "provjeriti": false
+  }
+ ],
+ "grad": [
+  {
+   "naziv": "Stipendije Grada Mostara",
+   "opis": "Za 2021./22. Grad je dao 90 novih (226 ukupno) stipendija: 150 KM/mj za studij u Mostaru, 200 KM izvan. Noviji natječaji (2025.–2026.) objavljeni su samo za srednjoškolce deficitarnih zanimanja – za studente provjeriti.",
+   "url": "https://www.mostar.ba/category/investicije-gospodarstvo/javni-pozivi/",
+   "izvor": "https://www.mostar.ba/grad-mostar-za-stipendiranje-studenata-osigurao-357-000-km/",
+   "provjeriti": true
+  },
+  {
+   "naziv": "Javni pozivi i natječaji Grada",
+   "opis": "Svi javni pozivi (potpore, grantovi, zakupi) na jednom mjestu.",
+   "url": "https://www.mostar.ba/category/investicije-gospodarstvo/javni-pozivi/",
+   "izvor": "https://www.mostar.ba/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Mladi – grantovi za projekte mladih i Vijeće mladih",
+   "opis": "Odluka o grantovima za projekte mladih 2026., Strategija za mlade, Omladinska banka Mostar (poziv za asistente).",
+   "url": "https://www.mostar.ba/mladi/",
+   "izvor": "https://www.mostar.ba/mladi/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Služba za odgoj, obrazovanje, mlade i sport",
+   "opis": "Unutar Odjela za društvene djelatnosti; nadležna za obrazovanje, mlade i udruge.",
+   "url": "https://www.mostar.ba/odjel-za-drustvene-djelatnosti/",
+   "izvor": "https://www.mostar.ba/odjel-za-drustvene-djelatnosti/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Gradska uprava – kontakt i šalter",
+   "opis": "Hrvatskih branitelja 2, +387 36 447 400, grad.mostar@mostar.ba.",
+   "url": "https://www.mostar.ba/kontakt/",
+   "izvor": "https://www.mostar.ba/kontakt/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Područni uredi i mjesne zajednice",
+   "opis": "PU Jugozapad (Rodoč, Bijeli Brijeg, Cim…): 036 337 906 / 337 903; popis svih ureda i MZ.",
+   "url": "https://www.mostar.ba/podrucni-uredi-i-mjesne-zajednice/",
+   "izvor": "https://www.mostar.ba/podrucni-uredi-i-mjesne-zajednice/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Službeni dokumenti Grada",
+   "opis": "Odluke, službeni glasnik, liste prioriteta.",
+   "url": "https://mostar.ba/kategorija/sluzbeni-dokumenti/",
+   "izvor": "https://www.mostar.ba/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Javni gradski prijevoz – Mostar Bus",
+   "opis": "Gradsko poduzeće; studentska mjesečna karta 45/65/75 KM po zonama, kupnja kroz aplikaciju; prodajno mjesto na željezničkoj stanici.",
+   "url": "https://mostarbus.ba/mjesecne-karte-za-srednjoskolce-i-studente/",
+   "izvor": "https://mostarbus.ba/",
+   "provjeriti": true
+  },
+  {
+   "naziv": "Prijava boravišta (MUP HNŽ, ne Grad)",
+   "opis": "Prijava boravka se ne radi u Gradu nego u MUP-u HNŽ; obrazac besplatan, rok 15 dana.",
+   "url": "https://mup.hnzk.ba/bs//portal/objava/prebivaliste-boraviste-3-635494849990000000",
+   "izvor": "https://mup.hnzk.ba/bs//portal/objava/prebivaliste-boraviste-3-635494849990000000",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Županijske stipendije (HNŽ-K)",
+   "opis": "Natječaj Ministarstva prosvjete HNŽ-K; prijava na stipendije.monkshnk.gov.ba.",
+   "url": "https://stipendije.monkshnk.gov.ba",
+   "izvor": "https://stolac.city/wp-content/uploads/2025/11/a29ua3Vyc2ktamF2bmktcG96aXZpL2F0dGFjaG1lbnRzLWhyLzAxS0FIUTBROTJNM1lSUU1TRkRGMkZKSlFNLnBkZg.pdf",
+   "provjeriti": false
+  }
+ ],
+ "sustavi": [
+  {
+   "naziv": "eduID",
+   "url": "https://eduid.sum.ba",
+   "opis": "Jedinstvena prijava; oblik ID_korisnika@sum.ba. Preuzimanje: eduid.sum.ba/preuzimanje-identiteta; lozinku promijeniti u 48 h.",
+   "izvor": "https://web-admin.sum.ba/api/storage/Prirucnik_za_nove_studente_v1_1699016089_76.pdf",
+   "provjeriti": false
+  },
+  {
+   "naziv": "ISS – Informacijski sustav Sveučilišta",
+   "url": "https://is.sum.ba",
+   "opis": "Prijava/odjava ispita, zahtjevi za potvrde i prijepise.",
+   "izvor": "https://mef.sum.ba/studentska-referada/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Studomat",
+   "url": "https://studomat.sum.ba",
+   "opis": "Studentski portal (prijava ispita, e-indeks).",
+   "izvor": "https://sum.ba/",
+   "provjeriti": false
+  },
+  {
+   "naziv": "SUMARUM",
+   "url": "https://sumarum.sum.ba",
+   "opis": "Sustav za e-učenje.",
+   "izvor": "https://web-admin.sum.ba/api/storage/Prirucnik_za_nove_studente_v1_1699016089_76.pdf",
+   "provjeriti": false
+  },
+  {
+   "naziv": "ISSI – sveučilišne iskaznice",
+   "url": "https://issi.sum.ba",
+   "opis": "Digitalna/NFC iskaznica i e-indeks; upute za fotografiju: issi.sum.ba/dodavanje-fotografije/.",
+   "izvor": "https://web-admin.sum.ba/api/storage/Prirucnik_za_nove_studente_v1_1699016089_76.pdf",
+   "provjeriti": false
+  },
+  {
+   "naziv": "Službeni e-mail",
+   "url": "https://eduid.sum.ba",
+   "opis": "ime.prezime@<sastavnica>.sum.ba (npr. pero.peric@fgag.sum.ba), Google račun; preuzima se gumbom „Preuzimanje Google računa” na eduID profilu. eduID NIJE službena e-mail adresa.",
+   "izvor": "https://web-admin.sum.ba/api/storage/Prirucnik_za_nove_studente_v1_1699016089_76.pdf",
+   "provjeriti": false
+  }
+ ]
+}

@@ -70,12 +70,38 @@ const FAQ = [
   [/erasmus|inozemstv|razmjen/, 'Erasmus+ vodi Ured za međunarodnu suradnju pri Rektoratu (Trg hrvatskih velikana 1). Preporučena razina engleskog je B1.'],
   [/siguran|privatn|podac|screenshot/, 'Iskaznica je vezana za tajni ključ tvog mobitela, pa screenshot ne prolazi. Svaki put sam biraš što dijeliš, a QR vrijedi 2 minute i samo jednom.'],
 ];
+// postupci iz javnih izvora (mostar.json) po ključnim riječima
+const POSTUPCI = [
+  [/potvrd|uvjerenj|status studenta/, 'potvrda-o-statusu'], [/mirovanj|zamrz/, 'mirovanje-studija'], [/ispis/, 'ispis-sa-studija'],
+  [/prijelaz|prebac/, 'prijelaz'], [/priznavanj/, 'priznavanje-ispita'], [/vi[šs]u godin|upis.*godin/, 'upis-visa-godina'],
+  [/\bdom\b|domu|smje[sš]taj/, 'smjestaj-studentski-dom'], [/stipendij.*(hn[žz]|[žz]upanij)/, 'stipendija-hnz'], [/stipendij/, 'stipendija-grad-mostar'],
+  [/zaklad|financijsk.*pomo/, 'zaklada-sum-pomoc'], [/osiguranj|zdravstven/, 'zdravstveno-osiguranje'], [/boravi[sš]t/, 'prijava-boravista'],
+  [/osobn|cips/, 'osobna-iskaznica'], [/duplikat|izgubi.*indeks/, 'duplikat-indeksa'], [/iskaznic.*sveu|e-?indeks/, 'sveucilisna-iskaznica'],
+];
+const ok = (v) => v && !/^(—|-|nije objavljeno.*|prema natje[čc]aju)$/i.test(String(v).trim());
+function postupak(t) {
+  const hit = POSTUPCI.find(([re]) => re.test(t));
+  const o = hit && (MOSTAR.obrasci || []).find((x) => x.id === hit[1]);
+  if (!o) return '';
+  const koraci = (o.kako || []).slice(0, 4).map((k, i) => `${i + 1}. ${k}`).join('\n');
+  return `**${o.naziv}** (${o.tko})\n${koraci}${o.prilozi?.length ? `\nPrilozi: ${o.prilozi.join(', ')}.` : ''}${ok(o.cijena) ? `\nCijena: ${o.cijena}.` : ''}${ok(o.rok) ? `\nRok: ${o.rok}.` : ''}${o.url ? `\nObrazac: ${o.url}` : ''}${o.provjeriti ? '\n(Nije sve potvrđeno, provjeri u referadi.)' : ''}`;
+}
+
 function offlineAnswer(q) {
   const t = q.toLowerCase();
   const ob = TIM.obrazac(t);
+  const pp = postupak(t);
+  if (ob && pp) return `${pp}\n\nMogu je poslati umjesto tebe: dodirni **Neka agent pošalje**, potvrdi licem i agent dobije e-Punomoć samo za tu molbu.`;
+  if (pp) return pp;
   if (ob) return `To je **${ob.naziv}** (${ob.tko}). Mogu je napisati i poslati umjesto tebe: dodirni **Neka agent pošalje**, potvrdi licem i agent dobije e-Punomoć samo za tu molbu. Podatke uzima iz tvoje iskaznice, a ${ob.tko === 'referada' ? 'referada' : ob.tko} vidi da je punomoć prava.`;
-  const mj = (MOSTAR.mjesta || []).find((m) => m.naziv && t.includes(m.naziv.toLowerCase().split(' ').slice(-1)[0].slice(0, 6)));
-  if (/gdje|kako do/.test(t) && mj) return `**${mj.naziv}**: ${mj.adresa}${mj.radnoVrijeme ? ', ' + mj.radnoVrijeme : ''}. Otvori **Kampus → Karta** za upute u Google Mapsu.`;
+  const STOP = new Set(['mostar', 'mostaru', 'sveučilišta', 'sveučilišna', 'fakultet', 'studentski', 'studentska', 'grada', 'grad', 'studente', 'studenata', 'studenti', 'ured', 'centar']);
+  const score = (m) => {
+    const kr = /\(([^)]+)\)/.exec(m.naziv)?.[1]?.toLowerCase();
+    if (kr && kr.split(/[ ,]+/).some((k) => k.length > 1 && new RegExp('\\b' + k + '\\b').test(t))) return 3;
+    return m.naziv.toLowerCase().replace(/[()]/g, '').split(/\s+/).filter((w) => w.length > 4 && !STOP.has(w) && t.includes(w.slice(0, 6))).length;
+  };
+  const mj = (MOSTAR.mjesta || []).map((m) => [score(m), m]).sort((a, b) => b[0] - a[0]).find(([sc]) => sc > 0)?.[1];
+  if (/gdje|kako do/.test(t) && mj) return `**${mj.naziv}**: ${mj.adresa}${ok(mj.radnoVrijeme) ? ', ' + mj.radnoVrijeme : ''}.${ok(mj.kontakt) ? ' Kontakt: ' + mj.kontakt + '.' : ''} Otvori **Kampus → Karta** za upute u Google Mapsu.`;
   const hit = FAQ.find(([re]) => re.test(t));
   return hit ? hit[1] : 'Mogu ti pomoći s iskaznicom, menzom, rasporedom, ispitima, ocjenama, instalacijom aplikacije i snalaženjem na SUM-u. Pitaj, npr. "Kako prijavim ispit?" ili "Kako platim u menzi?"';
 }
@@ -145,4 +171,4 @@ async function chat(req, res, { messages, student }) {
   res.end();
 }
 
-module.exports = { chat, hasKey };
+module.exports = { chat, hasKey, offlineAnswer };
