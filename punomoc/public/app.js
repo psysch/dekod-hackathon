@@ -223,20 +223,60 @@ async function povuci() {
 }
 
 // ================= 2. ZASTUPNIK =================
+// ---------- QR: zastupnik ga pokaže na šalteru, ustanova skenira (/provjera.html) ----------
+let qrOn = false, qrTimer = null;
+async function noviQR() {
+  const o = trenutna(); if (!o) return null;
+  const z = { ovlast: o.id, dokument: o.dokument, ustanova: o.ustanova, svrha: o.svrha, nonce: crypto.randomUUID(), ts: Date.now() };
+  z.potpis = await sign(AG.priv, canonZahtjev(z));
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(z)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return location.origin + '/provjera.html#' + b;
+}
+async function crtajQR() {
+  const box = $('#qrbox'); if (!box) return;
+  const url = await noviQR(); if (!url) return;
+  const q = window.qrcode(0, 'L'); q.addData(url); q.make();
+  box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  const a = $('#qrlink'); if (a) a.href = url;
+  let t = 60; const c = $('#qrsec'); if (c) c.textContent = t;
+  clearInterval(qrTimer);
+  qrTimer = setInterval(() => { t--; const c2 = $('#qrsec'); if (!c2) return clearInterval(qrTimer); c2.textContent = t; if (t <= 0) crtajQR(); }, 1000);
+}
+function otvoriQR() { qrOn = true; renderAI(); }
+function zatvoriQR() { qrOn = false; clearInterval(qrTimer); renderAI(); }
+
 function renderAI() {
   const s = S();
   const o = trenutna();
   const el = $('#ai-body');
+  if (qrOn && o && aktivna()) {
+    el.innerHTML = `<div style="text-align:center;padding:6px 4px">
+      <div style="font-size:18px">Pokaži na šalteru</div>
+      <div class="note" style="margin:4px 0 12px">${esc(s.ustanovaKratko)} skenira kod i vidi što je ${esc(s.osoba)} dopustio/la</div>
+      <div id="qrbox" style="width:230px;height:230px;margin:0 auto;background:#fff;border-radius:16px;padding:8px;border:1px solid var(--outline2)"></div>
+      <div class="req" style="margin-top:12px;text-align:left"><div class="rows" style="margin-top:0">
+        <div class="r">${ic('doc')}<div><small>Smije</small><span>${esc(o.dokumentNaziv)}</span></div></div>
+        <div class="r">${ic('user')}<div><small>U ime</small><span>${esc(s.osoba)}</span></div></div></div></div>
+      <div class="note" style="margin-top:10px">Kod se mijenja za <b id="qrsec">60</b> s, pa ga nitko ne može fotografirati i iskoristiti kasnije. <a id="qrlink" target="_blank" rel="noopener" style="color:var(--primary)">Otvori provjeru</a></div>
+    </div>`;
+    $('#ai-try').innerHTML = `<button class="btn out full" id="qrzatvori">Zatvori</button>`;
+    $('#qrzatvori').onclick = zatvoriQR;
+    crtajQR();
+    return;
+  }
+  if (qrOn) { qrOn = false; clearInterval(qrTimer); }
   const msgs = chat.length ? chat : [{ tko: 'ai', t: s.pozdrav }];
   el.innerHTML = msgs.map((m) => m.tko === 'req' ? reqCard(m) : `<div class="msg ${m.tko === 'ana' ? 'me' : 'ai'} ${m.ton || ''}">${esc(m.t)}</div>`).join('');
   el.scrollTop = el.scrollHeight;
   const ima = !!o, dis = !ima || busy ? 'disabled' : '';
   const trazi = o ? o.dokumentNaziv : INFO.dokumenti[s.dokument];
+  const disQR = !aktivna() || busy ? 'disabled' : '';
   $('#ai-try').innerHTML = `<div class="lbl">Isprobaj</div>
+    <button class="trybtn" data-t="qr" ${disQR} style="border-color:var(--primary);color:var(--primary);font-weight:500">${ic('shield')} Pokaži QR na šalteru</button>
     <button class="trybtn" data-t="trazi" ${dis}>${ic('send')} ${esc(s.osoba.split(' ')[0])}: „Trebam: ${esc(lower(trazi))}.”</button>
     <button class="trybtn bad" data-t="drugo" ${dis}>${ic('doc')} ${esc(s.zastupnikKratko)} traži i: ${esc(lower(INFO.dokumenti[s.krivo]))}</button>
     <button class="trybtn bad" data-t="lopov" ${dis}>${ic('mask')} Netko ukrade ovlast i pošalje zahtjev</button>`;
-  $('#ai-try').querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => scenarij(b.dataset.t)));
+  $('#ai-try').querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => (b.dataset.t === 'qr' ? otvoriQR() : scenarij(b.dataset.t))));
 }
 const reqCard = (m) => `<div class="req"><div style="display:flex;align-items:center;gap:8px;font-weight:500">${ic('send')} Zahtjev: ${esc(m.kome)}</div>
   <div class="rows"><div class="r">${ic('doc')}<div><small>Traži</small><span>${esc(m.dokument)}</span></div></div>
@@ -283,6 +323,7 @@ function renderOpcina() {
   } else {
     html += `<div class="empty"><div class="big" style="background:#c4eed0;color:#0a3818">${ic('bank')}</div><h3>Čeka zahtjeve</h3><p style="margin:0">Prije nego što išta izda, sustav provjeri je li vlasnik stvarno dao ovlast, kome i za što.</p></div>`;
   }
+  html += `<a class="btn tonal full" href="/provjera.html" target="_blank" rel="noopener" style="text-decoration:none">${ic('shield')} Ekran za skeniranje</a>`;
   if (o && o.log.length) html += `<div class="lbl" style="margin-top:6px">Svi zahtjevi</div><div class="list">${o.log.map((l) => `<div class="li"><span class="dot ${l.ok ? 'ok' : 'no'}">${ic(l.ok ? 'check' : 'x', 'i')}</span><div class="tx">${esc(s.osoba)} · ${esc(INFO.dokumenti[l.kind] || l.kind)}<small class="${l.ok ? '' : 'no'}">${esc(l.reason)}</small></div><time>${sat(l.ts)}</time></div>`).join('')}</div>`;
   el.innerHTML = html;
 }

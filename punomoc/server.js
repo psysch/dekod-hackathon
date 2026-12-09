@@ -214,7 +214,7 @@ function provjeriZahtjev(z, { napadac }) {
   k(z.dokument === p.dokument, `Smije tražiti: ${DOKUMENTI[p.dokument]}`, `Ne smije tražiti: ${DOKUMENTI[z.dokument] || z.dokument}`);
   k(z.ustanova === p.ustanova, `Smije se obratiti: ${USTANOVE[p.ustanova]}`, `Ne smije se obratiti: ${USTANOVE[z.ustanova] || z.ustanova}`);
   const used = iskoristeno(m.id);
-  k(used < p.maxPuta, `Iskorišteno ${used} od ${p.maxPuta}`, `Ovlast je već iskorištena (${used} od ${p.maxPuta})`);
+  k(used < p.maxPuta, `Ima još korištenja (${p.maxPuta - used} od ${p.maxPuta})`, `Ovlast je već iskorištena (${used} od ${p.maxPuta})`);
 
   const ok = koraci.every((x) => x.ok);
   if (nov) run('INSERT OR IGNORE INTO nonces (nonce,ts) VALUES (?,?)', String(z.nonce), Date.now());
@@ -223,7 +223,7 @@ function provjeriZahtjev(z, { napadac }) {
   run('INSERT INTO actions (mandate_id,ts,kind,merchant,amount,ok,reason,by_agent) VALUES (?,?,?,?,?,?,?,?)',
     m.id, Date.now(), String(z.dokument), USTANOVE[z.ustanova] || String(z.ustanova), 0, ok ? 1 : 0, ok ? `Izdano, broj ${broj}` : razlog, napadac ? 0 : 1);
   push(m.user_id, { tip: 'zahtjev', ok });
-  return { ok, razlog, koraci, broj, dokumentNaziv: DOKUMENTI[z.dokument] || z.dokument, gradjaninIme: ime, svrha: z.svrha };
+  return { ok, razlog, koraci, broj, dokumentNaziv: DOKUMENTI[z.dokument] || z.dokument, gradjaninIme: ime, svrha: z.svrha, zastupnikIme: agent.name, ustanovaNaziv: USTANOVE[z.ustanova] || z.ustanova, vrijediDo: p.vrijediDo, maxPuta: p.maxPuta, iskoristeno: iskoristeno(m.id) };
 }
 
 // ---------------- uživo obavijesti (SSE) ----------------
