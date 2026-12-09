@@ -7,7 +7,6 @@ Nakon 5 minuta prekidaju. Glavnih slajdova je 8. Iza slajda „Rezerva” su sla
 - Aplikacija (`/aplikacija.html`): Profil → Očisti demo → prijava kao Ana. Glas pomoćnika isključi ako je dvorana bučna.
 - Drugi tab: `/provjera.html` (ekran šaltera).
 - **Snimite demo kao video** (QuickTime → Snimanje zaslona, 60–90 s) i držite ga otvorenog u slučaju da internet ili server zakaže.
-- Upišite imena tima na slajd 8.
 
 **Bodovanje** (100): usmena prezentacija 20 · odgovori na pitanja 20 · istraživanje 20 · primjenjivost 20 · izgled 10 · funkcionalnost 10. Istraživanje i primjenjivost nose 40, zato slajd 6 ne preskačite.
 
