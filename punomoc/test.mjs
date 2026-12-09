@@ -98,3 +98,35 @@ test('stari zahtjev (stariji od 2 min) se odbija', async () => {
   const r = await call('radnja', await act(ag.k, m.id, 'racuni', 10, { ts: Date.now() - 10 * 60e3 }));
   assert.equal(r.ok, false); assert.match(r.razlog, /STAR/);
 });
+
+test('v2: dijaspora → AI asistent → općina: dopušteno, odbijeno, povučeno', async () => {
+  const { canonOvlast, canonZahtjev } = require('./server.js');
+  const ana = await key(); const ag = await key(); const lopov = await key();
+  const u = await call('v2/kljuc', { jwk: ana.pub, ime: 'Ana' });
+  const a = await call('v2/kljuc', { jwk: ag.pub, ime: 'AI asistent', vrsta: 'agent' });
+  const o = { gradjanin: u.id, gradjaninIme: 'Ana', agent: a.id, agentKljuc: a.fp, dokument: 'rodni_list', ustanova: 'maticni', svrha: 'Vjenčanje u Njemačkoj', maxPuta: 1, vrijediDo: new Date(Date.now() + 7 * 864e5).toISOString(), nonce: 'n1' };
+  assert.equal((await call('v2/ovlast', { ovlast: o, potpis: await sign(lopov.k, canonOvlast(o)) })).status, 401);
+  const m = await call('v2/ovlast', { ovlast: o, potpis: await sign(ana.k, canonOvlast(o)) });
+  assert.equal(m.status, 'aktivna');
+  const zah = async (k, extra = {}) => { const z = { ovlast: m.id, dokument: 'rodni_list', ustanova: 'maticni', svrha: 'Vjenčanje', nonce: wc.randomUUID(), ts: Date.now(), ...extra }; z.potpis = await sign(k, canonZahtjev(z)); return z; };
+
+  const r1 = await call('v2/zahtjev', await zah(ag.k));
+  assert.equal(r1.ok, true); assert.ok(r1.broj);
+  // drugi dokument
+  const r2 = await call('v2/zahtjev', await zah(ag.k, { dokument: 'nekretnine' }));
+  assert.equal(r2.ok, false); assert.match(r2.razlog, /Ne smije tražiti/);
+  // već iskorišteno (1 od 1)
+  const r3 = await call('v2/zahtjev', await zah(ag.k));
+  assert.equal(r3.ok, false); assert.match(r3.razlog, /iskorištena/);
+  // lopov s ukradenim ID-om ovlasti
+  const r4 = await call('v2/zahtjev-napadac', await zah(lopov.k));
+  assert.equal(r4.ok, false); assert.match(r4.razlog, /nije poslao njezin asistent/);
+  // povlačenje: samo Ana
+  assert.equal((await call('v2/povuci', { ovlast: m.id, potpis: await sign(lopov.k, 'POVUCI:' + m.id) })).status, 401);
+  assert.equal((await call('v2/povuci', { ovlast: m.id, potpis: await sign(ana.k, 'POVUCI:' + m.id) })).status, 'opozvana');
+  const r5 = await call('v2/zahtjev', await zah(ag.k));
+  assert.equal(r5.ok, false); assert.match(r5.razlog, /povukla/);
+  const l = await call('lanac');
+  assert.equal(l.integritet.ok, true);
+  assert.ok(!JSON.stringify(l.blokovi).includes('Ana') && !JSON.stringify(l.blokovi).includes('rodni'));
+});

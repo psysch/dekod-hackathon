@@ -151,6 +151,63 @@ function view(m) {
   };
 }
 
+// ================= v2: dokumenti, ustanove, provjera zahtjeva =================
+const DOKUMENTI = {
+  rodni_list: 'Izvod iz matične knjige rođenih',
+  vjencani_list: 'Izvod iz matične knjige vjenčanih',
+  prebivaliste: 'Uvjerenje o prebivalištu',
+  nekretnine: 'Uvjerenje o posjedovanju nekretnina',
+};
+const USTANOVE = { maticni: 'Matični ured, općina (demo)', porezna: 'Porezna uprava (demo)' };
+const canonOvlast = (p) => JSON.stringify({ v: 2, gradjanin: p.gradjanin, gradjaninIme: p.gradjaninIme, agent: p.agent, agentKljuc: p.agentKljuc, dokument: p.dokument, ustanova: p.ustanova, svrha: p.svrha, maxPuta: p.maxPuta, vrijediDo: p.vrijediDo, nonce: p.nonce });
+const canonZahtjev = (z) => JSON.stringify({ ovlast: z.ovlast, dokument: z.dokument, ustanova: z.ustanova, svrha: z.svrha, nonce: z.nonce, ts: z.ts });
+
+function iskoristeno(id) { return get('SELECT COUNT(*) c FROM actions WHERE mandate_id=? AND ok=1', id).c; }
+function viewOvlast(m) {
+  const p = JSON.parse(m.payload);
+  const agent = get('SELECT id,name,fp FROM agents WHERE id=?', m.agent_id);
+  return {
+    id: m.id, status: m.status, hash: m.hash, created: m.created, revoked_at: m.revoked_at,
+    istekla: new Date(p.vrijediDo).getTime() < Date.now(), agentIme: agent?.name, ...p,
+    dokumentNaziv: DOKUMENTI[p.dokument], ustanovaNaziv: USTANOVE[p.ustanova], iskoristeno: iskoristeno(m.id),
+    log: all('SELECT * FROM actions WHERE mandate_id=? ORDER BY id DESC LIMIT 30', m.id),
+  };
+}
+
+function provjeriZahtjev(z, { napadac }) {
+  const koraci = [];
+  // svaki korak: naslov kad prolazi, i ljudska rečenica kad padne
+  const k = (ok, da, ne) => { koraci.push({ ok: !!ok, naslov: ok ? da : ne }); return !!ok; };
+  const m = get('SELECT * FROM mandates WHERE id=?', String(z.ovlast || ''));
+  if (!k(m, 'Ovlast postoji', 'Ovlast ne postoji')) return { ok: false, razlog: 'Ovlast ne postoji', koraci };
+  const p = JSON.parse(m.payload);
+  const user = get('SELECT * FROM users WHERE id=?', m.user_id);
+  const agent = get('SELECT * FROM agents WHERE id=?', m.agent_id);
+  const ime = p.gradjaninIme;
+
+  k(verify(JSON.parse(user.jwk), canonOvlast(p), m.sig), `Ovlast je potpisala ${ime} svojim mobitelom`, `Potpis građanina ne valja`);
+  k(onChain('OVLAST_IZDANA', m.hash), 'Ovlast je upisana u javni registar', 'Ovlasti nema u javnom registru');
+  k(m.status === 'aktivna' && !onChain('OVLAST_POVUCENA', m.hash), 'Ovlast nije povučena', `${ime} je povukla ovlast`);
+  k(new Date(p.vrijediDo).getTime() > Date.now(), 'Ovlast nije istekla', 'Ovlast je istekla');
+  k(verify(JSON.parse(agent.jwk), canonZahtjev(z), z.potpis), `Zahtjev je poslao baš njezin asistent (ključ ${p.agentKljuc.slice(0, 6)}…)`, 'Zahtjev nije poslao njezin asistent (krivi ključ)');
+  const svjez = Math.abs(Date.now() - Number(z.ts)) < 2 * 60e3;
+  const nov = !get('SELECT 1 FROM nonces WHERE nonce=?', String(z.nonce));
+  k(svjez && nov, 'Zahtjev je svjež i nije ponovljen', 'Zahtjev je star ili ponovljen');
+  k(z.dokument === p.dokument, `Smije tražiti: ${DOKUMENTI[p.dokument]}`, `Ne smije tražiti: ${DOKUMENTI[z.dokument] || z.dokument}`);
+  k(z.ustanova === p.ustanova, `Smije se obratiti: ${USTANOVE[p.ustanova]}`, `Ne smije se obratiti: ${USTANOVE[z.ustanova] || z.ustanova}`);
+  const used = iskoristeno(m.id);
+  k(used < p.maxPuta, `Iskorišteno ${used} od ${p.maxPuta}`, `Ovlast je već iskorištena (${used} od ${p.maxPuta})`);
+
+  const ok = koraci.every((x) => x.ok);
+  if (nov) run('INSERT OR IGNORE INTO nonces (nonce,ts) VALUES (?,?)', String(z.nonce), Date.now());
+  const razlog = ok ? null : koraci.find((x) => !x.ok).naslov;
+  const broj = ok ? `${String(Date.now()).slice(-6)}/2026` : null;
+  run('INSERT INTO actions (mandate_id,ts,kind,merchant,amount,ok,reason,by_agent) VALUES (?,?,?,?,?,?,?,?)',
+    m.id, Date.now(), String(z.dokument), USTANOVE[z.ustanova] || String(z.ustanova), 0, ok ? 1 : 0, ok ? `Izdano, broj ${broj}` : razlog, napadac ? 0 : 1);
+  push(m.user_id, { tip: 'zahtjev', ok });
+  return { ok, razlog, koraci, broj, dokumentNaziv: DOKUMENTI[z.dokument] || z.dokument, gradjaninIme: ime, svrha: z.svrha };
+}
+
 // ---------------- uživo obavijesti (SSE) ----------------
 const subs = new Map();
 function push(userId, ev) { for (const res of subs.get(userId) || []) res.write(`data: ${JSON.stringify(ev)}\n\n`); }
@@ -226,6 +283,64 @@ const routes = {
     return view(get('SELECT * FROM mandates WHERE id=?', m.id));
   },
 
+  // ================= v2: ovlast za javnu uslugu (dijaspora → AI agent → općina) =================
+  'GET /api/v2/info': () => ({ ime: IME, dokumenti: DOKUMENTI, ustanove: USTANOVE }),
+
+  // Osoba ili agent: registrira javni ključ (tajni ostaje na uređaju).
+  'POST /api/v2/kljuc': (b) => {
+    const jwk = cleanJwk(b.jwk);
+    if (jwk.kty !== 'EC' || jwk.crv !== 'P-256' || !jwk.x || !jwk.y) throw fail('Neispravan ključ');
+    const id = (b.vrsta === 'agent' ? 'a_' : 'k_') + rnd(8);
+    const fp = fingerprint(jwk);
+    if (b.vrsta === 'agent') run('INSERT INTO agents (id,name,jwk,fp,created) VALUES (?,?,?,?,?)', id, String(b.ime || 'AI asistent').slice(0, 40), JSON.stringify(jwk), fp, Date.now());
+    else run('INSERT INTO users (id,name,jwk,created) VALUES (?,?,?,?)', id, String(b.ime || 'Građanin').slice(0, 40), JSON.stringify(jwk), Date.now());
+    return { id, fp };
+  },
+
+  'POST /api/v2/ovlast': (b) => {
+    const p = b.ovlast || {};
+    const user = get('SELECT * FROM users WHERE id=?', String(p.gradjanin));
+    const agent = get('SELECT * FROM agents WHERE id=?', String(p.agent));
+    if (!user || !agent) throw fail('Nepoznat građanin ili agent');
+    if (agent.fp !== p.agentKljuc) throw fail('Ključ agenta ne odgovara');
+    if (!DOKUMENTI[p.dokument]) throw fail('Nepoznat dokument');
+    if (!USTANOVE[p.ustanova]) throw fail('Nepoznata ustanova');
+    if (!(Number.isInteger(p.maxPuta) && p.maxPuta >= 1 && p.maxPuta <= 5)) throw fail('Broj korištenja 1–5');
+    const exp = new Date(p.vrijediDo).getTime();
+    if (!(exp > Date.now() && exp < Date.now() + 31 * 864e5)) throw fail('Rok mora biti u sljedećih 30 dana');
+    const payload = canonOvlast(p);
+    if (!verify(JSON.parse(user.jwk), payload, b.potpis)) throw fail('Potpis građanina nije ispravan', 401);
+    const hash = sha(payload + '.' + b.potpis);
+    const id = 'o_' + rnd(8);
+    run('INSERT INTO mandates (id,user_id,agent_id,payload,sig,hash,created) VALUES (?,?,?,?,?,?,?)', id, user.id, agent.id, payload, String(b.potpis), hash, Date.now());
+    appendBlock('OVLAST_IZDANA', { hash });
+    push(user.id, { tip: 'ovlast' });
+    return viewOvlast(get('SELECT * FROM mandates WHERE id=?', id));
+  },
+
+  // Sve za demo ekran: ovlasti građanina + zahtjevi koje je općina primila.
+  'POST /api/v2/stanje': (b) => {
+    const ovlasti = all("SELECT * FROM mandates WHERE user_id=? AND json_extract(payload,'$.v')=2 ORDER BY created DESC LIMIT 5", String(b.gradjanin)).map(viewOvlast);
+    return { ovlasti };
+  },
+
+  // Agent šalje zahtjev općini, potpisan SVOJIM ključem. Općina (adapter) provjerava ovlast.
+  'POST /api/v2/zahtjev': (b) => provjeriZahtjev(b, { napadac: false }),
+  'POST /api/v2/zahtjev-napadac': (b) => provjeriZahtjev(b, { napadac: true }),
+
+  'POST /api/v2/povuci': (b) => {
+    const m = get('SELECT * FROM mandates WHERE id=?', String(b.ovlast));
+    if (!m) throw fail('Ovlast ne postoji', 404);
+    const user = get('SELECT * FROM users WHERE id=?', m.user_id);
+    if (!verify(JSON.parse(user.jwk), 'POVUCI:' + m.id, b.potpis)) throw fail('Ovlast može povući samo građanin', 401);
+    if (m.status !== 'opozvana') {
+      run("UPDATE mandates SET status='opozvana', revoked_at=? WHERE id=?", Date.now(), m.id);
+      appendBlock('OVLAST_POVUCENA', { hash: m.hash });
+    }
+    push(m.user_id, { tip: 'povuceno' });
+    return viewOvlast(get('SELECT * FROM mandates WHERE id=?', m.id));
+  },
+
   // Javni lanac: svatko ga može čitati i provjeriti. Nema osobnih podataka.
   'GET /api/lanac': () => ({ blokovi: all('SELECT * FROM ledger ORDER BY n DESC LIMIT 50').map((b) => ({ ...b, data: JSON.parse(b.data) })), integritet: verifyChain() }),
 };
@@ -272,4 +387,4 @@ if (require.main === module) {
   server.on('error', (e) => { if (e.code === 'EADDRINUSE') { console.error(`Port ${PORT} je zauzet. Već radi? Otvori http://localhost:${PORT}`); process.exit(1); } throw e; });
   server.listen(PORT, () => console.log(`${IME} radi na http://localhost:${PORT}`));
 }
-module.exports = { server, canonMandate, canonAction };
+module.exports = { server, canonMandate, canonAction, canonOvlast, canonZahtjev };

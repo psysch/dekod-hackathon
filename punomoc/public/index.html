@@ -3,186 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Punomoć · granice za AI agente</title>
-<meta name="description" content="Agentu ne daješ lozinku. Daješ mu punomoć: što smije, do kojeg iznosa i do kada.">
-<meta name="theme-color" content="#f4f1ea">
+<title>Punomoć</title>
+<meta name="description" content="Daj AI asistentu ovlast za jedan dokument, a ne lozinku. Općina provjeri ovlast, ti je povlačiš jednim dodirom.">
+<meta name="theme-color" content="#f0f4f9">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <style>
 :root{
-  --bg:#f4f1ea;--card:#fffdf8;--ink:#17150f;--ink2:#4a463c;--ink3:#8a8475;--line:#e4ddcd;--line2:#d6cdb8;
-  --stamp:#b3261e;--stamp-soft:#f6e3df;--ok:#1d6b45;--ok-soft:#e2f0e7;--bad:#b3261e;--bad-soft:#f8e4e1;
-  --agent:#14161b;--agent2:#1e2129;--agent-line:#2c303b;--agent-ink:#e9e7e1;--agent-ink3:#8d909a;--glow:#7cc4a2;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --primary:#0b57d0;--on-primary:#fff;--primary-c:#d3e3fd;--on-primary-c:#041e49;
+  --surface:#fff;--surface-c:#f0f4f9;--surface-ch:#e9eef6;--bg:#f8fafd;
+  --text:#1f1f1f;--text2:#444746;--text3:#747775;--outline:#c4c7c5;--outline2:#e1e3e1;
+  --ok:#146c2e;--ok-c:#c4eed0;--err:#b3261e;--err-c:#f9dedc;--warn-c:#ffdf99;
+  --font:"Google Sans","Product Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-button,textarea,input{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 8px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand b{font:600 21px/1 var(--serif);letter-spacing:-.01em}
-.brand span{color:var(--ink3);font-size:13.5px}
-.hero{display:grid;gap:22px;padding:34px 0 30px;border-bottom:1px solid var(--line)}
-.hero h1{margin:0;font:400 clamp(40px,7vw,76px)/.98 var(--serif);letter-spacing:-.025em;max-width:900px}
-.hero h1 em{color:var(--stamp)}
-.hero p{margin:0;max-width:640px;color:var(--ink2);font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 15px}
-.step i{font:italic 600 13px var(--serif);color:var(--stamp)}
-.step div{margin-top:4px;font-size:14px;line-height:1.4}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-nav.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);display:none;gap:6px;padding:10px 0;margin:0 -20px;padding-left:20px;padding-right:20px;border-bottom:1px solid var(--line)}
-nav.tabs a{flex:1;text-align:center;padding:9px 0;border-radius:12px;font-weight:600;font-size:14px;color:var(--ink3);text-decoration:none}
-nav.tabs a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line2)}
-@media(max-width:1020px){nav.tabs{display:flex}}
+.top{display:flex;align-items:center;gap:12px;max-width:1280px;margin:0 auto;padding:18px 20px 6px}
+.top .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.top .sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;color:var(--primary);font-weight:500;font-size:14px}
+.tbtn:hover{background:var(--surface-ch)}
+.lead{max-width:1280px;margin:0 auto;padding:4px 20px 18px;color:var(--text2);font-size:16px}
+.lead b{color:var(--text);font-weight:500}
 
-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr);gap:20px;padding:26px 0 60px;align-items:start}
-@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}}
-.col{display:flex;flex-direction:column;gap:16px;min-width:0;scroll-margin-top:70px}
-.label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.who{display:flex;align-items:center;gap:12px}
-.who .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 15px var(--serif)}
-.who b{display:block;font-size:15.5px}
-.who small{color:var(--ink3);font-family:var(--mono);font-size:12px}
-textarea{width:100%;resize:none;border:1px solid var(--line2);background:#fff;border-radius:16px;padding:13px 15px;font-size:16px;line-height:1.45;outline:none}
-textarea:focus{border-color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1px solid var(--line2);border-radius:999px;padding:6px 11px;font-size:13px;color:var(--ink2);background:transparent}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;transition:transform .12s,opacity .2s}
+.seg{display:none;max-width:520px;margin:0 auto 14px;padding:0 16px}
+.seg div{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--outline);border-radius:20px;overflow:hidden}
+.seg button{height:40px;font-size:14px;font-weight:500;border-left:1px solid var(--outline)}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--primary-c);color:var(--on-primary-c)}
+
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1280px;margin:0 auto;padding:0 20px 28px;align-items:start}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 10px 6px;font-size:14px;color:var(--text2)}
+.who .n{width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:500}
+.who b{color:var(--text);font-weight:500}
+.phone{background:var(--surface);border:1px solid var(--outline2);border-radius:32px;height:700px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 2px rgba(60,64,67,.12),0 2px 6px 2px rgba(60,64,67,.08)}
+.bar{display:flex;align-items:center;gap:12px;padding:18px 18px 10px}
+.bar .t{font-size:20px;flex:1}
+.bar .sub{display:block;font-size:12px;color:var(--text3)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:500;font-size:14px}
+.body{flex:1;overflow:auto;padding:6px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.body>*{flex-shrink:0}
+
+.card{background:var(--surface-c);border-radius:20px;padding:16px}
+.card.outline{background:var(--surface);border:1px solid var(--outline2)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 16px 10px;color:var(--text2)}
+.empty .big{width:72px;height:72px;border-radius:24px;background:var(--primary-c);color:var(--on-primary-c);display:grid;place-items:center}
+.empty .big svg{width:34px;height:34px}
+.empty h3{margin:6px 0 0;color:var(--text);font-weight:400;font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:22px;background:var(--primary);color:var(--on-primary);font-weight:500;font-size:14px;transition:box-shadow .15s,transform .1s}
+.btn:hover{box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line2)}
-.btn.red{background:var(--stamp);color:#fff}
+.btn:disabled{background:#1f1f1f1f;color:#1f1f1f61;box-shadow:none;cursor:default}
+.btn.tonal{background:var(--primary-c);color:var(--on-primary-c)}
+.btn.out{background:none;border:1px solid var(--outline);color:var(--primary)}
+.btn.danger{background:none;border:1px solid var(--outline);color:var(--err)}
 .btn.full{width:100%}
-.row{display:flex;gap:8px;margin-top:14px}
-.err{margin-top:10px;color:var(--bad);font-size:14px}
+.lbl{font-size:12px;font-weight:500;color:var(--text2);margin:4px 2px 6px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--outline);font-size:13.5px;font-weight:500;color:var(--text2);background:var(--surface)}
+.chip.on{background:var(--primary-c);border-color:var(--primary-c);color:var(--on-primary-c)}
+.chip.on::before{content:"";width:14px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(1px,-2px)}
+.field{height:48px;width:100%;border:1px solid var(--outline);border-radius:8px;padding:0 14px;background:var(--surface);outline:none}
+.field:focus{border:2px solid var(--primary);padding:0 13px}
+.status{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:500}
+.status.ok{background:var(--ok-c);color:var(--ok)}
+.status.off{background:var(--surface-ch);color:var(--text2)}
+.rows{display:grid;gap:10px;margin-top:12px}
+.r{display:flex;gap:12px;align-items:flex-start}
+.r svg{color:var(--text2);margin-top:1px}
+.r small{display:block;color:var(--text3);font-size:12px}
+.r span{font-size:14.5px}
+.prog{height:6px;background:var(--surface-ch);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--primary);border-radius:3px}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--outline2)}
+.li:first-child{border-top:0}
+.dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center}
+.dot.ok{background:var(--ok-c);color:var(--ok)}
+.dot.no{background:var(--err-c);color:var(--err)}
+.dot svg{width:18px;height:18px}
+.li .tx{flex:1;min-width:0;font-size:14px}
+.li .tx small{display:block;color:var(--text3);font-size:12.5px}
+.li .tx small.no{color:var(--err)}
+.li time{font-size:12px;color:var(--text3)}
 
-/* dokument punomoći */
-.doc{position:relative;margin-top:16px;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:22px 22px 20px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(40,30,10,.35)}
-.doc h3{margin:0 0 2px;font:600 22px/1.1 var(--serif);letter-spacing:-.01em}
-.doc .sub{color:var(--ink3);font-size:13px}
-.doc dl{display:grid;grid-template-columns:118px minmax(0,1fr);gap:9px 12px;margin:16px 0 0}
-.doc dt{color:var(--ink3);font-size:13px;padding-top:1px}
-.doc dd{margin:0;font-size:14.5px}
-.doc dd b{font-weight:650}
-.doc .tag{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:999px;background:var(--stamp-soft);color:var(--stamp);font-size:13px;font-weight:600}
-.doc .fp{font-family:var(--mono);font-size:12.5px;background:#f3f0e8;padding:2px 6px;border-radius:6px}
-.stamp{position:absolute;right:16px;top:14px;width:84px;height:84px;border-radius:50%;border:2.5px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;text-align:center;font:700 10px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg);opacity:.9}
-.stamp::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid var(--stamp)}
-.stamp.off{opacity:.18;border-style:dashed}
-.stamp.void{color:var(--ink3);border-color:var(--ink3)}
-.stamp.void::before{border-color:var(--ink3)}
-.stamp.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{transform:rotate(-30deg) scale(1.8);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.9}}
-.bar{height:8px;border-radius:99px;background:#efe9dc;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .5s}
-.void-line{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(179,38,30,.5) 50%,transparent calc(50% + 1px))}
+/* chat */
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.msg.me{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--surface-c);border-bottom-left-radius:6px}
+.msg.ai.ok{background:var(--ok-c);color:#0a3818}
+.msg.ai.no{background:var(--err-c);color:#410e0b}
+.req{align-self:stretch;border:1px solid var(--outline2);border-radius:16px;padding:14px;background:var(--surface)}
+.req .rows{margin-top:8px}
+.fp{font-family:var(--mono);font-size:12.5px;background:var(--surface-c);padding:2px 6px;border-radius:6px}
+.try{border-top:1px solid var(--outline2);padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.try .lbl{margin:0 2px}
+.trybtn{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--outline2);font-size:13.5px;color:var(--text2)}
+.trybtn:hover{background:var(--surface-c)}
+.trybtn:disabled{opacity:.45;cursor:default}
+.trybtn.bad svg{color:var(--err)}
 
-/* agent */
-.agent{background:var(--agent);color:var(--agent-ink);border-radius:22px;padding:20px;border:1px solid #0d0e12}
-.agent .who .av{background:linear-gradient(135deg,#2a2f3a,#121419);color:var(--glow);border:1px solid var(--agent-line)}
-.agent .who small{color:var(--agent-ink3)}
-.agent .label{color:var(--agent-ink3)}
-.agent p{color:var(--agent-ink3);font-size:13.5px;margin:12px 0 0}
-.task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--agent2);border:1px solid var(--agent-line);color:var(--agent-ink);margin-top:8px;transition:border-color .15s,background .15s}
-.task:hover{border-color:#454b58}
-.task:disabled{opacity:.4;cursor:default}
-.task .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:#262a33;font-size:16px}
-.task b{display:block;font-size:14.5px;font-weight:600}
-.task small{color:var(--agent-ink3);font-size:12.5px}
-.task .amt{margin-left:auto;font:600 15px var(--mono);white-space:nowrap}
-.task.thief{border-style:dashed;border-color:#5a2a27;background:#1d1414}
-.task.thief .ic{background:#3a1d1b}
-.custom{display:flex;gap:8px;margin-top:8px}
-.custom input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--agent-line);background:var(--agent2);color:var(--agent-ink);padding:0 12px;outline:none}
-.custom select{height:44px;border-radius:12px;border:1px solid var(--agent-line);background:var(--agent2);color:var(--agent-ink);padding:0 8px}
-.custom .btn{height:44px;background:var(--agent-ink);color:var(--agent)}
-
-/* rezultat provjere */
-.res{border-radius:18px;padding:16px;border:1px solid}
-.res.ok{background:var(--ok-soft);border-color:#b9dcc6}
-.res.bad{background:var(--bad-soft);border-color:#ecc0ba}
-.res h4{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
-.res.ok h4{color:var(--ok)}.res.bad h4{color:var(--bad)}
-.res ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
-.res li{display:flex;gap:8px;font-size:13.5px;color:var(--ink2);opacity:0;animation:in .25s forwards}
-.res li span{width:16px;flex:none;font-weight:700}
-.res li.y span{color:var(--ok)}.res li.n span{color:var(--bad)}.res li.n{color:var(--bad);font-weight:600}
+/* rezultat na šalteru */
+.verdict{border-radius:20px;padding:18px}
+.verdict.ok{background:var(--ok-c);color:#0a3818}
+.verdict.no{background:var(--err-c);color:#410e0b}
+.verdict h3{margin:0;font-size:22px;font-weight:400;display:flex;align-items:center;gap:10px}
+.verdict p{margin:6px 0 0;font-size:14.5px}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}
+.steps li{display:flex;gap:8px;font-size:13px;opacity:0;animation:in .25s forwards}
+.steps li b{font-weight:500}
 @keyframes in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.doc{border:1px solid var(--outline2);border-radius:12px;padding:14px;background:#fff;color:var(--text);font-size:13px;margin-top:12px;position:relative}
+.doc h4{margin:0 0 4px;font-size:15px;font-weight:500}
+.doc .wm{position:absolute;right:12px;top:12px;font-size:10.5px;font-weight:500;letter-spacing:.08em;color:var(--err);border:1.5px solid var(--err);border-radius:6px;padding:2px 6px;transform:rotate(-6deg)}
+.note{font-size:12.5px;color:var(--text3);line-height:1.5}
 
-/* zapis i lanac */
-.feed{display:flex;flex-direction:column}
-.feed .it{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
-.feed .it:first-child{border-top:0}
-.feed .dot{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
-.feed .y .dot{background:var(--ok-soft);color:var(--ok)}.feed .n .dot{background:var(--bad-soft);color:var(--bad)}
-.feed .t{flex:1;min-width:0;font-size:14px;line-height:1.35}
-.feed .t small{display:block;color:var(--ink3);font-size:12.5px}
-.feed .n .t small{color:var(--bad)}
-.feed time{font:12px var(--mono);color:var(--ink3)}
-.empty{color:var(--ink3);font-size:14px;padding:6px 0}
-.block{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
-.block:first-of-type{border-top:0}
-.block .n{font:12px var(--mono);color:var(--ink3);padding-top:2px}
-.block b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.block b.i{color:var(--ok)}.block b.o{color:var(--stamp)}.block b.p{color:var(--ink3)}
-.block code{display:block;font:11.5px var(--mono);color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.integ{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ok)}
-.note{font-size:13px;color:var(--ink3);line-height:1.5}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink3);font-size:13px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;transition:.25s;z-index:20;max-width:calc(100% - 32px)}
+.reg{max-width:1280px;margin:0 auto;padding:0 20px 40px}
+.reg .card{background:var(--surface);border:1px solid var(--outline2)}
+.blk{display:grid;grid-template-columns:44px 150px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--outline2);font-size:13px}
+.blk:first-child{border-top:0}
+.blk .n{font-family:var(--mono);color:var(--text3)}
+.blk code{font-family:var(--mono);color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);opacity:0;background:#303030;color:#f2f2f2;padding:14px 18px;border-radius:8px;font-size:14px;transition:.2s;z-index:9;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translateX(-50%)}
+
+@media(max-width:1060px){
+  .seg{display:block}
+  .stage{grid-template-columns:minmax(0,1fr);max-width:520px;padding:0 16px 24px}
+  .stage>section{display:none}
+  .stage>section.on{display:block}
+  .phone{height:auto;min-height:620px}
+  .lead{padding:4px 16px 14px}
+  .top{padding:16px 16px 4px}
+  .reg{padding:0 16px 32px}
+  .blk{grid-template-columns:36px minmax(0,1fr)}
+  .blk code{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="/logo.svg" width="34" height="34" alt=""><b id="ime">Punomoć</b><span>granice za AI agente</span></div>
-  </header>
+<div class="top">
+  <div class="logo"><img src="/logo.svg" width="30" height="30" alt=""> Punomoć</div>
+  <div class="sp"></div>
+  <a class="tbtn" href="/prezentacija.html">Prezentacija</a>
+  <button class="tbtn" id="reset">Očisti demo</button>
+</div>
+<p class="lead"><b>Ana živi u Njemačkoj i treba rodni list iz BiH.</b> Umjesto da dolazi ili daje lozinke, svom AI asistentu da ovlast za <b>jedan dokument</b>. Općina provjeri ovlast prije nego što išta izda.</p>
 
-  <section class="hero">
-    <h1>Agentu ne daješ lozinku.<br><em>Daješ mu punomoć.</em></h1>
-    <p>Napišeš što AI agent smije, do kojeg iznosa i do kada. Mobitel to potpiše. Agent svaku radnju potpisuje svojim ključem, a sve preko granica se odbija. Opozivaš jednim dodirom.</p>
-    <div class="steps">
-      <div class="step"><i>1. Ti</i><div>Napišeš granice običnom rečenicom.</div></div>
-      <div class="step"><i>2. Mobitel</i><div>Potpiše punomoć ključem koji nikad ne izlazi s uređaja.</div></div>
-      <div class="step"><i>3. Agent</i><div>Radi u tvoje ime i svaku radnju potpisuje svojim ključem.</div></div>
-      <div class="step"><i>4. Provjera</i><div>Trgovac provjeri potpise i granice. Na lancu je samo otisak.</div></div>
-    </div>
+<div class="seg"><div id="seg"><button data-s="ana" class="on">Ana</button><button data-s="ai">Asistent</button><button data-s="opcina">Općina</button></div></div>
+
+<main class="stage">
+  <section id="ana" class="on">
+    <div class="who"><span class="n">1</span><b>Ana</b> · mobitel, Njemačka</div>
+    <div class="phone"><div class="bar"><span class="t">Punomoć</span><span class="av" style="background:#fbd8ce;color:#7a2a12">A</span></div><div class="body" id="ana-body"></div></div>
   </section>
+  <section id="ai">
+    <div class="who"><span class="n">2</span><b>Anin AI asistent</b> · radi za nju</div>
+    <div class="phone"><div class="bar"><span class="av" style="background:var(--primary-c);color:var(--on-primary-c)" id="ai-av"></span><span class="t">Asistent<span class="sub">simuliran · u stvarnosti npr. lokalni model</span></span></div><div class="body" id="ai-body"></div><div class="try" id="ai-try"></div></div>
+  </section>
+  <section id="opcina">
+    <div class="who"><span class="n">3</span><b>Matični ured</b> · općina u BiH</div>
+    <div class="phone"><div class="bar"><span class="av" style="background:#c4eed0;color:#0a3818" id="op-av"></span><span class="t">Pristigli zahtjevi<span class="sub">Matični ured, općina (demo)</span></span></div><div class="body" id="op-body"></div></div>
+  </section>
+</main>
 
-  <nav class="tabs" id="tabs"><a href="#ti" class="on">Ti</a><a href="#agent">Agent</a><a href="#lanac">Lanac</a></nav>
-
-  <main>
-    <section class="col" id="ti">
-      <div class="label">Ti · tvoj mobitel</div>
-      <div id="ti-body"></div>
-    </section>
-
-    <section class="col" id="agent">
-      <div class="label">Agent · radi u tvoje ime</div>
-      <div id="agent-body"></div>
-      <div id="rezultat"></div>
-    </section>
-
-    <section class="col" id="lanac">
-      <div class="label">Što je agent radio</div>
-      <div class="card"><div class="feed" id="feed"><div class="empty">Još ništa.</div></div></div>
-      <div class="label">Javni lanac <span class="integ" id="integ"></span></div>
-      <div class="card"><div id="blokovi"></div>
-        <p class="note">Ovo vidi svatko. Samo otisci: da je punomoć izdana i da je opozvana. Nikad ime, iznos ni što agent smije. Svaki blok nosi otisak prethodnog, pa se ništa ne može tiho promijeniti.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>Tim Dekod · Hackathon by SUMIT 2026 · Demo: ključevi tebe i agenta žive u ovom pregledniku. U stvarnosti tvoj ključ je u mobitelu, a agentov kod agenta.</footer>
+<div class="reg">
+  <div class="lbl" style="font-size:13px">Javni registar ovlasti <span id="integ"></span></div>
+  <div class="card"><div id="blokovi"></div><p class="note" style="margin:10px 0 0">Ovo može provjeriti bilo koja ustanova. Tu su samo otisci: da je ovlast izdana i da je povučena. Nikad ime, dokument ni svrha.</p></div>
 </div>
 <div class="toast" id="toast"></div>
 <script src="/app.js" type="module"></script>
