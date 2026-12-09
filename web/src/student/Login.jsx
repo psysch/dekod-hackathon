@@ -48,7 +48,7 @@ export default function Login({ onDone }) {
         <div className="relative mt-10 lg:mt-auto">
           <h1 className="display text-[44px] lg:text-[68px] leading-[0.98]">Cijeli studij.<br /><em className="text-[#9fc2e3]">U džepu.</em></h1>
           <p className="mt-5 max-w-[460px] text-[16px] lg:text-[18px] leading-relaxed text-white/70">
-            Iskaznica, raspored, ispiti, menza, knjižnica i vodič za brucoše. Jedna prijava preko eduID-a, nula papira.
+            Pitaj bilo što o studiju i Mostaru, a AI agent obavi papirologiju uz tvoju e-Punomoć. Iskaznica, raspored, ispiti i menza na jednom mjestu.
           </p>
           <div className="mt-8 hidden lg:grid grid-cols-3 gap-3 max-w-[560px]">
             {[[ShieldCheck, 'Dijeliš samo nužno', 'Menza vidi 2 od 11 podataka'], [Fingerprint, 'Bez lozinke', 'Otključavaš licem ili otiskom'], [KeyRound, 'Provjerljivo', 'Potpis sveučilišta, opoziv na lancu']].map(([I, t, s]) => (
