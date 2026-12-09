@@ -51,6 +51,7 @@ const LJUDI = {
   ana: { ime: 'Ana Marić', kratko: 'Ana', av: 'A', cls: 'a1', vrsta: 'user', opis: 'živi u Njemačkoj' },
   ivan: { ime: 'Ivan Marić', kratko: 'Ivan', av: 'I', cls: 'a2', vrsta: 'agent', odnos: 'brat', opis: 'brat, Mostar' },
   marko: { ime: 'Marko Marić', kratko: 'Marko', av: 'M', cls: 'a3', vrsta: 'agent', odnos: 'sin', opis: 'sin, Mostar' },
+  salter: { ime: 'Šalter · službenica', kratko: 'Šalter', av: 'Š', cls: 'a4', vrsta: 'salter', opis: 'skenira QR i provjerava ovlast' },
   asistent: { ime: 'AI asistent', kratko: 'Asistent', av: 'AI', cls: 'a5', vrsta: 'agent', odnos: 'AI asistent', opis: 'šalje zahtjeve elektronski, ne ide na šalter', ai: true },
 };
 const KAT = [
@@ -100,6 +101,7 @@ let glas = store.get('glas') ?? true;
 let vidjeno = store.get('vidjeno') || {};
 const ja = () => LJUDI[JA];
 const jeVlasnik = () => JA === 'ana';
+const jeSalter = () => JA === 'salter';
 const aktivna = (o) => o.status === 'aktivna' && !o.istekla && o.iskoristeno < o.maxPuta;
 const statusOv = (o) => o.status === 'opozvana' ? ['off', 'Povučena'] : o.istekla ? ['off', 'Istekla'] : o.iskoristeno >= o.maxPuta ? ['off', 'Iskorištena'] : ['ok', '● Aktivna'];
 const osobaZaAgenta = (agentId) => Object.keys(LJUDI).find((k) => R[k] && R[k].id === agentId);
@@ -117,7 +119,7 @@ function govori(t) {
 
 async function racuni() {
   for (const k of Object.keys(LJUDI)) {
-    if (R[k]) continue;
+    if (R[k] || LJUDI[k].vrsta === 'salter') continue;
     const kl = await noviKljuc();
     const r = await api('v2/kljuc', { jwk: kl.pub, ime: LJUDI[k].ime, vrsta: LJUDI[k].vrsta });
     R[k] = { id: r.id, fp: r.fp, ...kl };
@@ -129,7 +131,7 @@ async function osvjezi() {
   if (!R.ana) return;
   const prije = dane;
   dane = (await api('v2/stanje', { gradjanin: R.ana.id })).ovlasti.map(CISTI);
-  primljene = jeVlasnik() ? [] : (await api('v2/primljene', { agent: R[JA].id })).ovlasti.map(CISTI);
+  primljene = jeVlasnik() || jeSalter() ? [] : (await api('v2/primljene', { agent: R[JA].id })).ovlasti.map(CISTI);
   obavijesti(prije);
   render();
 }
@@ -164,16 +166,24 @@ function spoji() {
 // ---------- navigacija ----------
 function idi(ime, extra = {}) { if (ime === 'registar') LANAC = null; E = { ime, ...extra }; render(); const s = $('#screen'); if (s) s.scrollTop = 0; }
 function renderNav() {
-  const tabs = jeVlasnik() ? [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Ovlasti'], ['pomocnik', 'mic', 'Pomoćnik'], ['profil', 'user', 'Profil']]
-    : [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Primljene'], ['profil', 'user', 'Profil']];
+  const tabs = jeSalter() ? [['pocetna', 'qr', 'Skener'], ['profil', 'user', 'Profil']]
+    : jeVlasnik() ? [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Ovlasti'], ['osobe', 'user', 'Osobe'], ['pomocnik', 'mic', 'Pomoćnik'], ['profil', 'id', 'Profil']]
+    : [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Primljene'], ['osobe', 'user', 'Osobe'], ['profil', 'id', 'Profil']];
   const nav = $('#nav');
-  const skrij = !store.get('prijavljen') || ['nova', 'qr', 'detalj', 'gotovo', 'registar', 'osobe', 'povezi', 'mojkod'].includes(E.ime);
+  const skrij = !store.get('prijavljen') || ['nova', 'qr', 'detalj', 'gotovo', 'registar', 'povezi', 'mojkod'].includes(E.ime);
   nav.style.display = skrij ? 'none' : '';
   nav.style.gridTemplateColumns = `repeat(${tabs.length},1fr)`;
   nav.innerHTML = tabs.map(([k, i, t]) => `<button data-k="${k}" class="${E.ime === k ? 'on' : ''}"><span class="ico">${ic(i)}</span>${t}</button>`).join('');
   nav.querySelectorAll('button').forEach((b) => (b.onclick = () => idi(b.dataset.k)));
 }
+function renderUloge() {
+  const u = document.getElementById('uloge'); if (!u) return;
+  const opis = { ana: 'daje ovlasti', ivan: 'brat · pokazuje QR', marko: 'sin · podiže pošiljke', salter: 'skenira QR', asistent: 'AI · šalje zahtjeve' };
+  u.innerHTML = Object.entries(LJUDI).map(([k, p]) => `<button data-uloga="${k}" style="display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid ${JA === k ? '#0b57d0' : '#dadce0'};background:${JA === k ? '#d3e3fd' : '#fff'};cursor:pointer;font:inherit;color:#1f1f1f"><span class="av ${p.cls}" style="width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;flex:none">${p.av}</span><span style="display:grid"><b style="font-weight:500;font-size:14px">${esc(p.kratko)}</b><small style="color:#5f6368;font-size:12px">${opis[k] || ''}</small></span></button>`).join('');
+  u.querySelectorAll('[data-uloga]').forEach((b) => (b.onclick = async () => { if (!store.get('prijavljen')) return toast('Prvo se prijavite.'); JA = b.dataset.uloga; store.set('ja', JA); toast(`Sad je ovo mobitel: ${ja().ime}`); E = { ime: 'pocetna' }; await osvjezi(); }));
+}
 function render() {
+  renderUloge();
   const el = $('#screen');
   if (!store.get('prijavljen')) { el.innerHTML = uvod(); vezi(); renderNav(); return; }
   const f = { pocetna, ovlasti, pomocnik, profil, nova, detalj, gotovo, qr, registar, osobe, povezi, mojkod }[E.ime] || pocetna;
@@ -206,7 +216,15 @@ function uvod() {
     <p class="note" style="text-align:center;margin:0">Identitet potvrđuje država (e-IDDEEA). U demu je prijava simulirana.</p></div></div>`;
 }
 
+function pocetnaSalter() {
+  return `<div class="appbar"><h2 style="padding-left:12px">Šalter</h2></div>
+  <div class="pad" style="padding-top:0;gap:10px">
+    <p class="note" style="margin:0">Zastupnik pokaže QR s mobitela. Skenirajte ga i odmah vidite smije li, za što i u čije ime. Uz to provjerite njegovu osobnu, kao i danas.</p>
+    <div style="border:1px solid var(--line);border-radius:20px;overflow:hidden;height:560px;background:#f8fafd"><iframe src="/provjera.html" allow="camera" title="Skener" style="width:100%;height:100%;border:0"></iframe></div>
+  </div>`;
+}
 function pocetna() {
+  if (jeSalter()) return pocetnaSalter();
   if (!jeVlasnik()) return pocetnaZastupnik();
   const akt = dane.filter(aktivna);
   const dogadaji = [];
@@ -408,7 +426,7 @@ function registar() {
 function kontrolni(k) { let h = 0; for (const c of String(R[k]?.id || k)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % 10000).padStart(4, '0').split('').join(' '); }
 function osobe() {
   const moje = jeVlasnik() ? ['ivan', 'marko', 'asistent'] : ['ana'];
-  return `<div class="appbar"><button class="iconbtn" data-go="profil">${ic('back')}</button><h2>Moje osobe</h2></div>
+  return `<div class="appbar"><h2 style="padding-left:12px">Moje osobe</h2></div>
   <div class="pad" style="padding-top:0">
     <p class="note" style="margin:0">${jeVlasnik() ? 'Osobe kojima možete dati ovlast. Povezivanje samo po sebi ne daje nikakvo pravo.' : 'Osobe koje vam mogu dati ovlast.'}</p>
     ${moje.map((k) => { const p = LJUDI[k]; return `<div class="opt" style="cursor:default"><span class="av ${p.cls}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:500">${p.av}</span><span>${esc(p.ime)}<small>${p.ai ? 'AI asistent · povezan ključem, bez lozinke' : esc(p.odnos || p.opis) + ' · povezani skeniranjem koda'} · ${ic('lock')} ${esc((R[k]?.fp || R[k]?.id || '').slice(0, 8))}</small></span></div>`; }).join('')}
@@ -457,10 +475,10 @@ function profil() {
       <div class="r">${ic('id')}<div><small>Identitet</small><span>Potvrđen (e-IDDEEA, demo)</span></div></div>
       <div class="r">${ic('lock')}<div><small>Ključ ovog mobitela</small><span style="font-family:var(--mono);font-size:14px">${esc((R[JA]?.fp || R[JA]?.id || '').slice(0, 16))}</span></div></div>
     </div></div>
-    <button class="opt" data-go="osobe"><span class="b">${ic('user')}</span><span>${jeVlasnik() ? 'Moje osobe' : 'Moj kod i osobe'}<small>${jeVlasnik() ? 'Ivan, Marko, AI asistent · dodaj novu osobu' : 'Kako vas netko poveže sa sobom'}</small></span></button>
+    ${jeSalter() ? '' : `<button class="opt" data-go="osobe"><span class="b">${ic('user')}</span><span>${jeVlasnik() ? 'Moje osobe' : 'Moj kod i osobe'}<small>${jeVlasnik() ? 'Ivan, Marko, AI asistent · dodaj novu osobu' : 'Kako vas netko poveže sa sobom'}</small></span></button>`}
     <button class="opt" data-act="glas"><span class="b">${ic(glas ? 'vol' : 'mute')}</span><span>Pomoćnik govori naglas<small>${glas ? 'Uključeno' : 'Isključeno'}</small></span></button>
     <div class="grp">${ic('swap')} Demo: čiji je ovo mobitel?</div>
-    ${Object.entries(LJUDI).map(([k, p]) => `<button class="opt ${JA === k ? 'on' : ''}" data-act="racun" data-k="${k}"><span class="av ${p.cls}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:500">${p.av}</span><span>${esc(p.ime)}<small>${k === 'ana' ? 'daje ovlasti' : p.ai ? 'AI: prima ovlasti, šalje zahtjeve elektronski' : 'prima ovlasti, pokazuje QR'}</small></span></button>`).join('')}
+    ${Object.entries(LJUDI).map(([k, p]) => `<button class="opt ${JA === k ? 'on' : ''}" data-act="racun" data-k="${k}"><span class="av ${p.cls}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:500">${p.av}</span><span>${esc(p.ime)}<small>${k === 'ana' ? 'daje ovlasti' : k === 'salter' ? 'skenira QR na šalteru' : p.ai ? 'AI: prima ovlasti, šalje zahtjeve elektronski' : 'prima ovlasti, pokazuje QR'}</small></span></button>`).join('')}
     <button class="opt" data-go="registar"><span class="b">${ic('chain')}</span><span>Javni registar (Web3)<small>Otisci svih ovlasti, nitko ih ne može tiho obrisati</small></span></button>
     <a class="opt" href="/provjera.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="b">${ic('qr')}</span><span>Ekran za šalter<small>Skenira QR kamerom</small></span></a>
     <button class="btn out full" data-act="ocisti">Očisti demo</button>
