@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Punomoć</title>
-<meta name="description" content="Daj AI asistentu ovlast za jedan dokument, a ne lozinku. Općina provjeri ovlast, ti je povlačiš jednim dodirom.">
+<meta name="description" content="Daj bližnjem ovlast za jednu stvar na šalteru. Šalter skenira QR, ti je povlačiš jednim dodirom ili glasom.">
 <meta name="theme-color" content="#f0f4f9">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <style>
@@ -128,6 +128,35 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .blk:first-child{border-top:0}
 .blk .n{font-family:var(--mono);color:var(--text3)}
 .blk code{font-family:var(--mono);color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* pomoćnik */
+.body.pom .msg{font-size:17px;line-height:1.5;max-width:92%}
+.pchips{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.pchip{min-height:48px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--primary);color:var(--primary);font-size:16px;font-weight:500;text-align:left;background:var(--surface)}
+.pchip:hover{background:var(--primary-c)}
+.pomfoot:empty{display:none}
+.pomfoot{gap:10px}
+.microw{display:flex;align-items:center;gap:14px}
+.mic{width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 6px rgba(11,87,208,.35)}
+.mic svg{width:30px;height:30px}
+.mic.on{background:var(--err);animation:slusa 1.2s infinite}
+@keyframes slusa{0%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}70%{box-shadow:0 0 0 16px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+.miclbl{font-size:15px;color:var(--text2);line-height:1.35}
+.miclbl b{display:block;color:var(--text);font-weight:500;font-size:16px}
+.pomrow{display:flex;gap:8px}
+.pomrow .field{height:44px;font-size:15px}
+.pomrow .btn{width:44px;padding:0;flex:none}
+.linkbtn{align-self:center;font-size:13px;color:var(--text3);text-decoration:underline}
+.glasbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--text2)}
+.glasbtn:hover{background:var(--surface-c)}
+/* vodič */
+.vodic{max-width:1280px;margin:0 auto 14px;padding:0 20px}
+.vodic>div{display:flex;gap:12px;align-items:center;background:#fff8e1;border:1px solid #f1d58a;border-radius:16px;padding:10px 14px;font-size:15px;color:var(--text2)}
+.vodic b{color:var(--text);font-weight:500}
+.vn{width:28px;height:28px;border-radius:50%;background:#e8a800;color:#fff;display:grid;place-items:center;font-weight:500;flex:none}
+.pulse{animation:puls 1.6s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(232,168,0,.75)}70%{box-shadow:0 0 0 12px rgba(232,168,0,0)}100%{box-shadow:0 0 0 0 rgba(232,168,0,0)}}
+.embed .vodic{padding:12px 20px 0;margin:0}
+.embed .vodic>div{font-size:14px;padding:8px 12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);opacity:0;background:#303030;color:#f2f2f2;padding:14px 18px;border-radius:8px;font-size:14px;transition:.2s;z-index:9;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
@@ -163,13 +192,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </div>
 <div class="scen" id="scen"></div>
 <p class="lead" id="lead"></p>
+<div class="vodic" id="vodic"></div>
 
 <div class="seg"><div id="seg"><button data-s="ana" class="on" id="seg1">Vlasnik</button><button data-s="ai" id="seg2">Zastupnik</button><button data-s="opcina" id="seg3">Ustanova</button></div></div>
 
 <main class="stage">
   <section id="ana" class="on">
     <div class="who"><span class="n">1</span><b id="w1"></b> · <span id="w1s"></span></div>
-    <div class="phone"><div class="bar"><span class="t">Punomoć</span><span class="av" id="ana-av" style="background:#fbd8ce;color:#7a2a12"></span></div><div class="body" id="ana-body"></div></div>
+    <div class="phone"><div class="bar"><span class="t">Punomoć</span><button class="glasbtn" id="glas"></button><span class="av" id="ana-av" style="background:#fbd8ce;color:#7a2a12"></span></div><div class="body" id="ana-body"></div><div class="try pomfoot" id="ana-foot"></div></div>
   </section>
   <section id="ai">
     <div class="who"><span class="n">2</span><b id="w2"></b> · <span id="w2s"></span></div>

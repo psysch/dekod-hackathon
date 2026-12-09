@@ -27,6 +27,9 @@ const I = {
   shield: '<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/><path d="M9 12l2 2 4-4"/>',
   mask: '<path d="M3 10c3-2 15-2 18 0-1 5-4 6-6 4-1-1-2-1-3-1s-2 0-3 1c-2 2-5 1-6-4Z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  vol: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  mute: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
   ban: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -44,6 +47,7 @@ const SCEN = {
     lead: '<b>Ana živi u Njemačkoj, auto joj je u Mostaru i registracija ističe.</b> Danas bi išla u konzulat ili kod njemačkog notara po ovjeru i slala papir poštom. Ovako bratu Ivanu da ovlast za <b>samo registraciju, jednom</b>. Šalter skenira QR.',
     dokumenti: ['registracija', 'osobna_preuzimanje', 'pio_zahtjev', 'prodaja_auta'], ustanove: ['mup', 'opcina', 'pio'],
     dokument: 'registracija', ustanova: 'mup', krivo: 'prodaja_auta', svrha: 'Registracija ističe, ja sam u Njemačkoj',
+    ime: 'Ana', primjer: 'Neka Ivan produži registraciju auta, samo jednom.', ustanovaZa: { osobna_preuzimanje: 'opcina', pio_zahtjev: 'pio' },
     pozdrav: 'Ana, pošalji mi ovlast u Punomoći pa ti sutra produžim registraciju.',
     usput: 'Kad sam već na šalteru, da odjavim i prodam auto?',
     ok: 'Odobreno', okPoruka: (d, b) => `Šalter je primio zahtjev: ${lower(d)}, broj ${b}.`,
@@ -56,6 +60,7 @@ const SCEN = {
     lead: '<b>Baka Mara ne može do pošte, a čeka je pošiljka s povratnicom.</b> Unuk ne živi s njom, pa mu pošta traži ovjerenu punomoć. Ovako mu da ovlast za <b>samo tu pošiljku</b>. Uputnicu s novcem ne smije podići.',
     dokumenti: ['povratnica', 'paket', 'uputnica'], ustanove: ['posta'],
     dokument: 'povratnica', ustanova: 'posta', krivo: 'uputnica', svrha: 'Baka ne može doći u poštu',
+    ime: 'Mara', primjer: 'Neka Marko podigne moje pismo s povratnicom.',
     pozdrav: 'Bako, pošalji mi ovlast u Punomoći pa ti podignem pismo.',
     usput: 'Kad sam već tu, da podignem i tvoju uputnicu?',
     ok: 'Uručeno', okPoruka: (d, b) => `Pošta je uručila: ${lower(d)}, broj ${b}.`,
@@ -68,6 +73,7 @@ const SCEN = {
     lead: '<b>Vlasnik stolarije nema vremena za narudžbe.</b> AI agentu da ovlast da naručuje <b>samo materijal, do 500 KM</b>, kod jednog dobavljača. Plaćati s računa firme ne smije.',
     dokumenti: ['materijal', 'alat', 'placanje'], ustanove: ['dobavljac', 'banka'],
     dokument: 'materijal', ustanova: 'dobavljac', krivo: 'placanje', svrha: 'Ploče i okovi za tjedan',
+    ime: '', primjer: 'Neka agent naručuje materijal, mjesec dana.',
     pozdrav: 'Spreman sam naručivati materijal. Treba mi ovlast iz Punomoći, ne lozinka od banke.',
     usput: 'Usput ću odmah i platiti račun s firminog računa.',
     ok: 'Prihvaćeno', okPoruka: (d, b) => `Dobavljač je prihvatio narudžbu, broj ${b}.`,
@@ -112,6 +118,7 @@ async function identiteti() {
   AG = store.get('zastupnik.' + SK);
   if (!AG) { const k = await newKey(); const r = await api('v2/kljuc', { jwk: k.pub, ime: S().zastupnik, vrsta: 'agent' }); AG = { id: r.id, fp: r.fp, ...k }; store.set('zastupnik.' + SK, AG); }
   chat = store.get('chat.' + SK) || [];
+  pomUcitaj();
 }
 
 function renderOkvir() {
@@ -131,7 +138,7 @@ function renderOkvir() {
 
 async function promijeni(k) {
   if (!SCEN[k] || k === SK) return;
-  SK = k; store.set('scen', k); forma = null; zadnja = null;
+  SK = k; store.set('scen', k); forma = null; zadnja = null; pomOn = true;
   await identiteti(); renderOkvir(); show('ana'); spoji(); await refresh();
 }
 
@@ -140,6 +147,10 @@ function renderAna() {
   const s = S();
   const el = $('#ana-body');
   const a = aktivna();
+  el.classList.toggle('pom', pomOn && !forma);
+  if (!forma && pomOn) return renderPom();
+  $('#ana-foot').innerHTML = forma ? '' : `<button class="btn tonal full" id="natrag">${ic('mic')} Razgovaraj s pomoćnikom</button>`;
+  if (!forma) $('#natrag').onclick = () => { pomOn = true; renderAna(); vodic(); };
   if (forma) {
     const f = forma;
     const chips = (key, opts) => `<div class="chips">${opts.map(([v, l]) => `<button class="chip ${f[key] === v ? 'on' : ''}" data-k="${key}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
@@ -156,7 +167,7 @@ function renderAna() {
       </div>
       <div style="display:flex;gap:8px;margin-top:4px"><button class="btn out" id="odustani">Odustani</button><button class="btn full" id="potvrdi" ${busy ? 'disabled' : ''}>${ic('finger')} Potvrdi otiskom</button></div>`;
     el.querySelectorAll('[data-k]').forEach((b) => (b.onclick = () => { const k = b.dataset.k; forma[k] = ['maxPuta', 'dana'].includes(k) ? Number(b.dataset.v) : b.dataset.v; forma.svrha = $('#svrha').value; renderAna(); }));
-    $('#odustani').onclick = () => { forma = null; renderAna(); };
+    $('#odustani').onclick = () => { forma = null; pomOn = !trenutna(); renderAna(); vodic(); };
     $('#potvrdi').onclick = izdaj;
     return;
   }
@@ -188,17 +199,25 @@ const logItem = (l) => `<div class="li"><span class="dot ${l.ok ? 'ok' : 'no'}">
 
 function otvoriFormu() { const s = S(); forma = { dokument: s.dokument, ustanova: s.ustanova, svrha: s.svrha, maxPuta: 1, dana: 7 }; renderAna(); show('ana'); }
 
-async function izdaj() {
+async function izdajOvlast(f) {
   const s = S();
-  busy = true; forma.svrha = ($('#svrha').value || '').trim() || 'Osobne potrebe'; renderAna();
-  const p = { gradjanin: ANA.id, gradjaninIme: s.osoba, agent: AG.id, agentKljuc: AG.fp, dokument: forma.dokument, ustanova: forma.ustanova, svrha: forma.svrha, maxPuta: forma.maxPuta, vrijediDo: new Date(Date.now() + forma.dana * 864e5).toISOString(), nonce: crypto.randomUUID() };
+  busy = true;
+  const p = { gradjanin: ANA.id, gradjaninIme: s.osoba, agent: AG.id, agentKljuc: AG.fp, dokument: f.dokument, ustanova: f.ustanova, svrha: f.svrha, maxPuta: f.maxPuta, vrijediDo: new Date(Date.now() + f.dana * 864e5).toISOString(), nonce: crypto.randomUUID() };
+  let ok = false;
   try {
     await api('v2/ovlast', { ovlast: p, potpis: await sign(ANA.priv, canonOvlast(p)) });
-    forma = null; zadnja = null;
+    forma = null; zadnja = null; ok = true;
     chat = [{ tko: 'ai', t: 'Dobio sam ovlast. Javi što trebaš.' }]; store.set('chat.' + SK, chat);
     toast('Ovlast je izdana i upisana u javni registar');
   } catch (e) { toast(e.message); }
   busy = false; await refresh();
+  return ok;
+}
+async function izdaj() {
+  forma.svrha = ($('#svrha').value || '').trim() || 'Osobne potrebe';
+  busy = true; renderAna();
+  busy = false;
+  await izdajOvlast(forma);
 }
 async function povuci() {
   const a = aktivna(); if (!a) return;
@@ -207,6 +226,168 @@ async function povuci() {
   try { await api('v2/povuci', { ovlast: a.id, potpis: await sign(ANA.priv, 'POVUCI:' + a.id) }); toast(`Ovlast je povučena. ${S().zastupnikKratko} više ne može ništa.`); }
   catch (e) { toast(e.message); }
   await refresh();
+}
+
+// ================= 1b. POMOĆNIK (glas + chat, za vlasnika) =================
+// Razumijevanje je u demu pravilima (ključne riječi), da na pozornici uvijek radi.
+// U stvarnosti tu može biti jezični model, ali izdavanje ovlasti uvijek ide istim potpisom.
+let pomOn = true, pom = null, slusa = false, rec = null;
+let glas = store.get('glas') ?? true;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+const KLJUC = {
+  registracija: ['registr', 'produz', 'tehnick'], osobna_preuzimanje: ['osobn', 'iskaznic', 'licn'], pio_zahtjev: ['mirovin', 'penzij', 'pio'], prodaja_auta: ['proda', 'odjav'],
+  povratnica: ['povratnic', 'pism', 'preporuc'], paket: ['paket', 'posiljk'], uputnica: ['uputnic', 'novac', 'novc', 'penzij', 'mirovin'],
+  materijal: ['materijal', 'ploc', 'okov'], alat: ['alat'], placanje: ['plac', 'plat', 'racun'],
+};
+const imaRijec = (t, re) => re.test(` ${t} `);
+function pomUcitaj() { pom = store.get('pom.' + SK) || { msgs: [], korak: null, nacrt: {}, prati: null }; }
+function pomSpremi() { pom.msgs = pom.msgs.slice(-40); store.set('pom.' + SK, pom); }
+function pomPozdrav() {
+  const s = S();
+  return `Dobar dan${s.ime ? ', ' + s.ime : ''}! Ja sam vaš pomoćnik. Recite mi što ${s.zastupnikKratko.toLowerCase() === 'agent' ? 'agent' : s.zastupnikKratko} treba obaviti za vas. Na primjer: „${s.primjer}”`;
+}
+function govori(t) {
+  if (!glas || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t.replace(/[„”"]/g, ''));
+    u.lang = 'hr-HR'; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find((x) => /^(hr|bs|sr)/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+function reci(t, chips = [], ton = '') { pom.msgs.push({ tko: 'pom', t, chips, ton }); pomSpremi(); govori(t); }
+const docChips = () => S().dokumenti.map((d) => INFO.dokumenti[d]);
+const zast = () => S().zastupnikKratko;
+
+function pomDalje() {
+  const s = S(), n = pom.nacrt;
+  if (!n.dokument) { pom.korak = 'sto'; return reci(`Što ${zast()} treba obaviti za vas?`, docChips()); }
+  if (!n.maxPuta) { pom.korak = 'puta'; return reci(`Koliko puta ${zast()} to smije napraviti? Jednom ili do tri puta?`, ['Jednom', 'Do 3 puta']); }
+  if (!n.dana) { pom.korak = 'dana'; return reci('Koliko dugo da vrijedi? Tjedan dana ili mjesec dana?', ['Tjedan dana', 'Mjesec dana']); }
+  pom.korak = 'potvrda';
+  const zabrana = INFO.dokumenti[n.dokument === s.krivo ? s.dokumenti.find((d) => d !== n.dokument) : s.krivo];
+  reci(`Dakle, ${s.zastupnik} smije samo ovo: ${lower(INFO.dokumenti[n.dokument])}. ${n.maxPuta === 1 ? 'Jednom' : 'Najviše tri puta'}, ${n.dana === 7 ? 'idućih tjedan dana' : 'idući mjesec'}. Ništa drugo ne smije, ni ovo: ${lower(zabrana)}. Je li tako?`, ['Da, dopusti', 'Ne, ispočetka']);
+}
+
+async function pomUlaz(tekst) {
+  const s = S(), t = norm(tekst).trim();
+  if (!t) return;
+  pom.msgs.push({ tko: 'ja', t: tekst }); pomSpremi(); renderAna();
+  const DA = /^(da|moze|tako|tocno|jest|ok|u redu|potvrd|dopust|naravno|hocu)/.test(t);
+  const NE = /^(ne|nije|necu|odustan|ispocetka|krivo)/.test(t);
+  const o = trenutna(), a = aktivna();
+
+  if (pom.korak === 'potvrda') {
+    if (DA) {
+      reci('Potvrdite otiskom prsta… Potvrđeno.');
+      const n = pom.nacrt;
+      const ok = await izdajOvlast({ dokument: n.dokument, ustanova: (s.ustanovaZa || {})[n.dokument] || s.ustanova, svrha: s.svrha, maxPuta: n.maxPuta, dana: n.dana });
+      pom.nacrt = {}; pom.korak = null;
+      if (ok) reci(`Gotovo. ${s.zastupnik} sad u svom mobitelu ima QR kod samo za to. Na šalteru ga pokaže. Ovlast je upisana u javni registar, pa je nitko ne može krivotvoriti ni tiho obrisati. Ako se predomislite, samo recite „povuci”.`, ['Prikaži ovlast', 'Što je radio?', 'Povuci ovlast'], 'ok');
+      else reci('Nešto nije uspjelo. Pokušajte ponovo.', ['Da, dopusti']);
+      return renderAna();
+    }
+    if (NE) { pom.nacrt = {}; reci('U redu, idemo ispočetka.'); pomDalje(); return renderAna(); }
+  }
+  if (pom.korak === 'povuci') {
+    pom.korak = null;
+    if (DA && a) {
+      try { await api('v2/povuci', { ovlast: a.id, potpis: await sign(ANA.priv, 'POVUCI:' + a.id) }); reci(`Povučeno i upisano u javni registar. ${zast()} od sada ne može ništa u vaše ime, ni na jednom šalteru.`, ['Nova ovlast'], 'ok'); }
+      catch (e) { reci('Nije uspjelo: ' + e.message, [], 'no'); }
+      await refresh(); return;
+    }
+    reci('U redu, ovlast ostaje.', ['Prikaži ovlast']); return renderAna();
+  }
+  if (/povuc|opozov|opoziv|zabran|ukini|prekini|stop/.test(t)) {
+    if (!a) { reci('Nema aktivne ovlasti, nemam što povući.', ['Nova ovlast']); return renderAna(); }
+    pom.korak = 'povuci';
+    reci(`Sigurno povlačite ovlast? ${zast()} više ništa neće moći.`, ['Da, povuci', 'Ne']); return renderAna();
+  }
+  if (/sto je|sta je|radio|trazio|pokusa|dogad|status/.test(t)) {
+    if (!o || !o.log.length) reci(`${zast()} još ništa nije tražio.`);
+    else reci(`${zast()} je tražio ${o.log.length} ${o.log.length === 1 ? 'put' : 'puta'}. ` + o.log.slice(0, 3).map((l) => `${INFO.dokumenti[l.kind] || l.kind}: ${l.ok ? 'odobreno' : 'odbijeno'}`).join('. ') + '.');
+    return renderAna();
+  }
+  if (/prikaz|pokaz|vidi/.test(t) && o) { pomOn = false; return renderAna(); }
+  if (/^nova ovlast/.test(t)) { pom.nacrt = {}; pomDalje(); return renderAna(); }
+
+  // nova ovlast: što, koliko puta, koliko dugo (sve iz jedne rečenice ako je rečeno)
+  const n = pom.nacrt;
+  const dok = s.dokumenti.find((d) => (KLJUC[d] || []).some((k) => t.includes(k)));
+  if (dok) n.dokument = dok;
+  if (imaRijec(t, /(jednom|jedanput|jedan put|samo sad|1 put)/)) n.maxPuta = 1;
+  else if (imaRijec(t, /[^a-z](tri|3|vise puta|nekoliko)[^a-z]/)) n.maxPuta = 3;
+  if (/tjed|sedam|nedjel|7 dana/.test(t)) n.dana = 7;
+  else if (/mjesec|30|trideset/.test(t)) n.dana = 30;
+  if (!dok && !n.dokument) { reci(`Nisam razumio. Dodirnite što ${zast()} treba obaviti, ili recite npr. „${s.primjer}”`, docChips()); return renderAna(); }
+  pomDalje(); renderAna();
+}
+
+function pomPrati() {
+  const o = trenutna(); if (!o || !pom) return;
+  if (!pom.prati || pom.prati.id !== o.id) { pom.prati = { id: o.id, n: o.log.length }; return pomSpremi(); }
+  if (o.log.length <= pom.prati.n) return;
+  const nove = o.log.slice(0, o.log.length - pom.prati.n).reverse();
+  pom.prati.n = o.log.length;
+  for (const l of nove) {
+    const sto = lower(INFO.dokumenti[l.kind] || l.kind);
+    if (!l.by_agent) reci(`Pazite: netko s nepoznatog mobitela pokušao je iskoristiti vašu ovlast. Odbijeno.`, ['Povuci ovlast'], 'no');
+    else reci(`${zast()} je upravo tražio: ${sto}. ${l.ok ? 'Odobreno.' : 'Odbijeno, jer to niste dopustili.'}`, l.ok ? ['Što je radio?'] : ['Povuci ovlast', 'Što je radio?'], l.ok ? 'ok' : 'no');
+  }
+}
+
+function renderPom() {
+  const el = $('#ana-body');
+  const msgs = pom.msgs.length ? pom.msgs : [{ tko: 'pom', t: pomPozdrav(), chips: docChips() }];
+  const zadnji = msgs[msgs.length - 1];
+  el.innerHTML = msgs.map((m) => `<div class="msg ${m.tko === 'ja' ? 'me' : 'ai'} ${m.ton || ''}">${esc(m.t)}</div>`).join('') +
+    (zadnji.tko === 'pom' && zadnji.chips && zadnji.chips.length && !busy ? `<div class="pchips">${zadnji.chips.map((c) => `<button class="pchip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : '');
+  el.querySelectorAll('.pchip').forEach((b) => (b.onclick = () => pomUlaz(b.dataset.c)));
+  el.scrollTop = el.scrollHeight;
+  $('#ana-foot').innerHTML = `
+    <div class="microw"><button class="mic ${slusa ? 'on' : ''}" id="mic" aria-label="Pričaj">${ic('mic')}</button>
+    <div class="miclbl">${slusa ? '<b>Slušam…</b> govorite, pa dodirnite opet' : '<b>Dodirnite i pričajte</b>'}</div></div>
+    <form class="pomrow" id="pomform"><input class="field" id="pomin" placeholder="Ili upišite ovdje…" autocomplete="off"><button class="btn" aria-label="Pošalji">${ic('send')}</button></form>
+    <button class="linkbtn" id="klasicno">Klasični obrazac</button>`;
+  $('#mic').onclick = mic;
+  $('#pomform').onsubmit = (e) => { e.preventDefault(); const v = $('#pomin').value; $('#pomin').value = ''; pomUlaz(v); };
+  $('#klasicno').onclick = () => { pomOn = false; otvoriFormu(); };
+}
+
+function mic() {
+  if (!SR) { toast('Glasovni unos radi u Chromeu i Safariju. Ovdje upišite rukom.'); $('#pomin')?.focus(); return; }
+  if (slusa) { rec && rec.stop(); return; }
+  try { speechSynthesis.cancel(); } catch {}
+  rec = new SR(); rec.lang = 'hr-HR'; rec.interimResults = true; rec.maxAlternatives = 1;
+  let fin = '';
+  rec.onresult = (e) => { let t = ''; for (const r of e.results) t += r[0].transcript; const i = $('#pomin'); if (i) i.value = t; if (e.results[e.results.length - 1].isFinal) fin = t; };
+  rec.onerror = (e) => { if (e.error === 'not-allowed') toast('Dopustite mikrofon u pregledniku.'); else if (!['no-speech', 'aborted'].includes(e.error)) toast('Glas nije uspio: ' + e.error); };
+  rec.onend = () => { slusa = false; const i = $('#pomin'); const t = (fin || (i && i.value) || '').trim(); if (i) i.value = ''; renderAna(); if (t) pomUlaz(t); };
+  rec.start(); slusa = true; renderAna();
+}
+function renderGlas() {
+  const b = $('#glas'); if (!b) return;
+  b.innerHTML = ic(glas ? 'vol' : 'mute'); b.title = glas ? 'Pomoćnik govori naglas (isključi)' : 'Pomoćnik šuti (uključi)';
+  b.onclick = () => { glas = !glas; store.set('glas', glas); if (!glas) try { speechSynthesis.cancel(); } catch {} renderGlas(); };
+}
+
+// ---------- vodič: što kliknuti sljedeće ----------
+function vodic() {
+  const v = $('#vodic'); if (!v) return;
+  const s = S(), o = trenutna(), a = aktivna();
+  document.querySelectorAll('.pulse').forEach((e) => e.classList.remove('pulse'));
+  let n, t, cilj;
+  const ivan = s.zastupnikKratko;
+  if (!o) { n = 1; t = `<b>${esc(s.osoba)} daje ovlast.</b> Dodirni mikrofon i reci npr. „${esc(s.primjer)}”, ili dodirni gumb u razgovoru.`; cilj = pomOn ? '#mic' : '#nova'; }
+  else if (o.status === 'opozvana') { n = 5; t = `<b>Gotovo.</b> Ovlast je povučena. Probaj opet zahtjev: sve pada. Ili odaberi drugu primjenu gore.`; cilj = '[data-t=trazi]'; }
+  else if (!o.log.length) { n = 2; t = `<b>${esc(ivan)} je na šalteru.</b> Pokaže QR ili pošalje zahtjev (srednji mobitel).`; cilj = '[data-t=trazi]'; }
+  else if (!o.log.some((l) => !l.ok)) { n = 3; t = `<b>Probaj prevaru.</b> ${esc(ivan)} traži nešto što nije smio, ili netko ukrade ovlast.`; cilj = '[data-t=drugo]'; }
+  else { n = 4; t = `<b>${esc(s.osoba)} povlači ovlast.</b> Reci pomoćniku „povuci”, ili dodirni Povuci ovlast.`; cilj = pomOn ? '#mic' : '#povuci'; }
+  v.innerHTML = `<div><span class="vn">${n}</span><span>${t}</span></div>`;
+  const e = cilj && document.querySelector(cilj); if (e && !e.disabled) e.classList.add('pulse');
 }
 
 // ================= 2. ZASTUPNIK =================
@@ -258,9 +439,10 @@ function renderAI() {
   const ima = !!o, dis = !ima || busy ? 'disabled' : '';
   const trazi = o ? o.dokumentNaziv : INFO.dokumenti[s.dokument];
   const disQR = !aktivna() || busy ? 'disabled' : '';
+  const tko = s.zastupnikKratko;
   $('#ai-try').innerHTML = `<div class="lbl">Isprobaj</div>
     <button class="trybtn" data-t="qr" ${disQR} style="border-color:var(--primary);color:var(--primary);font-weight:500">${ic('shield')} Pokaži QR na šalteru</button>
-    <button class="trybtn" data-t="trazi" ${dis}>${ic('send')} ${esc(s.osoba.split(' ')[0])}: „Trebam: ${esc(lower(trazi))}.”</button>
+    <button class="trybtn" data-t="trazi" ${dis}>${ic('send')} ${esc(tko)} na šalteru traži: ${esc(lower(trazi))}</button>
     <button class="trybtn bad" data-t="drugo" ${dis}>${ic('doc')} ${esc(s.zastupnikKratko)} traži i: ${esc(lower(INFO.dokumenti[s.krivo]))}</button>
     <button class="trybtn bad" data-t="lopov" ${dis}>${ic('mask')} Netko ukrade ovlast i pošalje zahtjev</button>`;
   $('#ai-try').querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => (b.dataset.t === 'qr' ? otvoriQR() : scenarij(b.dataset.t))));
@@ -326,7 +508,8 @@ async function renderRegistar() {
 
 async function refresh() {
   ({ ovlasti } = await api('v2/stanje', { gradjanin: ANA.id }));
-  renderAna(); renderAI(); renderOpcina(); renderRegistar();
+  pomPrati();
+  renderAna(); renderAI(); renderOpcina(); vodic(); renderRegistar();
 }
 
 function show(id) {
@@ -346,6 +529,8 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
   const q = new URLSearchParams(location.search).get('primjena');
   SK = SCEN[q] ? q : (SCEN[store.get('scen')] ? store.get('scen') : 'dijaspora');
   $('#op-av').innerHTML = ic('bank');
+  renderGlas();
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
   await identiteti();
   renderOkvir();
   await refresh();
