@@ -24,7 +24,9 @@ Nakon 5 minuta prekidaju. Glavnih slajdova je 8. Iza slajda „Rezerva” su sla
 
 > Za dijasporu: iz BiH vani živi oko 1,8 milijuna ljudi.
 > Za starije, koji ne mogu do pošte.
+> Za zaposlene i firme u BiH: šalter radi 8 do 15, kad i ti.
 > Za ljude koji koriste AI asistente.
+> Počinjemo s dijasporom jer je tamo najskuplje, ali isto treba svakome tko ne može sam do šaltera.
 > A s druge strane za šaltere, koji danas ne mogu provjeriti punomoć.
 
 ## Slajd 4 → 5 · Rješenje i demo (2:00)
