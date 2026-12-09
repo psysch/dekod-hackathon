@@ -16,7 +16,7 @@ async function provjeri(kod) {
   stopCam();
   app.innerHTML = '<div class="res" style="background:var(--s)"><div class="big">Provjeravam…</div></div>';
   let z;
-  try { z = decode(kod); } catch { return pokazi({ ok: false, razlog: 'Ovo nije QR kod Punomoći', koraci: [] }); }
+  try { z = decode(kod); } catch { return pokazi({ ok: false, razlog: 'Ovo nije QR kod e-Punomoći', koraci: [] }); }
   try {
     const r = await fetch('/api/v2/zahtjev', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(z) });
     const j = await r.json();
@@ -73,7 +73,7 @@ async function start() {
       if (q && q.data) {
         const i = q.data.indexOf('#');
         if (q.data.includes('/provjera') && i > 0) return provjeri(q.data.slice(i + 1));
-        document.getElementById('m').textContent = 'To nije QR kod Punomoći';
+        document.getElementById('m').textContent = 'To nije QR kod e-Punomoći';
       }
     }
     loop = requestAnimationFrame(tick);
@@ -83,7 +83,7 @@ async function start() {
 
 function pocetna() {
   app.innerHTML = `<div class="res" style="background:var(--s)"><div class="big" style="font-size:24px">Spremno za skeniranje</div>
-    <p style="color:var(--t2)">Osoba na šalteru pokaže QR kod iz aplikacije Punomoć. Vidjet ćete zeleno ili crveno, i točno što smije.</p></div>
+    <p style="color:var(--t2)">Osoba na šalteru pokaže QR kod iz aplikacije e-Punomoć. Vidjet ćete zeleno ili crveno, i točno što smije.</p></div>
     <div class="stack"><button class="btn" id="kreni">Skeniraj QR kod</button></div>`;
   document.getElementById('kreni').onclick = start;
 }

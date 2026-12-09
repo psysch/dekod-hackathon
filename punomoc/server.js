@@ -1,9 +1,9 @@
-// Punomoć: ograničena, potpisana i opoziva punomoć za AI agente.
+// e-Punomoć: ograničena, potpisana i opoziva punomoć za AI agente.
 // Zasebna aplikacija (nema veze s Moj SUM). Node 22, bez ovisnosti.
 //
 // Tko što drži:
 //  - KORISNIK: tajni ključ na svom mobitelu (u pregledniku). Njime potpisuje punomoć.
-//  - AGENT: svoj tajni ključ. Njime potpisuje svaku radnju. Punomoć je vezana za JAVNI ključ agenta,
+//  - AGENT: svoj tajni ključ. Njime potpisuje svaku radnju. e-Punomoć je vezana za JAVNI ključ agenta,
 //    pa ukradeni ID punomoći bez agentovog ključa ne vrijedi ništa.
 //  - SERVER (posrednik/trgovac): ne drži nijedan tajni ključ. Samo provjerava potpise i granice.
 //  - LANAC: samo otisci (hash) izdanih i opozvanih punomoći. Nikad ime, iznos ni sadržaj.
@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { DatabaseSync } = require('node:sqlite');
 
-const IME = process.env.PUNOMOC_IME || 'Punomoć';
+const IME = process.env.PUNOMOC_IME || 'e-Punomoć';
 const PORT = Number(process.env.PORT || 4520);
 const DB_FILE = process.env.PUNOMOC_DB || path.join(__dirname, 'data', 'punomoc.db');
 fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
@@ -106,18 +106,18 @@ function provjeri(body, { demoKradja = false } = {}) {
   const koraci = [];
   const k = (ok, naslov) => { koraci.push({ ok: !!ok, naslov }); return !!ok; };
   const m = get('SELECT * FROM mandates WHERE id=?', String(body.punomoc || ''));
-  if (!k(m, 'Punomoć postoji')) return { ok: false, koraci };
+  if (!k(m, 'e-Punomoć postoji')) return { ok: false, koraci };
   const p = JSON.parse(m.payload);
   const user = get('SELECT * FROM users WHERE id=?', m.user_id);
   const agent = get('SELECT * FROM agents WHERE id=?', m.agent_id);
 
   const potpisVl = verify(JSON.parse(user.jwk), canonMandate(p), m.sig);
-  k(potpisVl, potpisVl ? 'Punomoć je potpisao vlasnik (njegov mobitel)' : 'Potpis vlasnika NE VALJA');
+  k(potpisVl, potpisVl ? 'e-Punomoć je potpisao vlasnik (njegov mobitel)' : 'Potpis vlasnika NE VALJA');
   const naLancu = onChain('PUNOMOC_IZDANA', m.hash);
-  k(naLancu, naLancu ? 'Punomoć je zapisana na lancu' : 'Punomoći NEMA na lancu');
-  k(m.status === 'aktivna' && !onChain('PUNOMOC_OPOZVANA', m.hash), m.status === 'aktivna' ? 'Punomoć nije opozvana' : 'Punomoć je OPOZVANA');
+  k(naLancu, naLancu ? 'e-Punomoć je zapisana na lancu' : 'e-Punomoći NEMA na lancu');
+  k(m.status === 'aktivna' && !onChain('PUNOMOC_OPOZVANA', m.hash), m.status === 'aktivna' ? 'e-Punomoć nije opozvana' : 'e-Punomoć je OPOZVANA');
   const vrijedi = new Date(p.vrijediDo).getTime() > Date.now();
-  k(vrijedi, vrijedi ? 'Punomoć nije istekla' : 'Punomoć je ISTEKLA');
+  k(vrijedi, vrijedi ? 'e-Punomoć nije istekla' : 'e-Punomoć je ISTEKLA');
   // TOČKA 4: radnju mora potpisati baš onaj agent čiji je javni ključ upisan u punomoć
   const agentOk = verify(JSON.parse(agent.jwk), canonAction(body), body.potpis);
   k(agentOk, agentOk ? `Radnju je potpisao baš agent iz punomoći (ključ ${p.agentKljuc.slice(0, 8)}…)` : `Potpis NIJE od agenta iz punomoći (očekivan ključ ${p.agentKljuc.slice(0, 8)}…)`);
@@ -158,6 +158,11 @@ const DOKUMENTI = {
   osobna_preuzimanje: 'Preuzimanje gotove osobne iskaznice',
   pio_zahtjev: 'Predaja zahtjeva za mirovinu (PIO)',
   prodaja_auta: 'Odjava i prodaja auta',
+  // matični ured: ZMK FBiH čl. 64 dopušta punomoćnika; obitelj može i bez punomoći, pa je ovo za AI asistenta i osobe izvan obitelji
+  izvod_mk: 'Izvod iz matične knjige rođenih',
+  drzavljanstvo: 'Uvjerenje o državljanstvu',
+  // MUP: smije li punomoćnik i treba li notar, NEPOTVRĐENO (provjeriti u MUP-u HNŽ)
+  nekaznjavanje: 'Uvjerenje o nekažnjavanju',
   // baka → unuk → pošta (Pravilnik o poštanskim uslugama: ovjerena punomoć, smije je ovjeriti i pošta)
   povratnica: 'Preporučena pošiljka s povratnicom',
   paket: 'Paket koji čeka u pošti',
@@ -170,6 +175,7 @@ const DOKUMENTI = {
 const USTANOVE = {
   mup: 'Šalter za registraciju vozila (demo)', opcina: 'Općina, šalter upravnog postupka (demo)',
   pio: 'PIO/MIO, šalter (demo)', posta: 'Pošta, šalter (demo)',
+  maticni: 'Matični ured, Grad Mostar (demo)', mup_kazn: 'MUP HNŽ, kaznena evidencija (demo)',
   dobavljac: 'Dobavljač građevinskog materijala (demo)', banka: 'Poslovna banka (demo)',
 };
 const canonOvlast = (p) => JSON.stringify({ v: 2, gradjanin: p.gradjanin, gradjaninIme: p.gradjaninIme, agent: p.agent, agentKljuc: p.agentKljuc, dokument: p.dokument, ustanova: p.ustanova, svrha: p.svrha, maxPuta: p.maxPuta, vrijediDo: p.vrijediDo, nonce: p.nonce });
@@ -285,7 +291,7 @@ const routes = {
   // Opoziv: vlasnik ga potpisuje svojim ključem, pa ga nitko drugi ne može napraviti.
   'POST /api/opoziv': (b) => {
     const m = get('SELECT * FROM mandates WHERE id=?', String(b.punomoc));
-    if (!m) throw fail('Punomoć ne postoji', 404);
+    if (!m) throw fail('e-Punomoć ne postoji', 404);
     const user = get('SELECT * FROM users WHERE id=?', m.user_id);
     if (!verify(JSON.parse(user.jwk), 'OPOZIV:' + m.id, b.potpis)) throw fail('Opoziv može potpisati samo vlasnik', 401);
     if (m.status !== 'opozvana') {

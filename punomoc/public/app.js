@@ -1,4 +1,4 @@
-// Punomoć · demo: vlasnik → zastupnik (AI asistent ili osoba) → ustanova.
+// e-Punomoć · demo: vlasnik → zastupnik (AI asistent ili osoba) → ustanova.
 // Jedan mehanizam, više primjena (SCEN). Preglednik glumi sve tri strane.
 // Ključevi su ovdje samo za demo: u stvarnosti je vlasnikov ključ u njegovom mobitelu,
 // a zastupnikov kod zastupnika. Ustanova ne zna nijedan tajni ključ: samo provjerava
@@ -48,7 +48,7 @@ const SCEN = {
     dokumenti: ['registracija', 'osobna_preuzimanje', 'pio_zahtjev', 'prodaja_auta'], ustanove: ['mup', 'opcina', 'pio'],
     dokument: 'registracija', ustanova: 'mup', krivo: 'prodaja_auta', svrha: 'Registracija ističe, ja sam u Njemačkoj',
     ime: 'Ana', primjer: 'Neka Ivan produži registraciju auta, samo jednom.', ustanovaZa: { osobna_preuzimanje: 'opcina', pio_zahtjev: 'pio' },
-    pozdrav: 'Ana, pošalji mi ovlast u Punomoći pa ti sutra produžim registraciju.',
+    pozdrav: 'Ana, pošalji mi ovlast u e-Punomoći pa ti sutra produžim registraciju.',
     usput: 'Kad sam već na šalteru, da odjavim i prodam auto?',
     ok: 'Odobreno', okPoruka: (d, b) => `Šalter je primio zahtjev: ${lower(d)}, broj ${b}.`,
   },
@@ -61,7 +61,7 @@ const SCEN = {
     dokumenti: ['povratnica', 'paket', 'uputnica'], ustanove: ['posta'],
     dokument: 'povratnica', ustanova: 'posta', krivo: 'uputnica', svrha: 'Baka ne može doći u poštu',
     ime: 'Mara', primjer: 'Neka Marko podigne moje pismo s povratnicom.',
-    pozdrav: 'Bako, pošalji mi ovlast u Punomoći pa ti podignem pismo.',
+    pozdrav: 'Bako, pošalji mi ovlast u e-Punomoći pa ti podignem pismo.',
     usput: 'Kad sam već tu, da podignem i tvoju uputnicu?',
     ok: 'Uručeno', okPoruka: (d, b) => `Pošta je uručila: ${lower(d)}, broj ${b}.`,
   },
@@ -74,7 +74,7 @@ const SCEN = {
     dokumenti: ['materijal', 'alat', 'placanje'], ustanove: ['dobavljac', 'banka'],
     dokument: 'materijal', ustanova: 'dobavljac', krivo: 'placanje', svrha: 'Ploče i okovi za tjedan',
     ime: '', primjer: 'Neka agent naručuje materijal, mjesec dana.',
-    pozdrav: 'Spreman sam naručivati materijal. Treba mi ovlast iz Punomoći, ne lozinka od banke.',
+    pozdrav: 'Spreman sam naručivati materijal. Treba mi ovlast iz e-Punomoći, ne lozinka od banke.',
     usput: 'Usput ću odmah i platiti račun s firminog računa.',
     ok: 'Prihvaćeno', okPoruka: (d, b) => `Dobavljač je prihvatio narudžbu, broj ${b}.`,
   },
