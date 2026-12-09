@@ -9,6 +9,31 @@ const VRSTE = [
   ['sve', 'Sve'], ['fakultet', 'Fakulteti'], ['referada', 'Referade'], ['menza', 'Menza'], ['dom', 'Dom'], ['knjiznica', 'Knjižnica'],
   ['sluzba', 'Službe'], ['grad', 'Grad'], ['zdravlje', 'Zdravlje'], ['promet', 'Promet'], ['banka', 'Banke'], ['posta', 'Pošta'], ['ostalo', 'Ostalo'],
 ];
+// Karta iz OpenStreetMap pločica (bez ključa i bez iframea): 3×3 pločice oko mjesta i pribadača točno na mjestu.
+const Z = 16;
+function tile(lat, lng) {
+  const n = 2 ** Z, x = ((lng + 180) / 360) * n;
+  const r = (lat * Math.PI) / 180, y = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n;
+  return { tx: Math.floor(x), ty: Math.floor(y), px: (x % 1) * 256, py: (y % 1) * 256 };
+}
+function MapTiles({ p, h }) {
+  if (!p.lat || !p.lng) return <div className="grid place-items-center bg-paper text-[14px] text-ink-3" style={{ height: h }}>Nema koordinata · otvori u Google Mapsu</div>;
+  const { tx, ty, px, py } = tile(p.lat, p.lng);
+  const cx0 = 256 + px, cy0 = 256 + py; // položaj mjesta unutar 768×768 mreže
+  return (
+    <div className="relative overflow-hidden bg-[#e8e4da]" style={{ height: h }}>
+      <div className="absolute" style={{ width: 768, height: 768, left: `calc(50% - ${cx0}px)`, top: `calc(50% - ${cy0}px)` }}>
+        {[-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => (
+          <img key={dx + ':' + dy} alt="" draggable={false} src={`https://tile.openstreetmap.org/${Z}/${tx + dx}/${ty + dy}.png`} className="absolute select-none" style={{ width: 256, height: 256, left: (dx + 1) * 256, top: (dy + 1) * 256 }} />
+        )))}
+      </div>
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full">
+        <MapPin size={40} className="drop-shadow-lg" fill="#e4232b" color="#fff" strokeWidth={1.5} />
+      </div>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="absolute bottom-1 right-2 rounded bg-white/80 px-1.5 text-[10px] text-[#333]">© OpenStreetMap</a>
+    </div>
+  );
+}
 const q = (p) => (p.lat && p.lng ? `${p.lat},${p.lng}` : encodeURIComponent(`${p.naziv}, ${p.adresa || ''}, Mostar`));
 
 export default function Karta() {
@@ -24,8 +49,7 @@ export default function Karta() {
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
       <section className="lg:sticky lg:top-6">
         <div className="overflow-hidden rounded-xl3 hairline bg-card">
-          {sel && <iframe key={sel.id} title={`Karta: ${sel.naziv}`} className="block h-[300px] w-full lg:h-[520px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-            src={`https://maps.google.com/maps?q=${q(sel)}&z=16&hl=hr&output=embed`} />}
+          {sel && <div className="lg:hidden"><MapTiles p={sel} h={300} /></div>}{sel && <div className="hidden lg:block"><MapTiles p={sel} h={480} /></div>}
           {sel && (
             <div className="p-4">
               <div className="flex items-center gap-2"><span className="text-[17px] font-semibold">{sel.naziv}</span>{sel.provjeriti && <Pill className="h-5 text-[11px]">provjeriti</Pill>}</div>

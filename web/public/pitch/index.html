@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moj SUM · Pitch</title>
+<title>Moj SUM · Pitch · 8 slajdova</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f5f4f0;--card:#fff;--ink:#0d1520;--ink2:#3d4756;--ink3:#7a8494;--line:#e7e5df;--navy:#004379;--navy9:#002747;--navy1:#dfeaf5;--red:#e4232b;--ok:#0f8a5f;--oks:#e3f4ec;--bad:#c8202a;--bads:#fde7e8}
@@ -48,151 +48,107 @@ td b{color:var(--ok);font-weight:600}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--red);display:inline-block;animation:b 1.2s infinite}
 @keyframes b{50%{opacity:.25}}
 </style>
+<style>
+.ag{display:flex;align-items:center;gap:14px}.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 24px Geist;flex:none}
+.step{display:flex;gap:18px;align-items:flex-start;font-size:25px;line-height:1.35;padding:14px 0;border-bottom:1px solid var(--line)}
+.step b{font-weight:600}.st{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 18px Geist;color:#fff}
+.ok{background:var(--ok)}.no{background:var(--bad)}
+.dark .step{border-color:rgba(255,255,255,.12)}
+.mono{font-family:"Geist Mono",monospace;font-size:18px;color:var(--ink3)}
+</style>
 </head>
 <body>
 <div class="deck">
-
 <section class="s dark">
-  <div class="mark" style="position:absolute;top:80px;left:120px"><svg width="44" height="44" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M146 392V170l110 132 110-132v222" fill="none" stroke="#004379" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/><rect x="352" y="84" width="76" height="76" fill="#e4232b"/></svg> Moj SUM <span style="opacity:.5;font-weight:400;font-size:20px;margin-left:10px">tim Dekod</span></div>
-  <div class="k">Hackathon by SUMIT 2026 · izazov S2 · Digitalni studentski novčanik</div>
-  <h1>Cijeli studij.<br><em>U džepu.</em></h1>
-  <p class="l" style="margin-top:40px">Jedna aplikacija za 7.311 studenata Sveučilišta u Mostaru. Iskaznica, raspored, ispiti, menza i vodič za brucoše, a dijeliš samo ono što je nužno.</p>
+  <div class="mark" style="position:absolute;top:80px;left:120px"><svg width="44" height="44" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M146 392V170l110 132 110-132v222" fill="none" stroke="#004379" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/><rect x="352" y="84" width="76" height="76" fill="#e4232b"/></svg> Moj SUM <span style="opacity:.5;font-weight:400;font-size:20px;margin-left:10px">+ e-Punomoć · tim Dekod</span></div>
+  <div class="k">Hackathon by SUMIT 2026 · izazov S2 · Digitalni studentski novčanik · Web3</div>
+  <h1>Studentski život<br><em>od upisa do diplome.</em></h1>
+  <p class="l" style="margin-top:40px">Jedna aplikacija za studente Sveučilišta u Mostaru: zna sve o SUM-u i gradu, a AI agenti obave papirologiju umjesto tebe. Samo uz tvoju e-Punomoć.</p>
 </section>
 
 <section class="s">
-  <div class="k">Ponedjeljak, 8:47, Kampus Rodoč</div>
-  <h2>Brucoš ima <em>pet lozinki</em>, dvije kartice<br>i ne zna gdje mu je predavanje.</h2>
-  <p class="l">eduID, ISS, Studomat, SUMARUM, e-mail. Raspored u PDF-u, obavijesti na pet mjesta, a za studentski popust daje kopiju osobne.</p>
-</section>
-
-<section class="s">
-  <div class="k">Problem</div>
-  <h2>Sve postoji. Ništa nije <em>na jednom mjestu</em>.</h2>
+  <div class="k">01 · Problem</div>
+  <h2>Sve postoji. <em>Ništa nije na jednom mjestu.</em></h2>
   <div class="g g3">
-    <div class="c"><div class="n">5</div><h3>sustava, 5 prijava</h3><p>eduID, Informacijski sustav, Studomat, SUMARUM, iskaznica. Svaki svoj ekran i svoja logika.</p></div>
-    <div class="c"><div class="n">11</div><h3>podataka za jedan ručak</h3><p>Kartica pokazuje tko si. Menzi treba samo "aktivan student, ima subvenciju".</p></div>
-    <div class="c"><div class="n">0</div><h3>vodiča za prvi tjedan</h3><p>Savjeti starijih kolega žive u Discordu i hodnicima. Brucoš ih nađe kad je kasno.</p></div>
+    <div class="c"><div class="n">10+</div><h3>stranica i sustava</h3><p>Stranice fakulteta, Studomat, eduID, Studentski centar, Grad Mostar, stari PDF obrasci. Brucoš ne zna gdje početi.</p></div>
+    <div class="c"><div class="n">Red</div><h3>za svaku sitnicu</h3><p>Za potvrdu o studiranju ili mirovanje ideš u referadu, u radno vrijeme, osobno. Pitanja idu kroz WhatsApp grupe.</p></div>
+    <div class="c"><div class="n">AI</div><h3>ne zna Mostar i ne smije ništa</h3><p>ChatGPT ne zna rokove SUM-a ni gdje je referada FSRE. I ne može ništa poslati u tvoje ime, a lozinku mu ne smiješ dati.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">02 · Za koga</div>
+  <h2>Prvo <em>brucoš</em>. Onda svih 5 godina.</h2>
+  <div class="g g4">
+    <div class="c"><h3>Brucoši</h3><p>Upis, dom, menza, eduID, gdje je što. Najviše pitanja, najmanje snalaženja.</p></div>
+    <div class="c"><h3>Studenti 2.–5. godine</h3><p>Prijenos predmeta, Erasmus, praksa, završni rad, diploma. Aplikacija zna tvoju godinu.</p></div>
+    <div class="c"><h3>Referade i Studentski centar</h3><p>Manje reda na šalteru. Molbe stižu uredno, s provjerenom punomoći.</p></div>
+    <div class="c"><h3>Grad Mostar</h3><p>Stipendije, prijevoz, javni dokumenti i žalbe na jednom mjestu za mlade.</p></div>
+  </div>
+  <p class="l" style="margin-top:34px;font-size:25px"><b>ICP</b> (idealni korisnik): brucoš na SUM-u koji nije iz Mostara. <b>Kupac</b>: Sveučilište ili Studentski centar.</p>
+</section>
+
+<section class="s">
+  <div class="k">03 · Rješenje</div>
+  <h2>Zna. Radi. <em>Sigurno.</em></h2>
+  <div class="g g3">
+    <div class="c"><h3>Zna</h3><p>Baza iz javnih izvora: SUM i svi fakulteti, Studentski centar, Grad Mostar. Karta s uputama u Google Mapsu. „Moj put“ po godinama studija.</p></div>
+    <div class="c"><h3>Radi</h3><p>Tim agenata: Vito prosljeđuje pitanje, Rea (referada), Dino (smještaj), Mia (kampus), Bruno (grad), Luka (karta). Agent napiše molbu iz podataka s iskaznice.</p></div>
+    <div class="c"><h3>Sigurno</h3><p>Agent ne dobije lozinku, nego e-Punomoć: samo za tu jednu molbu, do roka, potpisanu ključem tvog mobitela. Opozivaš jednim dodirom.</p></div>
+  </div>
+  <div class="g" style="grid-template-columns:repeat(6,1fr);margin-top:30px">
+    <div class="ag"><span class="av" style="background:#1e3a8a">V</span><span style="font-size:20px">Vito<br><span class="mono">glavni</span></span></div>
+    <div class="ag"><span class="av" style="background:#0f766e">R</span><span style="font-size:20px">Rea<br><span class="mono">referada</span></span></div>
+    <div class="ag"><span class="av" style="background:#b45309">D</span><span style="font-size:20px">Dino<br><span class="mono">smještaj</span></span></div>
+    <div class="ag"><span class="av" style="background:#7c3aed">M</span><span style="font-size:20px">Mia<br><span class="mono">kampus</span></span></div>
+    <div class="ag"><span class="av" style="background:#be123c">B</span><span style="font-size:20px">Bruno<br><span class="mono">grad</span></span></div>
+    <div class="ag"><span class="av" style="background:#0369a1">L</span><span style="font-size:20px">Luka<br><span class="mono">karta</span></span></div>
   </div>
 </section>
 
 <section class="s dark">
-  <div class="k">Rješenje</div>
-  <h2 style="font-size:96px"><em>Moj SUM</em> je studentska super-aplikacija<br>s iskaznicom koja dijeli samo nužno.</h2>
-  <p class="l">Jedna prijava preko eduID-a. Sve sveučilišne usluge u jednom džepu. Svaki podatak se provjerava bez poziva referadi.</p>
+  <div class="k">04 · Demo uživo · mojsum.affluo.io</div>
+  <h2>Jedno zeleno. <em>Dva crvena.</em></h2>
+  <div class="step"><span class="st ok">1</span><span><b>„Treba mi potvrda o statusu studenta.“</b> Vito šalje Rei → „Neka agent pošalje“ → potvrda licem → agent pošalje molbu. Referada vidi: <b>punomoć vrijedi</b>.</span></div>
+  <div class="step"><span class="st no">2</span><span><b>Agent pokuša drugu molbu</b> (ispis sa studija) → odbijeno: punomoć vrijedi samo za potvrdu.</span></div>
+  <div class="step"><span class="st no">3</span><span><b>Ana opozove punomoć</b> → agent više ništa ne može, a referada vidi <b>OPOZVANA</b>.</span></div>
+  <div class="step" style="border:0"><span class="st" style="background:#9fc2e3;color:#002747">+</span><span>Moj put (pitanja po godini) · karta Mostara · menza koju agent plaća s limitom.</span></div>
 </section>
 
 <section class="s">
-  <div class="k">Što je u aplikaciji</div>
-  <div class="g g4">
-    <div class="c"><h3>Danas</h3><p>Sljedeće predavanje i dvorana, odbrojavanje do kolokvija, menza danas, obavijesti.</p></div>
-    <div class="c"><h3>Studij</h3><p>Raspored po danima, prijava i odjava ispita, ocjene i ECTS napredak.</p></div>
-    <div class="c"><h3>Iskaznica</h3><p>Menza, knjižnica, popusti, događaji, 18+. QR koji vrijedi 2 minute.</p></div>
-    <div class="c"><h3>Kampus</h3><p>Tjedni jelovnik, mjesta i karta, kalendar godine, popusti partnera.</p></div>
-    <div class="c"><h3>Vodič</h3><p>Survival guide za brucoše: prvi tjedan, učenje, život, pomoć. Checklist.</p></div>
-    <div class="c"><h3>Skener</h3><p>Blagajna menze i partneri skeniraju QR mobitelom. Zeleno ili crveno za pola sekunde.</p></div>
-    <div class="c"><h3>Referada</h3><p>Statistike uživo, opoziv izgubljene iskaznice, obavijest svim studentima jednim klikom.</p></div>
-    <div class="c"><h3>Instalira se</h3><p>Radi kao aplikacija na iPhoneu i Androidu (PWA), bez App Storea.</p></div>
-  </div>
-</section>
-
-<section class="s" style="align-items:center;text-align:center">
-  <div class="k">Demo</div>
-  <div style="display:flex;align-items:center;gap:26px;font-size:150px;font-weight:700;letter-spacing:-.05em"><span class="dot" style="width:44px;height:44px"></span>UŽIVO</div>
-  <p class="l" style="margin-top:30px">Prijava → aktivacija licem → menza → zeleno na blagajni i obavijest na mobitelu → opoziv → crveno</p>
-</section>
-
-<section class="s">
-  <div class="k">Samo nužni podaci</div>
-  <h2>Svatko vidi samo <em>ono što mu treba.</em></h2>
+  <div class="k">05 · Web3 i povezivanje</div>
+  <h2>Na javni lanac idu <em>samo otisci</em>.</h2>
   <div class="g g2">
-    <div class="c"><h3>Menza (subvencionirani ručak)</h3><p style="margin-bottom:14px">Treba znati samo smiješ li jesti po studentskoj cijeni.</p><span class="tag">Aktivan student</span><span class="tag">Pravo na subvenciju</span><br><span class="tag off">Ime</span><span class="tag off">JMBAG</span><span class="tag off">Datum rođenja</span><span class="tag off">Fakultet</span></div>
-    <div class="c"><h3>Kino (studentski popust)</h3><p style="margin-bottom:14px">Treba znati samo jesi li student i imaš li manje od 26 godina.</p><span class="tag">Aktivan student</span><span class="tag">Mlađi od 26: DA</span><br><span class="tag off">Datum rođenja</span><span class="tag off">Ime</span><span class="tag off">Prezime</span><span class="tag off">Studij</span></div>
+    <div class="c">
+      <h3>Što ide na lanac</h3>
+      <p style="font-size:22px">Izdavanje i opoziv punomoći · otisak (hash) svake poslane molbe · svako plaćanje u menzi koje napravi agent. Nikad ime ni sadržaj.</p>
+      <p style="font-size:22px;margin-top:14px"><b style="color:var(--ink)">Javna provjera:</b> bilo tko provjeri da molba nije mijenjana i da punomoć nije opozvana, bez prijave.</p>
+    </div>
+    <div class="c">
+      <h3>Spaja dvije točke</h3>
+      <p style="font-size:22px">Svaka molba ide i na webhook (Make, Zapier ili n8n): u mail referade, Google tablicu ili postojeći sustav. Referada ne mora ništa instalirati.</p>
+      <p style="font-size:22px;margin-top:14px"><b style="color:var(--ink)">Menza:</b> subvencija kao digitalni bon. Agent plaća ručak samo do limita koji si mu dao.</p>
+    </div>
   </div>
 </section>
 
 <section class="s">
-  <div class="k">SUM već ima digitalnu iskaznicu. Zašto mi?</div>
-  <table class="cmp">
-    <tr><th></th><th>Današnja iskaznica (NFC/QR)</th><th class="us">Moj SUM</th></tr>
-    <tr><td>Što vidi menza</td><td>tko si</td><td class="us"><b>samo "aktivan, ima subvenciju"</b></td></tr>
-    <tr><td>Screenshot QR-a</td><td>može proći</td><td class="us"><b>ne prolazi, vezano za mobitel</b></td></tr>
-    <tr><td>Partner provjerava</td><td>vjeruje kartici</td><td class="us"><b>potpis sveučilišta, za 12 ms</b></td></tr>
-    <tr><td>Izgubljen mobitel</td><td>nova kartica</td><td class="us"><b>opoziv u sekundi, javni zapis</b></td></tr>
-    <tr><td>Raspored, ispiti, menza, vodič</td><td>razni sustavi</td><td class="us"><b>jedna aplikacija</b></td></tr>
-  </table>
-</section>
-
-<section class="s dark">
-  <div class="k">Zašto Web3</div>
-  <h2>Jer je u igri <em>više strana koje si ne vjeruju.</em></h2>
-  <div class="g g3">
-    <div class="c"><h3>Provjera bez posrednika</h3><p>Menza, knjižnica, kino i druga sveučilišta provjeravaju potpis sami. Nitko ne zove referadu.</p></div>
-    <div class="c"><h3>Javni, nepromjenjiv registar</h3><p>Ključ sveučilišta i popis opozvanih. Promjena starog zapisa ruši lanac, i to se vidi.</p></div>
-    <div class="c"><h3>Nula osobnih podataka</h3><p>Na lancu su samo hashevi. GDPR minimizacija ugrađena u dizajn.</p></div>
-  </div>
-</section>
-
-<section class="s">
-  <div class="k">Sigurnost · testirano, 14 automatskih testova</div>
-  <h2>Pokušali smo ga probiti.</h2>
+  <div class="k">06 · Primjenjivost</div>
+  <h2>Radi s onim što <em>SUM već ima</em>.</h2>
   <table>
-    <tr><td>Screenshot tuđe iskaznice</td><td><b>Odbijeno</b>: potpis ključem vlasnikovog mobitela</td></tr>
-    <tr><td>Isti QR drugi put</td><td><b>Odbijeno</b>: kod je jednokratan, vrijedi 2 minute</td></tr>
-    <tr><td>"Ipak imam subvenciju"</td><td><b>Odbijeno</b>: hash ne odgovara potpisu sveučilišta</td></tr>
-    <tr><td>Kod iz menze pokazan u kinu</td><td><b>Odbijeno</b>: kriva svrha</td></tr>
-    <tr><td>Izgubljen mobitel</td><td><b>Odbijeno</b>: referada opozove, zapis je na lancu</td></tr>
+    <tr><td>Identitet</td><td>Studentska iskaznica u aplikaciji, vezana za ključ mobitela. Prijava preko eduID-a u pilotu.</td></tr>
+    <tr><td>Molbe</td><td>Stižu na postojeći mail referade ili u tablicu (webhook). Referada odobrava jednim klikom.</td></tr>
+    <tr><td>Znanje</td><td>Javni izvori: sum.ba, stranice fakulteta, mostar.ba. Što nije potvrđeno, označeno je s „provjeriti“.</td></tr>
+    <tr><td>Uvođenje</td><td>Pilot: jedan fakultet (FSRE), referada i menza, jedan semestar. Pa ostali fakulteti.</td></tr>
   </table>
 </section>
 
-<section class="s">
-  <div class="k">Nismo izmislili kotač</div>
-  <h2>Isti model kao <em>EU digitalni novčanik.</em></h2>
-  <div class="g g4">
-    <div class="c"><h3>EUDI Wallet</h3><p>eIDAS 2.0: izdavatelj, nositelj, provjeritelj.</p></div>
-    <div class="c"><h3>SD-JWT</h3><p>Standard za otkrivanje samo dijela podataka.</p></div>
-    <div class="c"><h3>EBSI</h3><p>Europska blockchain infrastruktura za diplome.</p></div>
-    <div class="c"><h3>eduID</h3><p>Ista prijava koju studenti SUM-a već imaju.</p></div>
-  </div>
-  <p class="l" style="margin-top:34px">Studo pokriva 400+ njemačkih sveučilišta kao super-aplikacija. Američka sveučilišta stavljaju iskaznicu u Apple Wallet. Mi spajamo oboje, s privatnošću po EU modelu.</p>
-</section>
-
-<section class="s">
-  <div class="k">Put do produkcije</div>
-  <div class="g g3">
-    <div class="c"><div class="n">1</div><h3>Pilot · ljetni semestar</h3><p>FSRE, menza i knjižnica. eduID prijava, ISS za raspored i ispite.</p></div>
-    <div class="c"><div class="n">2</div><h3>Cijeli SUM</h3><p>14 sastavnica, partneri u Mostaru, prijevoz, Studentski centar.</p></div>
-    <div class="c"><div class="n">3</div><h3>EUPeace i Erasmus</h3><p>Ista iskaznica nosi ispite i ECTS (S1). Dokaz stranom sveučilištu u minuti.</p></div>
-  </div>
-  <p class="l" style="margin-top:34px">Studentu besplatno. Sveučilište plaća godišnju licencu, a partneri koji daju popust ne plaćaju ništa.</p>
-</section>
-
-<section class="s">
-  <div class="k">Model · licenca za sveučilište</div>
-  <h2>Manje od <em>cijene jedne kave</em> po studentu mjesečno.</h2>
-  <div class="g g3">
-    <div class="c"><div class="n">0 KM</div><h3>Pilot · 1 semestar</h3><p>FSRE, menza i knjižnica. Mjerimo korištenje i vrijeme na blagajni.</p></div>
-    <div class="c"><div class="n">4 KM</div><h3>po studentu godišnje</h3><p>7.311 studenata ≈ 29.000 KM godišnje. Uključuje održavanje, sigurnost i nove module.</p></div>
-    <div class="c"><div class="n">1×</div><h3>Integracija</h3><p>Spajanje na eduID, ISS i Studomat kao jednokratni projekt. Može se financirati iz EU projekata (W3IH, Erasmus+).</p></div>
-  </div>
-</section>
-
-<section class="s">
-  <div class="k">Tim</div>
-  <h2>Tim <em>Dekod</em></h2>
-  <div class="g" style="grid-template-columns:repeat(5,1fr)">
-    <div class="c"><h3>Jure</h3><p>Glavni inženjer · sigurnost</p></div>
-    <div class="c"><h3>Slavica</h3><p>Dizajn · pitch</p></div>
-    <div class="c"><h3>Ante</h3><p>Frontend · dizajn</p></div>
-    <div class="c"><h3>Maki</h3><p>Backend</p></div>
-    <div class="c"><h3>Boša</h3><p>Backend</p></div>
-  </div>
-</section>
-
 <section class="s dark">
-  <h1 style="font-size:116px">Moj SUM.<br>Nula lozinki.<br><em>Samo nužno.</em></h1>
-  <p class="l" style="margin-top:44px">Tražimo: pilot s FSRE-om, menzom i knjižnicom u ljetnom semestru 2027.</p>
+  <div class="k">07 · Što dalje</div>
+  <h1 style="font-size:104px">Moj SUM.<br>Pitaš, agent obavi.<br><em>Ti odlučuješ.</em></h1>
+  <p class="l" style="margin-top:40px">Tražimo pilot s FSRE-om, referadom i Studentskim centrom u ljetnom semestru 2027.</p>
+  <p class="l" style="margin-top:26px;font-size:24px">Tim Dekod: Ante, Slavica, Marko, Ivan i Jure</p>
 </section>
-
 </div>
 <div class="bar" id="bar"></div><div class="cnt" id="cnt"></div><div class="hint">← → · F cijeli ekran</div>
 <script>

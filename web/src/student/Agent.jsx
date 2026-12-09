@@ -197,8 +197,8 @@ function MandateCard({ m, busy, onRun, onTest, onRevoke }) {
           {m.actions.map((a) => <span key={a.id} className="rounded-full bg-white/12 px-3 py-1 text-[13px]">{a.label}{a.predmet ? `: ${a.predmet}` : ''}</span>)}
         </div>
         <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <Button className="bg-white text-navy-900 hover:bg-white/90" onClick={onRun} loading={busy === 'run'}><Play size={16} /> Pusti agenta da odradi</Button>
-          <Button className="bg-bad text-white hover:brightness-110" onClick={onRevoke} loading={busy === 'opozovi'}><Ban size={16} /> Opozovi</Button>
+          <Button className="bg-white hover:bg-white/90" style={{ color: "#0b2340", background: "#fff" }} onClick={onRun} loading={busy === 'run'}><Play size={16} /> Pusti agenta da odradi</Button>
+          <Button className="hover:brightness-110" style={{ background: "#c8202a", color: "#fff" }} onClick={onRevoke} loading={busy === 'opozovi'}><Ban size={16} /> Opozovi</Button>
         </div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           <button onClick={() => onTest('preko_limita')} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><Wallet size={14} /> Test: agent pokuša platiti 50 KM</button>
