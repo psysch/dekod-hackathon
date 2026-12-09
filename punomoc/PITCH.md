@@ -54,7 +54,7 @@ Ako demo zapne: pustite snimljeni video.
 ## Slajd 8 · Što dalje (0:30)
 
 > Tražimo jedan šalter i jedan postupak u Mostaru, na tri mjeseca. Zatim poštu, PIO i općine u HNŽ, na istom registru.
-> Mi smo Dekod [imena]. Ovo je e-Punomoć. Hvala.
+> Mi smo Dekod: Ante, Slavica, Marko, Ivan i Jure. Ovo je e-Punomoć. Hvala.
 
 ---
 
