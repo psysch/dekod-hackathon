@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dekod · Punomoć za AI agente</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4f0;--card:#fff;--ink:#0d1520;--ink2:#3d4756;--ink3:#7a8494;--line:#e7e5df;--navy:#004379;--navy9:#002747;--red:#e4232b;--ok:#0f8a5f;--oks:#e3f4ec;--bad:#c8202a;--bads:#fde7e8;--soft:#eff5fa}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.s{position:absolute;width:1600px;height:900px;padding:90px 120px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.s.on{opacity:1;pointer-events:auto}
+.s.dark{background:var(--navy9);color:#fff}
+.k{font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);font-weight:500;margin-bottom:26px}
+.dark .k{color:#9fc2e3}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.025em;margin:0}
+h1{font-size:118px;line-height:.97}
+h2{font-size:78px;line-height:1.02;margin-bottom:32px}
+em{font-style:italic;color:var(--navy)}
+.dark em{color:#9fc2e3}
+p.l{font-size:30px;line-height:1.4;color:var(--ink2);max-width:1200px;margin:0}
+.dark p.l{color:rgba(255,255,255,.74)}
+.g{display:grid;gap:24px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px}
+.dark .c{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13)}
+.c h3{font-size:28px;margin:0 0 10px;letter-spacing:-.015em;font-weight:600}
+.c p{font-size:20.5px;line-height:1.45;color:var(--ink3);margin:0}
+.dark .c p{color:rgba(255,255,255,.62)}
+.n{font-family:Newsreader,serif;font-size:66px;line-height:1;color:var(--navy);margin-bottom:8px}
+.mark{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.q{font-family:Newsreader,serif;font-size:60px;line-height:1.12;letter-spacing:-.02em}
+.tag{display:inline-flex;font-size:19px;padding:8px 16px;border-radius:999px;margin:6px 6px 0 0;background:var(--oks);color:var(--ok);font-weight:500}
+.tag.no{background:var(--bads);color:var(--bad)}
+.tag.n2{background:var(--soft);color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:24px}
+td,th{padding:18px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);font-weight:500;padding-bottom:12px}
+td:first-child{color:var(--ink3);width:30%}
+td b{color:var(--ok);font-weight:600}
+.us{background:var(--soft)}
+.flow{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr 54px 1fr;align-items:stretch;gap:0}
+.flow .ar{display:grid;place-items:center;font-size:34px;color:var(--navy)}
+.chain{margin-top:22px;border-radius:22px;background:var(--navy9);color:#fff;padding:22px 30px;font-size:21px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.chain b{font-weight:600}
+.chain span{color:rgba(255,255,255,.7)}
+.mandate{font-family:"Geist Mono",monospace;font-size:19px;line-height:1.7;background:var(--navy9);color:#dfeaf5;border-radius:22px;padding:28px 32px}
+.mandate i{color:#9fc2e3;font-style:normal}
+.small{font-size:18px;color:var(--ink3);margin-top:18px}
+.dark .small{color:rgba(255,255,255,.5)}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--red);display:inline-block;animation:b 1.2s infinite}
+@keyframes b{50%{opacity:.25}}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--navy);transition:width .4s}
+.cnt{position:fixed;right:24px;bottom:16px;font:13px "Geist Mono",monospace;color:var(--ink3)}
+.hint{position:fixed;left:24px;bottom:16px;font:13px Geist;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 -->
+<section class="s dark">
+  <div class="mark" style="position:absolute;top:76px;left:120px"><svg width="44" height="44" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#fff"/><path d="M150 150h96c66 0 112 44 112 106s-46 106-112 106h-96z" fill="none" stroke="#004379" stroke-width="40" stroke-linejoin="round"/><rect x="300" y="132" width="80" height="80" fill="#e4232b"/></svg> dekod</div>
+  <div class="k">Hackathon by SUMIT 2026 · tim Dekod</div>
+  <h1>Agentu ne daješ lozinku.<br><em>Daješ mu punomoć.</em></h1>
+  <p class="l" style="margin-top:40px">Dekod je novčanik povjerenja za ljude i njihove AI agente. Sve što agent napravi u tvoje ime može se provjeriti, ograničiti i opozvati.</p>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="k">Što se upravo događa</div>
+  <h2>AI agenti počinju <em>raditi i plaćati</em> umjesto nas.</h2>
+  <div class="g g3">
+    <div class="c"><div class="n">1</div><h3>Agenti rade poslove</h3><p>Rezerviraju, prijavljuju, naručuju i ispunjavaju obrasce. Ne samo odgovaraju na pitanja.</p></div>
+    <div class="c"><div class="n">2</div><h3>Agenti plaćaju</h3><p>Standard x402 za plaćanja agenata od srpnja 2026. vodi Linux Foundation. Među članovima su Visa, Mastercard, Stripe i Google.</p></div>
+    <div class="c"><div class="n">3</div><h3>Povjerenje je otvoreno pitanje</h3><p>Visa, Mastercard i Ant tek rade na okviru "Know Your Agent": čiji je agent, što smije i tko odgovara.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="k">Problem · "Know Your Agent"</div>
+  <div class="q">Kad agent pokuca na vrata,<br>usluga ima četiri pitanja<br>i <em>nijedan odgovor.</em></div>
+  <div style="margin-top:38px">
+    <span class="tag no">Čiji je ovo agent?</span><span class="tag no">Što smije raditi?</span><span class="tag no">Do kojeg iznosa?</span><span class="tag no">Tko ga može zaustaviti?</span>
+  </div>
+  <p class="l" style="margin-top:34px">Danas agentu daš svoju lozinku ili karticu. To je sve ili ništa: može sve što možeš ti, bez limita i bez traga.</p>
+</section>
+
+<!-- 4 -->
+<section class="s dark">
+  <div class="k">Rješenje</div>
+  <h2 style="font-size:88px">Punomoć kao <em>digitalna potvrda.</em></h2>
+  <p class="l">U Dekod novčaniku držiš svoje potvrde (tko si, što si, na što imaš pravo). Iz njih jednim dodirom izdaš agentu ograničenu punomoć: što smije, do kojeg iznosa i do kada.</p>
+  <p class="l" style="margin-top:22px">Usluga je provjeri za sekundu. Ti je opozoveš kad god želiš.</p>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="k">Kako radi</div>
+  <div class="flow">
+    <div class="c"><h3>1 · Ustanova</h3><p>Izda ti potvrdu i potpiše je. Npr. sveučilište: "aktivan student".</p></div>
+    <div class="ar">→</div>
+    <div class="c"><h3>2 · Ti</h3><p>Držiš potvrde u novčaniku na mobitelu. Ključ ne napušta uređaj.</p></div>
+    <div class="ar">→</div>
+    <div class="c" style="border-color:var(--navy);background:var(--soft)"><h3>3 · Tvoj agent</h3><p>Dobije punomoć: popis radnji, limit i rok. Ništa više.</p></div>
+    <div class="ar">→</div>
+    <div class="c"><h3>4 · Usluga</h3><p>Provjeri punomoć i izvrši. Preko limita ili nakon opoziva: odbijeno.</p></div>
+  </div>
+  <div class="chain"><b>Blockchain</b><span>tko smije izdavati potvrde</span><span>koje su punomoći opozvane</span><span>plaćanje do limita</span><span>bez osobnih podataka</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="k">Primjer · Ana i njen agent</div>
+  <div class="g g2" style="align-items:center">
+    <div>
+      <div class="q" style="font-size:46px">"Prijavi mi ispit iz Matematike i plaćaj mi ručak u menzi ovaj tjedan."</div>
+      <p class="l" style="margin-top:28px;font-size:25px">Ana potvrdi licem. Agent dobije punomoć, a ne Aninu lozinku.</p>
+    </div>
+    <div class="mandate">
+      <i>punomoć</i><br>
+      vlasnik: &nbsp;&nbsp;&nbsp;Ana (aktivan student, SUM)<br>
+      agent: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM AI pomoćnik<br>
+      smije: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prijava ispita · plaćanje menze<br>
+      limit: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10 KM<br>
+      vrijedi do: petak 18:00<br>
+      opoziv: &nbsp;&nbsp;&nbsp;&nbsp;jedan dodir
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="s" style="align-items:center;text-align:center">
+  <div class="k">Demo</div>
+  <div style="display:flex;align-items:center;gap:26px;font-size:150px;font-weight:700;letter-spacing:-.05em"><span class="dot"></span>UŽIVO</div>
+  <p class="l" style="margin-top:30px">Ana izda punomoć → agent prijavi ispit → plati ručak (2 KM) → pokuša 50 KM: odbijeno → Ana opozove → agent više ne može ništa</p>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="k">Zašto baš Web3</div>
+  <h2>Jer ovdje <em>nitko nikome ne mora vjerovati.</em></h2>
+  <table>
+    <tr><th></th><th>Bez lanca</th><th class="us">S Dekodom</th></tr>
+    <tr><td>Tko smije izdavati potvrde</td><td>svaka usluga vodi svoj popis</td><td class="us"><b>jedan javni registar izdavatelja na lancu</b></td></tr>
+    <tr><td>Opoziv punomoći</td><td>javljaš svakoj usluzi posebno</td><td class="us"><b>jedan zapis, odmah vrijedi svugdje</b></td></tr>
+    <tr><td>Plaćanje agenta</td><td>agent ima tvoju karticu</td><td class="us"><b>plaćanje na lancu, samo do limita iz punomoći</b></td></tr>
+    <tr><td>Osobni podaci</td><td>kod svake usluge</td><td class="us"><b>ostaju u novčaniku, na lancu samo otisci</b></td></tr>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="k">Nije ideja na papiru</div>
+  <h2>Motor već radi. <em>Uživo.</em></h2>
+  <div class="g g3">
+    <div class="c"><h3>Moj SUM, prvi proizvod</h3><p>Studentska iskaznica, menza, knjižnica, ispiti. Otvorite na mobitelu: mojsum.affluo.io</p></div>
+    <div class="c"><h3>Dijeli samo nužno</h3><p>Menza vidi 2 od 11 podataka. Provjera u 9 koraka, bez poziva sveučilištu.</p></div>
+    <div class="c"><h3>Provjereno</h3><p>17 automatskih testova i 58 koraka klikanja. Odbija screenshot, ponovljeni kod i izmijenjen podatak.</p></div>
+  </div>
+  <p class="l" style="margin-top:30px">Punomoć za agenta je nova vrsta potvrde na istom motoru. Zato je možemo pokazati danas.</p>
+</section>
+
+<!-- 10 -->
+<section class="s dark">
+  <div class="k">Nije samo za sveučilište</div>
+  <h2>Isti motor, <em>svaka punomoć.</em></h2>
+  <div class="g g4">
+    <div class="c"><h3>Student</h3><p>Agent prijavljuje ispite i plaća menzu do limita.</p></div>
+    <div class="c"><h3>Firma</h3><p>Agent nabave smije naručiti do 500 KM mjesečno kod odobrenih dobavljača.</p></div>
+    <div class="c"><h3>Građanin</h3><p>Agent predaje zahtjev općini u tvoje ime, s dokazom prebivališta.</p></div>
+    <div class="c"><h3>Dijaspora</h3><p>Agent plaća račune roditeljima u BiH, samo određenim primateljima.</p></div>
+  </div>
+  <p class="small">Primjeri su smjer razvoja. Danas je izgrađen i prikazan primjer studenta.</p>
+</section>
+
+<!-- 11 -->
+<section class="s">
+  <div class="k">Zašto sada i zašto mi</div>
+  <div class="g g3">
+    <div class="c"><div class="n">2026</div><h3>EU novčanik kasni s ovim</h3><p>Rok za EU digitalni novčanik je kraj prosinca 2026. Prve verzije nose osobnu i vozačku. Punomoći za agente nisu u planu.</p></div>
+    <div class="c"><div class="n">BiH</div><h3>Država pokriva samo dokumente</h3><p>e-IDDEEA od 2025. nosi osobnu, vozačku i putovnicu. Studentske potvrde, diplome i punomoći za agente ne pokriva nitko.</p></div>
+    <div class="c"><div class="n">1</div><h3>Standard nastaje, proizvoda nema</h3><p>Google (AP2) i Mastercard opisuju punomoć agenta kao digitalnu potvrdu. Novčanika u kojem je obična osoba izda, nema. Mi ga pokazujemo.</p></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="s">
+  <div class="k">Model i put</div>
+  <h2>Korisniku besplatno. <em>Plaća tko izdaje i provjerava.</em></h2>
+  <div class="g g3">
+    <div class="c"><div class="n">1</div><h3>Pilot na SUM-u</h3><p>Iskaznica i punomoć za SUM AI pomoćnika. Jedan semestar, besplatno.</p></div>
+    <div class="c"><div class="n">2</div><h3>Izdavatelji u regiji</h3><p>Sveučilišta, firme i općine plaćaju godišnju licencu za izdavanje potvrda.</p></div>
+    <div class="c"><div class="n">3</div><h3>Usluge koje primaju agente</h3><p>Mala naknada po provjeri punomoći, kao kartična naknada.</p></div>
+  </div>
+  <p class="small">Iznose licence i naknade tim još određuje.</p>
+</section>
+
+<!-- 13 -->
+<section class="s">
+  <div class="k">Tim</div>
+  <h2>Tim <em>Dekod</em></h2>
+  <div class="g" style="grid-template-columns:repeat(5,1fr)">
+    <div class="c"><h3>Jure</h3><p>Glavni inženjer · sigurnost</p></div>
+    <div class="c"><h3>Slavica</h3><p>Dizajn · pitch</p></div>
+    <div class="c"><h3>Ante</h3><p>Frontend · dizajn</p></div>
+    <div class="c"><h3>Maki</h3><p>Backend</p></div>
+    <div class="c"><h3>Boša</h3><p>Backend</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="s dark">
+  <h1 style="font-size:104px">Tvoje potvrde.<br>Tvoj agent.<br><em>Tvoja pravila.</em></h1>
+  <p class="l" style="margin-top:44px">Tražimo: pilot sa SUM-om i mentora za izlazak na testnu mrežu.</p>
+</section>
+
+</div>
+<div class="bar" id="bar"></div><div class="cnt" id="cnt"></div><div class="hint">← → · F cijeli ekran</div>
+<script>
+const S=[...document.querySelectorAll('.s')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);S.forEach(s=>s.style.transform=`scale(${k})`)}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));bar.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key==='f')document.documentElement.requestFullscreen?.()});
+addEventListener('click',e=>go(e.clientX>innerWidth/3?i+1:i-1));addEventListener('resize',fit);fit();go(i);
+</script>
+</body>
+</html>

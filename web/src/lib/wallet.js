@@ -42,3 +42,12 @@ export const CLAIM_LABELS = {
   stariji_od_18: 'Stariji od 18', mladji_od_26: 'Mlađi od 26',
 };
 export const fmtClaim = (v) => (v === true ? 'Da' : v === false ? 'Ne' : String(v));
+
+// Punomoć za AI agenta: potpisuje je ključ ovog mobitela. Isti redoslijed polja kao na serveru (server/agent.js → canon).
+export async function signMandate(p) {
+  const key = store.get('deviceKey');
+  if (!key) throw new Error('Novčanik nije aktiviran na ovom uređaju');
+  const canon = JSON.stringify({ v: 1, owner: p.owner, agent: p.agent, actions: p.actions.map((a) => ({ id: a.id, predmet: a.predmet || null })), limitKM: p.limitKM, expires: p.expires, nonce: p.nonce });
+  const priv = await crypto.subtle.importKey('jwk', key.privateJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, priv, new TextEncoder().encode(canon)));
+}

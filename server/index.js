@@ -368,6 +368,9 @@ const routes = {
   },
 };
 
+// ---------------- punomoć za AI agenta (server/agent.js) ----------------
+Object.assign(routes, require('./agent')({ D, W, auth, studentView, examsFor, emit, toStudent, today, nowLocal }));
+
 // ---------------- GitHub praćenje (commitovi i PR-ovi u HQ) ----------------
 // Postavi DEKOD_GITHUB_REPO=vlasnik/dekod (i GITHUB_TOKEN ako je repo privatan)
 const githubState = { repo: process.env.DEKOD_GITHUB_REPO || null, lastSync: null, error: null };

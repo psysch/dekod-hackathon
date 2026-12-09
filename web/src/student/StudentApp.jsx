@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { BookOpen, CalendarDays, Compass, CreditCard, House, LogOut, Megaphone, ShieldAlert, Utensils, CheckCircle2, XCircle, Sparkles, Settings } from 'lucide-react';
+import { BookOpen, CalendarDays, Compass, CreditCard, House, LogOut, Megaphone, ShieldAlert, Utensils, CheckCircle2, XCircle, Sparkles, Settings, Bot } from 'lucide-react';
 import { api, getToken, live, setToken, store } from '../lib/api';
 import { isStandalone } from '../lib/install';
 import { Wordmark, cx, useToast } from '../ui';
@@ -14,6 +14,7 @@ import Kampus from './Kampus';
 import Vodic from './Vodic';
 import Postavke from './Postavke';
 import AI from './AI';
+import Agent from './Agent';
 
 const Ctx = createContext(null);
 export const useStudent = () => useContext(Ctx);
@@ -72,7 +73,7 @@ export default function StudentApp() {
             </NavLink>
           ))}
           <div className="my-3 h-px bg-line mx-3" />
-          {[{ to: '/ai', label: 'SUM AI', icon: Sparkles }, { to: '/postavke', label: 'Postavke', icon: Settings }].map((n) => (
+          {[{ to: '/ai', label: 'SUM AI', icon: Sparkles }, { to: '/agent', label: 'Moj agent', icon: Bot }, { to: '/postavke', label: 'Postavke', icon: Settings }].map((n) => (
             <NavLink key={n.to} to={n.to} className={({ isActive }) => cx('press flex items-center gap-3 h-11 px-3 rounded-xl text-[15px] font-medium', isActive ? 'bg-card text-ink shadow-[var(--shadow-card)] hairline' : 'text-ink-3 hover:text-ink')}>
               <n.icon size={19} strokeWidth={1.8} /> {n.label}
             </NavLink>
@@ -103,6 +104,7 @@ export default function StudentApp() {
                 <Route path="/kampus" element={<Kampus />} />
                 <Route path="/vodic" element={<Vodic />} />
                 <Route path="/ai" element={<AI />} />
+                <Route path="/agent" element={<Agent />} />
                 <Route path="/postavke" element={<Postavke />} />
                 <Route path="*" element={<Navigate to="/" />} />
               </Routes>
@@ -147,6 +149,7 @@ export function PageHeader({ eyebrow, title, right, children }) {
       <div className="flex items-center justify-between lg:hidden mb-5">
         <Wordmark />
         <div className="flex items-center gap-2">
+          <Link to="/agent" className="press grid size-9 place-items-center rounded-full bg-navy-50 text-navy-700" aria-label="Moj agent"><Bot size={17} /></Link>
           <Link to="/ai" className="press grid size-9 place-items-center rounded-full bg-navy-50 text-navy-700" aria-label="SUM AI"><Sparkles size={17} /></Link>
           <Link to="/postavke" aria-label="Postavke i profil"><Avatar me={me} size={34} /></Link>
         </div>

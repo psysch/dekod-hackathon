@@ -187,7 +187,7 @@ function Lanac() {
   const [l, setL] = useState(null);
   useEffect(() => { api('/admin/ledger', { role: 'admin' }).then(setL); }, []);
   if (!l) return null;
-  const tone = { REGISTRACIJA_IZDAVATELJA: 'navy', IZDAVANJE: 'ok', OPOZIV: 'bad' };
+  const tone = { REGISTRACIJA_IZDAVATELJA: 'navy', IZDAVANJE: 'ok', OPOZIV: 'bad', IZDAVANJE_PUNOMOCI: 'warn', OPOZIV_PUNOMOCI: 'bad' };
   return (
     <>
       <h1 className="display text-[40px] leading-none">Javni lanac</h1>
@@ -196,8 +196,8 @@ function Lanac() {
         {l.blocks.map((b) => (
           <div key={b.n} className="card grid grid-cols-[60px_1fr] sm:grid-cols-[60px_200px_1fr] items-center gap-3 px-4 py-3">
             <span className="font-mono text-[13px] text-ink-3">#{b.n}</span>
-            <Pill tone={tone[b.type]}>{b.type.replace('_', ' ').toLowerCase()}</Pill>
-            <span className="col-span-2 sm:col-span-1 font-mono text-[12px] text-ink-3 truncate">{b.type === 'OPOZIV' ? b.data.credHash : b.type === 'IZDAVANJE' ? `ukupno izdano: ${b.data.ukupnoIzdano}` : b.data.did} · {b.hash.slice(0, 16)}…</span>
+            <Pill tone={tone[b.type]}>{b.type.replaceAll('_', ' ').toLowerCase().replace('punomoci', 'punomoći')}</Pill>
+            <span className="col-span-2 sm:col-span-1 font-mono text-[12px] text-ink-3 truncate">{b.type === 'OPOZIV' ? b.data.credHash : b.type === 'IZDAVANJE' ? `ukupno izdano: ${b.data.ukupnoIzdano}` : b.data.hash ? `otisak punomoći ${b.data.hash}` : b.data.did} · {b.hash.slice(0, 16)}…</span>
           </div>
         ))}
       </div>

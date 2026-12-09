@@ -188,3 +188,49 @@ test('sigurnost: tuđi ispit, reset bez referade, lažni X-Forwarded-For', async
   }
   assert.ok(blocked, 'ograničenje pokušaja se ne smije zaobići lažnim X-Forwarded-For');
 });
+
+test('punomoć za AI agenta: izdaj, radi do limita, opozovi', async () => {
+  const t = await login('0036541300'); // generirani student (prijava JMBAG-om)
+  const keys = await wc.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const jwk = await wc.subtle.exportKey('jwk', keys.publicKey);
+  await call('/wallet/activate', { publicJwk: { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y } }, t);
+
+  const prop = await call('/agent/propose', { text: 'Plaćaj mi ručak u menzi ovaj tjedan do 5 KM' }, t);
+  assert.equal(prop.limitKM, 5, JSON.stringify(prop));
+  assert.deepEqual(prop.actions.map((a) => a.id), ['placanje_menze']);
+  const canon = (p) => JSON.stringify({ v: 1, owner: p.owner, agent: p.agent, actions: p.actions.map((a) => ({ id: a.id, predmet: a.predmet || null })), limitKM: p.limitKM, expires: p.expires, nonce: p.nonce });
+  const sign = async (p) => Buffer.from(await wc.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, keys.privateKey, new TextEncoder().encode(canon(p)))).toString('base64url');
+
+  // krivotvoren potpis (drugi ključ) → odbijeno
+  const evil = await wc.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);
+  const bad = Buffer.from(await wc.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, evil.privateKey, new TextEncoder().encode(canon(prop)))).toString('base64url');
+  assert.equal((await call('/agent/mandate', { payload: prop, signature: bad }, t)).status, 401);
+
+  const m = await call('/agent/mandate', { payload: prop, signature: await sign(prop) }, t);
+  assert.equal(m.status, 'aktivna');
+  assert.ok(m.agentToken);
+
+  // dopušteno: obrok 2 KM
+  const r1 = await call('/agent/run', { id: m.id }, t);
+  assert.equal(r1.rezultati[0].ok, true, JSON.stringify(r1.rezultati[0].steps.filter((s) => !s.ok)));
+  assert.equal(r1.punomoc.spent, 2);
+  // preko limita (50 KM) → odbijeno
+  assert.equal((await call('/agent/run', { id: m.id, test: 'preko_limita' }, t)).rezultati[0].ok, false);
+  // radnja koja nije u punomoći → odbijeno
+  assert.equal((await call('/agent/run', { id: m.id, test: 'nedopusteno' }, t)).rezultati[0].ok, false);
+  // vanjski agent samo s tokenom punomoći
+  assert.equal((await call('/agent/act', { mandateToken: m.agentToken, action: 'placanje_menze', amountKM: 2 })).ok, true);
+  assert.equal((await call('/agent/act', { mandateToken: 'krivi', action: 'placanje_menze', amountKM: 2 })).status, 401);
+
+  // opoziv → zapis na lancu i agent više ne može ništa
+  const rv = await call('/agent/revoke', { id: m.id }, t);
+  assert.equal(rv.status, 'opozvana');
+  const after = await call('/agent/act', { mandateToken: m.agentToken, action: 'placanje_menze', amountKM: 2 });
+  assert.equal(after.ok, false);
+  assert.ok(after.steps.some((s) => s.title.includes('OPOZVANA')));
+  const chain = await call('/public/ledger'); // javni lanac: svatko može provjeriti opoziv
+  assert.ok(chain.blocks.some((b) => b.type === 'OPOZIV_PUNOMOCI'));
+  assert.equal(chain.integritet.ok, true);
+  // na lancu nema osobnih podataka
+  assert.ok(!JSON.stringify(chain.blocks).includes('0036541300'));
+});
