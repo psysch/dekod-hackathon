@@ -120,12 +120,12 @@ test('v2: dijaspora → AI asistent → općina: dopušteno, odbijeno, povučeno
   assert.equal(r3.ok, false); assert.match(r3.razlog, /iskorištena/);
   // lopov s ukradenim ID-om ovlasti
   const r4 = await call('v2/zahtjev-napadac', await zah(lopov.k));
-  assert.equal(r4.ok, false); assert.match(r4.razlog, /nije poslao njezin asistent/);
+  assert.equal(r4.ok, false); assert.match(r4.razlog, /nije poslao ovlašteni zastupnik/);
   // povlačenje: samo Ana
   assert.equal((await call('v2/povuci', { ovlast: m.id, potpis: await sign(lopov.k, 'POVUCI:' + m.id) })).status, 401);
   assert.equal((await call('v2/povuci', { ovlast: m.id, potpis: await sign(ana.k, 'POVUCI:' + m.id) })).status, 'opozvana');
   const r5 = await call('v2/zahtjev', await zah(ag.k));
-  assert.equal(r5.ok, false); assert.match(r5.razlog, /povukla/);
+  assert.equal(r5.ok, false); assert.match(r5.razlog, /povukao/);
   const l = await call('lanac');
   assert.equal(l.integritet.ok, true);
   assert.ok(!JSON.stringify(l.blokovi).includes('Ana') && !JSON.stringify(l.blokovi).includes('rodni'));

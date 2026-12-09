@@ -131,6 +131,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);opacity:0;background:#303030;color:#f2f2f2;padding:14px 18px;border-radius:8px;font-size:14px;transition:.2s;z-index:9;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
+.scen{display:flex;gap:8px;flex-wrap:wrap;max-width:1280px;margin:0 auto;padding:6px 20px 10px}
+.scen button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--outline);background:var(--surface);font-size:14px;font-weight:500;color:var(--text2)}
+.scen button.on{background:var(--on-primary-c);border-color:var(--on-primary-c);color:#fff}
+.scen button svg{width:18px;height:18px}
+.embed .scen{display:flex;padding:12px 20px 0;justify-content:center}
+.embed body{background:#f8fafd}
+.embed .top,.embed .lead,.embed .reg{display:none}
+.embed .stage{padding:16px 20px 0;max-width:none;gap:20px}
+.embed .phone{height:580px}
 @media(max-width:1060px){
   .seg{display:block}
   .stage{grid-template-columns:minmax(0,1fr);max-width:520px;padding:0 16px 24px}
@@ -152,22 +161,23 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
   <a class="tbtn" href="/prezentacija.html">Prezentacija</a>
   <button class="tbtn" id="reset">Očisti demo</button>
 </div>
-<p class="lead"><b>Ana živi u Njemačkoj i treba rodni list iz BiH.</b> Umjesto da dolazi ili daje lozinke, svom AI asistentu da ovlast za <b>jedan dokument</b>. Općina provjeri ovlast prije nego što išta izda.</p>
+<div class="scen" id="scen"></div>
+<p class="lead" id="lead"></p>
 
-<div class="seg"><div id="seg"><button data-s="ana" class="on">Ana</button><button data-s="ai">Asistent</button><button data-s="opcina">Općina</button></div></div>
+<div class="seg"><div id="seg"><button data-s="ana" class="on" id="seg1">Vlasnik</button><button data-s="ai" id="seg2">Zastupnik</button><button data-s="opcina" id="seg3">Ustanova</button></div></div>
 
 <main class="stage">
   <section id="ana" class="on">
-    <div class="who"><span class="n">1</span><b>Ana</b> · mobitel, Njemačka</div>
-    <div class="phone"><div class="bar"><span class="t">Punomoć</span><span class="av" style="background:#fbd8ce;color:#7a2a12">A</span></div><div class="body" id="ana-body"></div></div>
+    <div class="who"><span class="n">1</span><b id="w1"></b> · <span id="w1s"></span></div>
+    <div class="phone"><div class="bar"><span class="t">Punomoć</span><span class="av" id="ana-av" style="background:#fbd8ce;color:#7a2a12"></span></div><div class="body" id="ana-body"></div></div>
   </section>
   <section id="ai">
-    <div class="who"><span class="n">2</span><b>Anin AI asistent</b> · radi za nju</div>
-    <div class="phone"><div class="bar"><span class="av" style="background:var(--primary-c);color:var(--on-primary-c)" id="ai-av"></span><span class="t">Asistent<span class="sub">simuliran · u stvarnosti npr. lokalni model</span></span></div><div class="body" id="ai-body"></div><div class="try" id="ai-try"></div></div>
+    <div class="who"><span class="n">2</span><b id="w2"></b> · <span id="w2s"></span></div>
+    <div class="phone"><div class="bar"><span class="av" style="background:var(--primary-c);color:var(--on-primary-c)" id="ai-av"></span><span class="t"><span id="ai-t"></span><span class="sub" id="ai-sub"></span></span></div><div class="body" id="ai-body"></div><div class="try" id="ai-try"></div></div>
   </section>
   <section id="opcina">
-    <div class="who"><span class="n">3</span><b>Matični ured</b> · općina u BiH</div>
-    <div class="phone"><div class="bar"><span class="av" style="background:#c4eed0;color:#0a3818" id="op-av"></span><span class="t">Pristigli zahtjevi<span class="sub">Matični ured, općina (demo)</span></span></div><div class="body" id="op-body"></div></div>
+    <div class="who"><span class="n">3</span><b id="w3"></b> · <span id="w3s"></span></div>
+    <div class="phone"><div class="bar"><span class="av" style="background:#c4eed0;color:#0a3818" id="op-av"></span><span class="t">Pristigli zahtjevi<span class="sub" id="op-sub"></span></span></div><div class="body" id="op-body"></div></div>
   </section>
 </main>
 

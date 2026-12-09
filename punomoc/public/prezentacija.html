@@ -38,6 +38,12 @@ td,th{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertica
 th{font-weight:500;color:var(--t2);font-size:13px;border-top:0}
 .big{font-size:clamp(22px,2.6vw,32px);line-height:1.3;max-width:920px}
 .big em{font-style:normal;color:var(--p)}
+.app-slide{padding:clamp(18px,2.6vw,36px) clamp(18px,2.6vw,36px) 44px}
+.app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.app-open{color:var(--p);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.app-frame{flex:1;min-height:0;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8fafd}
+.app-frame iframe{position:absolute;left:0;top:0;width:1200px;height:680px;border:0;transform-origin:0 0}
+@media(max-width:800px){.app-frame{height:70vh;flex:none}}
 nav{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;align-items:center;color:#bdc1c6;font-size:13px}
 nav button{width:40px;height:40px;border-radius:20px;border:0;background:#3c4043;color:#e8eaed;font-size:18px;cursor:pointer}
 nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
@@ -100,6 +106,27 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   </div>
   <p class="lead">Asistent i sustav općine su simulirani. Provjera potpisa, pravila i registra je stvarna i radi.</p>
   <div class="foot"><span>localhost:4520</span><span>4</span></div>
+</section>
+
+<section class="slide app-slide">
+  <div class="app-head"><div><p class="kick" style="margin:0">Aplikacija</p><h2 style="margin:4px 0 0;font-size:clamp(22px,2.4vw,30px)">Uživo: odaberi primjenu gore</h2></div>
+  <a class="app-open" href="/" target="_blank" rel="noopener">Otvori preko cijelog ekrana ↗</a></div>
+  <div class="app-frame" id="appFrame"><iframe id="appIframe" src="/?embed=1" title="Punomoć aplikacija" loading="lazy"></iframe></div>
+  <div class="foot"><span>Klikni unutra: Nova ovlast → Potvrdi → Trebam → crveni gumbi → Povuci</span><span></span></div>
+</section>
+
+<section class="slide">
+  <p class="kick">Više primjena</p>
+  <h2>Jedan mehanizam, svugdje gdje netko djeluje umjesto tebe</h2>
+  <table>
+    <tr><th>Tko daje</th><th>Kome</th><th>Smije samo</th><th>Ne smije</th><th>Tko provjerava</th></tr>
+    <tr><td><b>Ana</b>, dijaspora</td><td>AI asistent</td><td>rodni list, jednom</td><td>papire za nekretnine</td><td>općina</td></tr>
+    <tr><td><b>Mara</b>, 68 godina</td><td>sin Ivan</td><td>lijekove za tlak, ovaj tjedan</td><td>njezine nalaze</td><td>ljekarna</td></tr>
+    <tr><td><b>Stolarija</b> d.o.o.</td><td>AI agent za nabavu</td><td>materijal do 500 KM</td><td>plaćati s računa firme</td><td>dobavljač</td></tr>
+    <tr><td><b>Lana</b>, Erasmus</td><td>kolega Petar</td><td>potvrdu o studiranju</td><td>ispis s fakulteta</td><td>referada</td></tr>
+  </table>
+  <p class="lead">Zastupnik može biti čovjek ili AI. Pravila, provjera i opoziv su isti. <b style="font-weight:500;color:var(--t)">Pilot počinjemo s jednim: dijaspora i općina.</b></p>
+  <div class="foot"><span>Sve četiri primjene rade u demu</span><span></span></div>
 </section>
 
 <section class="slide">

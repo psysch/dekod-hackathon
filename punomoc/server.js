@@ -153,12 +153,30 @@ function view(m) {
 
 // ================= v2: dokumenti, ustanove, provjera zahtjeva =================
 const DOKUMENTI = {
+  // dijaspora → općina
   rodni_list: 'Izvod iz matične knjige rođenih',
   vjencani_list: 'Izvod iz matične knjige vjenčanih',
   prebivaliste: 'Uvjerenje o prebivalištu',
   nekretnine: 'Uvjerenje o posjedovanju nekretnina',
+  // mama → sin → ljekarna
+  lijek_tlak: 'Lijekovi na recept za tlak',
+  svi_lijekovi: 'Svi lijekovi na njezin recept',
+  nalazi: 'Laboratorijski nalazi',
+  // firma → AI agent → dobavljač
+  materijal: 'Narudžba materijala do 500 KM',
+  alat: 'Narudžba alata',
+  placanje: 'Plaćanje računa s firminog računa',
+  // studentica → kolega → referada
+  potvrda_studij: 'Potvrda o statusu studenta',
+  prijepis: 'Prijepis ocjena',
+  ispis: 'Ispis s fakulteta',
 };
-const USTANOVE = { maticni: 'Matični ured, općina (demo)', porezna: 'Porezna uprava (demo)' };
+const USTANOVE = {
+  maticni: 'Matični ured, općina (demo)', porezna: 'Porezna uprava (demo)',
+  ljekarna: 'Gradska ljekarna (demo)', dom_zdravlja: 'Dom zdravlja (demo)',
+  dobavljac: 'Dobavljač građevinskog materijala (demo)', banka: 'Poslovna banka (demo)',
+  referada: 'Studentska služba (demo)',
+};
 const canonOvlast = (p) => JSON.stringify({ v: 2, gradjanin: p.gradjanin, gradjaninIme: p.gradjaninIme, agent: p.agent, agentKljuc: p.agentKljuc, dokument: p.dokument, ustanova: p.ustanova, svrha: p.svrha, maxPuta: p.maxPuta, vrijediDo: p.vrijediDo, nonce: p.nonce });
 const canonZahtjev = (z) => JSON.stringify({ ovlast: z.ovlast, dokument: z.dokument, ustanova: z.ustanova, svrha: z.svrha, nonce: z.nonce, ts: z.ts });
 
@@ -185,11 +203,11 @@ function provjeriZahtjev(z, { napadac }) {
   const agent = get('SELECT * FROM agents WHERE id=?', m.agent_id);
   const ime = p.gradjaninIme;
 
-  k(verify(JSON.parse(user.jwk), canonOvlast(p), m.sig), `Ovlast je potpisala ${ime} svojim mobitelom`, `Potpis građanina ne valja`);
+  k(verify(JSON.parse(user.jwk), canonOvlast(p), m.sig), `Ovlast je potpisao vlasnik (${ime}) svojim mobitelom`, 'Potpis vlasnika ne valja');
   k(onChain('OVLAST_IZDANA', m.hash), 'Ovlast je upisana u javni registar', 'Ovlasti nema u javnom registru');
-  k(m.status === 'aktivna' && !onChain('OVLAST_POVUCENA', m.hash), 'Ovlast nije povučena', `${ime} je povukla ovlast`);
+  k(m.status === 'aktivna' && !onChain('OVLAST_POVUCENA', m.hash), 'Ovlast nije povučena', `Vlasnik (${ime}) je povukao ovlast`);
   k(new Date(p.vrijediDo).getTime() > Date.now(), 'Ovlast nije istekla', 'Ovlast je istekla');
-  k(verify(JSON.parse(agent.jwk), canonZahtjev(z), z.potpis), `Zahtjev je poslao baš njezin asistent (ključ ${p.agentKljuc.slice(0, 6)}…)`, 'Zahtjev nije poslao njezin asistent (krivi ključ)');
+  k(verify(JSON.parse(agent.jwk), canonZahtjev(z), z.potpis), `Zahtjev je poslao baš ovlašteni zastupnik (ključ ${p.agentKljuc.slice(0, 6)}…)`, 'Zahtjev nije poslao ovlašteni zastupnik (krivi ključ)');
   const svjez = Math.abs(Date.now() - Number(z.ts)) < 2 * 60e3;
   const nov = !get('SELECT 1 FROM nonces WHERE nonce=?', String(z.nonce));
   k(svjez && nov, 'Zahtjev je svjež i nije ponovljen', 'Zahtjev je star ili ponovljen');
@@ -379,7 +397,7 @@ const server = http.createServer(async (req, res) => {
   }
   let f = path.normalize(path.join(PUB, url.pathname === '/' ? 'index.html' : url.pathname));
   if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(PUB, 'index.html');
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'" });
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'" });
   fs.createReadStream(f).pipe(res);
 });
 
