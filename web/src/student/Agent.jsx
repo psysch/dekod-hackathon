@@ -2,21 +2,24 @@
 // gleda što agent radi i opoziva jednim dodirom.
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Bot, Check, Fingerprint, Link2, Ban, Play, ShieldAlert, Sparkles, X, Clock, Wallet } from 'lucide-react';
-import { api, live } from '../lib/api';
+import { Bot, Check, Fingerprint, Link2, Ban, Play, ShieldAlert, Sparkles, X, Clock, Wallet, FileText, Plus } from 'lucide-react';
+import { api, live, store } from '../lib/api';
 import { getCredential, signMandate } from '../lib/wallet';
 import { confirmBiometric, haptic } from '../lib/native';
 import { Button, Pill, Ring, SectionTitle, Skeleton, cx, useDialog, useToast } from '../ui';
 import { Page, PageHeader } from './StudentApp';
 
-const PRIMJER = 'Prijavi mi ispit iz Matematike i plaćaj mi ručak u menzi ovaj tjedan.';
+const PRIMJER = 'Pošalji referadi molbu za potvrdu o statusu studenta i plaćaj mi ručak u menzi ovaj tjedan.';
 const DANI = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
 const rok = (iso) => { const d = new Date(iso); return `${DANI[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. u ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const vrijeme = (ts) => { const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
 export default function Agent() {
   const [list, setList] = useState(null);
-  const [text, setText] = useState(PRIMJER);
+  const [prefill] = useState(() => { const t = store.get('agentPrefill'); store.set('agentPrefill', null); return t; });
+  const [text, setText] = useState(prefill || PRIMJER);
+  const [nova, setNova] = useState(!!prefill);
+  const [molbe, setMolbe] = useState([]);
   const [prop, setProp] = useState(null);
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
@@ -24,7 +27,7 @@ export default function Agent() {
   const toast = useToast();
   const dialog = useDialog();
 
-  const load = () => api('/agent').then(setList).catch(() => setList([]));
+  const load = () => { api('/agent').then(setList).catch(() => setList([])); api('/agent/zahtjevi').then(setMolbe).catch(() => {}); };
   useEffect(() => { load(); return live('student', { agent: () => load() }); }, []);
 
   const aktivna = list?.find((m) => m.status === 'aktivna' && !m.istekla);
@@ -43,7 +46,7 @@ export default function Agent() {
     try {
       const signature = await signMandate(prop);
       await api('/agent/mandate', { body: { payload: prop, signature } });
-      setProp(null); setKoraci(null); haptic('success');
+      setProp(null); setKoraci(null); setNova(false); haptic('success');
       toast({ tone: 'ok', icon: <Check size={18} />, title: 'Punomoć je izdana', text: 'Potpisana ključem tvog mobitela i zapisana na lancu.' });
       load();
     } catch (e) { setErr(e.message); } finally { setBusy(''); }
@@ -73,9 +76,10 @@ export default function Agent() {
 
       <Page className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="flex min-w-0 flex-col gap-6">
-          {!list ? <Skeleton className="h-64 rounded-xl3" /> : aktivna ? (
-            <MandateCard m={aktivna} busy={busy} onRun={() => pokreni()} onTest={(t) => pokreni(t)} onRevoke={opozovi} />
-          ) : (
+          {!list ? <Skeleton className="h-64 rounded-xl3" /> : <>
+          {aktivna && <MandateCard m={aktivna} busy={busy} onRun={() => pokreni()} onTest={(t) => pokreni(t)} onRevoke={opozovi} />}
+          {aktivna && !nova && <button onClick={() => setNova(true)} className="press -mt-2 inline-flex items-center gap-1.5 self-start text-[14px] text-navy-700"><Plus size={15} /> Nova punomoć (stara se automatski opoziva)</button>}
+          {(!aktivna || nova) && (
             <section className="card p-5">
               <div className="flex items-center gap-2 text-[15px] font-medium"><Sparkles size={17} className="text-navy-700" /> Što da agent radi za tebe?</div>
               {!imaIskaznicu && <p className="mt-3 rounded-xl bg-warn-soft px-3 py-2 text-[13.5px] text-warn">Prvo aktiviraj iskaznicu na ovom mobitelu (Iskaznica → Aktiviraj). Punomoć se izdaje iz nje.</p>}
@@ -102,7 +106,7 @@ export default function Agent() {
                 )}
               </AnimatePresence>
             </section>
-          )}
+          )}</>}
 
           {koraci && (
             <section>
@@ -140,9 +144,26 @@ export default function Agent() {
               </div>
             </section>
           )}
+          {molbe.length > 0 && (
+            <section>
+              <SectionTitle>Moje molbe</SectionTitle>
+              <div className="card divide-y divide-line">
+                {molbe.map((z) => (
+                  <details key={z.id} className="group px-4 py-3">
+                    <summary className="flex cursor-pointer list-none items-start gap-3">
+                      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-navy-50 text-navy-700"><FileText size={13} /></span>
+                      <div className="min-w-0 flex-1"><div className="text-[14px] leading-snug">{z.vrsta}</div><div className="text-[12.5px] text-ink-3">{z.primatelj} · {vrijeme(z.ts)}</div></div>
+                      <Pill tone={z.status === 'riješeno' ? 'ok' : 'navy'}>{z.status}</Pill>
+                    </summary>
+                    <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-paper p-3 font-sans text-[12.5px] leading-relaxed text-ink-2">{z.tekst}</pre>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="card p-5 text-[13.5px] leading-relaxed text-ink-2">
-            <div className="flex items-center gap-2 font-medium text-ink"><Link2 size={15} /> Što ide na lanac</div>
-            <p className="mt-2">Samo otisci: da je punomoć izdana i da je opozvana. Nikad ime, iznos ni sadržaj punomoći.</p>
+            <div className="flex items-center gap-2 font-medium text-ink"><Link2 size={15} /> Što ide na javni lanac (Web3)</div>
+            <p className="mt-2">Samo otisci: izdavanje i opoziv punomoći, svako plaćanje u menzi i otisak svake poslane molbe. Bilo tko može provjeriti da molba nije mijenjana i da punomoć nije opozvana. Nikad ime ni sadržaj.</p>
             {zadnja && <p className="mt-2 font-mono text-[11.5px] text-ink-3 break-all">#{zadnja.hash.slice(0, 32)}…</p>}
           </section>
         </aside>

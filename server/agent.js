@@ -5,10 +5,14 @@
 // Na lanac idu samo otisci: izdavanje i opoziv punomoći, bez imena i iznosa.
 const crypto = require('crypto');
 
+const TIM = require('./tim');
 const ACTIONS = {
   prijava_ispita: { label: 'Prijava ispita', placa: false },
   placanje_menze: { label: 'Plaćanje u menzi', placa: true },
+  slanje_molbe: { label: 'Slanje molbe u moje ime', placa: false },
 };
+// "Spoji dvije točke": svaka poslana molba ide i na webhook (Make, Zapier, n8n), npr. u mail ili tablicu referade.
+const WEBHOOK = process.env.MOLBE_WEBHOOK_URL || '';
 const CIJENA_OBROKA = 2; // KM, subvencionirani ručak (demo)
 
 module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit, toStudent, today, nowLocal }) {
@@ -17,7 +21,9 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
     CREATE TABLE IF NOT EXISTS mandates (id TEXT PRIMARY KEY, student_id INTEGER, hash TEXT, payload TEXT, signature TEXT,
       agent_token TEXT UNIQUE, spent REAL DEFAULT 0, status TEXT DEFAULT 'aktivna', created INTEGER, revoked_at INTEGER);
     CREATE TABLE IF NOT EXISTS mandate_actions (id INTEGER PRIMARY KEY, mandate_id TEXT, ts INTEGER, action TEXT,
-      detail TEXT, amount REAL, ok INTEGER, reason TEXT);`);
+      detail TEXT, amount REAL, ok INTEGER, reason TEXT);
+    CREATE TABLE IF NOT EXISTS zahtjevi (id TEXT PRIMARY KEY, student_id INTEGER, mandate_id TEXT, mandate_hash TEXT, vrsta TEXT,
+      primatelj TEXT, tekst TEXT, status TEXT, ts INTEGER, rijeseno INTEGER);`);
   ensure();
 
   const rnd = (n = 18) => crypto.randomBytes(n).toString('base64url');
@@ -35,7 +41,9 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
       actions.push({ id: 'prijava_ispita', label: ACTIONS.prijava_ispita.label, predmet, detail: predmet ? `samo ${predmet}` : 'bilo koji moj predmet' });
     }
     if (/menz|ruč|ruc|obrok|jel/.test(t)) actions.push({ id: 'placanje_menze', label: ACTIONS.placanje_menze.label, detail: `obrok ${CIJENA_OBROKA.toFixed(2)} KM` });
-    if (!actions.length) throw fail('Ne znam koju radnju želiš dati agentu. Probaj: "Prijavi mi ispit iz Matematike i plaćaj mi ručak u menzi ovaj tjedan."');
+    const o = TIM.obrazac(t);
+    if (o) actions.push({ id: 'slanje_molbe', label: ACTIONS.slanje_molbe.label, predmet: o.naziv, detail: `samo: ${o.naziv} (${o.tko})` });
+    if (!actions.length) throw fail('Ne znam koju radnju želiš dati agentu. Probaj: "Pošalji referadi molbu za potvrdu o statusu studenta" ili "Prijavi mi ispit iz Matematike i plaćaj ručak u menzi ovaj tjedan."');
 
     const km = t.match(/(\d+(?:[.,]\d+)?)\s*km/);
     const limitKM = actions.some((a) => ACTIONS[a.id].placa) ? (km ? Number(km[1].replace(',', '.')) : 10) : 0;
@@ -87,7 +95,7 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
   }
 
   // ---------- jedina vrata kroz koja agent smije djelovati ----------
-  function act(m, { action, amountKM = 0, predmet }) {
+  function act(m, { action, amountKM = 0, predmet, razlog }) {
     const steps = [];
     const step = (ok, title) => steps.push({ ok: !!ok, title });
     const p = JSON.parse(m.payload);
@@ -122,9 +130,27 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
       const st = studentView(m.student_id);
       if (st.obroka.ukupno > 0 && st.obroka.preostalo <= 0) { ok = false; steps.push({ ok: false, title: 'Nema preostalih subvencioniranih obroka' }); }
       else {
-        D.run('INSERT INTO meals (student_id,lokacija,ts) VALUES (?,?,?)', m.student_id, 'Menza (platio agent)', nowLocal());
+        const meal = D.run('INSERT INTO meals (student_id,lokacija,ts) VALUES (?,?,?)', m.student_id, 'Menza (platio agent)', nowLocal());
+        // Web3: na javni lanac ide otisak plaćanja vezan za punomoć (bez imena i iznosa po osobi)
+        W.appendBlock('PLACANJE_MENZE', { punomoc: m.hash, racun: sha(m.hash + ':' + (meal?.lastInsertRowid ?? Date.now())) });
         D.run('UPDATE mandates SET spent=spent+? WHERE id=?', iznos, m.id);
         detail = `Plaćen obrok ${iznos.toFixed(2)} KM`;
+      }
+    }
+    if (ok && action === 'slanje_molbe') {
+      const naziv = dozvoljena.predmet;
+      if (predmet && predmet !== naziv) { ok = false; steps.push({ ok: false, title: `Punomoć vrijedi samo za: ${naziv}` }); }
+      else {
+        const ob = TIM.OBRASCI_DEMO.find((x) => x.naziv === naziv) || { id: 'potvrda_statusa', naziv, tko: 'referada' };
+        const s = studentView(m.student_id);
+        const tekst = TIM.sastaviMolbu(ob, s, razlog);
+        const id = rnd(6);
+        // Web3: otisak dokumenta ide na lanac, pa referada (ili bilo tko) može provjeriti da molba nije mijenjana
+        W.appendBlock('MOLBA_POSLANA', { punomoc: m.hash, dokument: sha(tekst) });
+        D.run('INSERT INTO zahtjevi (id,student_id,mandate_id,mandate_hash,vrsta,primatelj,tekst,status,ts) VALUES (?,?,?,?,?,?,?,?,?)', id, m.student_id, m.id, m.hash, naziv, ob.tko, tekst, 'poslano', Date.now());
+        detail = `Molba poslana (${ob.tko}): ${naziv}`;
+        emit((c) => c.role === 'admin', 'zahtjev', { id });
+        if (WEBHOOK) fetch(WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, vrsta: naziv, primatelj: ob.tko, student: `${s.ime} ${s.prezime}`, jmbag: s.jmbag, tekst, punomoc: m.hash, ts: new Date().toISOString() }) }).catch(() => {});
       }
     }
     const reason = ok ? null : (steps.find((s) => !s.ok) || {}).title;
@@ -187,10 +213,14 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
       const p = JSON.parse(m.payload);
       const out = [];
       if (body.test === 'preko_limita') out.push(act(m, { action: 'placanje_menze', amountKM: 50 }));
-      else if (body.test === 'nedopusteno') out.push(act(m, { action: 'prijava_ispita' }));
+      else if (body.test === 'nedopusteno') {
+        const imaMolbu = p.actions.some((a) => a.id === 'slanje_molbe');
+        out.push(imaMolbu && p.actions.some((a) => a.id === 'prijava_ispita') ? act(m, { action: 'placanje_menze', amountKM: 2 })
+          : imaMolbu ? act(m, { action: 'slanje_molbe', predmet: 'Zahtjev za ispis sa studija' }) : act(m, { action: 'prijava_ispita' }));
+      }
       else for (const a of p.actions) {
         const fresh = D.get('SELECT * FROM mandates WHERE id=?', m.id);
-        out.push(act(fresh, { action: a.id, amountKM: a.id === 'placanje_menze' ? CIJENA_OBROKA : 0, predmet: a.predmet }));
+        out.push(act(fresh, { action: a.id, amountKM: a.id === 'placanje_menze' ? CIJENA_OBROKA : 0, predmet: a.predmet, razlog: body.razlog }));
       }
       return { rezultati: out, punomoc: view(D.get('SELECT * FROM mandates WHERE id=?', m.id)) };
     },
@@ -201,6 +231,35 @@ module.exports = function agentRoutes({ D, W, auth, studentView, examsFor, emit,
       const m = D.get('SELECT * FROM mandates WHERE agent_token=?', String(body.mandateToken || ''));
       if (!m) throw fail('Nepoznata punomoć', 401);
       return act(m, { action: String(body.action || ''), amountKM: Number(body.amountKM) || 0, predmet: body.predmet });
+    },
+
+    // Referada: molbe koje su agenti poslali, s provjerom punomoći uživo (potpis, lanac, opoziv, opseg)
+    'GET /api/admin/zahtjevi': ({ req }) => {
+      ensure(); auth(req, 'admin');
+      return D.all('SELECT z.*, s.ime, s.prezime FROM zahtjevi z LEFT JOIN students s ON s.id=z.student_id ORDER BY z.ts DESC LIMIT 30').map((z) => {
+        const m = D.get('SELECT * FROM mandates WHERE id=?', z.mandate_id);
+        const p = m ? JSON.parse(m.payload) : null;
+        const provjera = m ? [
+          { ok: verifySignature(m, m.student_id), title: 'Potpisao student (ključ mobitela)' },
+          { ok: onChain('IZDAVANJE_PUNOMOCI', m.hash), title: 'Punomoć je na javnom lancu' },
+          { ok: m.status === 'aktivna' && !onChain('OPOZIV_PUNOMOCI', m.hash), title: m.status === 'aktivna' ? 'Nije opozvana' : 'OPOZVANA' },
+          { ok: p.actions.some((a) => a.id === 'slanje_molbe' && a.predmet === z.vrsta), title: `Vrijedi baš za: ${z.vrsta}` },
+        ] : [{ ok: false, title: 'Punomoć ne postoji' }];
+        return { ...z, provjera, vrijedi: provjera.every((x) => x.ok) };
+      });
+    },
+    'POST /api/admin/zahtjevi/rijesi': ({ req, body }) => {
+      ensure(); auth(req, 'admin');
+      const z = D.get('SELECT * FROM zahtjevi WHERE id=?', String(body.id || ''));
+      if (!z) throw fail('Nema te molbe', 404);
+      D.run("UPDATE zahtjevi SET status='riješeno', rijeseno=? WHERE id=?", Date.now(), z.id);
+      emit(toStudent(z.student_id), 'agent', { ok: true, detail: `Referada je riješila: ${z.vrsta}` });
+      return { ok: true };
+    },
+    'GET /api/agent/zahtjevi': ({ req }) => {
+      ensure();
+      const sid = auth(req, 'student').subject;
+      return D.all('SELECT id,vrsta,primatelj,tekst,status,ts FROM zahtjevi WHERE student_id=? ORDER BY ts DESC LIMIT 10', sid);
     },
 
     'POST /api/agent/revoke': ({ req, body }) => {

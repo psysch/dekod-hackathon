@@ -4,17 +4,18 @@ import { ArrowUpRight, CalendarRange, ExternalLink, MapPin, Megaphone, Percent, 
 import { api } from '../lib/api';
 import { Pill, SectionTitle, Segmented, Skeleton, cx, daysUntil, fmtDate, fmtShort, inDays, todayYMD } from '../ui';
 import { Page, PageHeader } from './StudentApp';
+import Karta from './Karta';
 
 export default function Kampus() {
-  const [tab, setTab] = useState('menza');
+  const [tab, setTab] = useState(() => (location.hash === '#karta' ? 'karta' : 'menza'));
   return (
     <>
       <PageHeader title="Kampus">
         <div className="mt-5 -mx-1 overflow-x-auto no-scrollbar">
-          <Segmented value={tab} onChange={setTab} options={[{ value: 'menza', label: 'Menza' }, { value: 'mjesta', label: 'Mjesta' }, { value: 'zivot', label: 'Događaji' }, { value: 'obavijesti', label: 'Obavijesti' }]} />
+          <Segmented value={tab} onChange={setTab} options={[{ value: 'menza', label: 'Menza' }, { value: 'karta', label: 'Karta' }, { value: 'mjesta', label: 'Sustavi' }, { value: 'zivot', label: 'Događaji' }, { value: 'obavijesti', label: 'Obavijesti' }]} />
         </div>
       </PageHeader>
-      <Page>{{ menza: <Menza />, mjesta: <Mjesta />, zivot: <Zivot />, obavijesti: <Obavijesti /> }[tab]}</Page>
+      <Page>{{ menza: <Menza />, karta: <Karta />, mjesta: <Mjesta />, zivot: <Zivot />, obavijesti: <Obavijesti /> }[tab]}</Page>
     </>
   );
 }

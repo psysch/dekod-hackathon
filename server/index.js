@@ -81,6 +81,16 @@ const routes = {
   'GET /api/public/info': () => ({ stats: SUM.STATS, faculties: SUM.FACULTIES, calendar: SUM.CALENDAR, systems: SUM.SYSTEMS, demo: DEMO }),
   'GET /api/health': () => ({ ok: true, lanac: W.verifyChain().ok }),
   'GET /api/ai/status': () => ({ ai: AI.hasKey() }),
+  'GET /api/public/tim': () => { const T = require('./tim'); return { agenti: T.AGENTI.map(({ re, ...a }) => a), put: require('./content/put.json'), mostar: T.loadMostar(), obrasci: T.OBRASCI_DEMO.map(({ re, ...o }) => o) }; },
+  'GET /api/public/dokument': ({ url }) => {
+    // javna provjera: je li otisak dokumenta na lancu i je li punomoć iza njega još važeća
+    const h = String(url.searchParams.get('hash') || '');
+    const b = D.get(`SELECT * FROM ledger WHERE type='MOLBA_POSLANA' AND json_extract(data,'$.dokument')=?`, h);
+    if (!b) return { naLancu: false };
+    const pun = JSON.parse(b.data).punomoc;
+    const opozvana = !!D.get(`SELECT 1 FROM ledger WHERE type='OPOZIV_PUNOMOCI' AND json_extract(data,'$.hash')=?`, pun);
+    return { naLancu: true, blok: b.n, blokHash: b.hash, ts: b.ts, punomoc: pun, opozvana };
+  },
   'GET /api/public/ledger': () => ({ blocks: W.ledger(40), integritet: W.verifyChain() }),
 
   // ---- prijava studenta (u produkciji: eduID / OIDC preko eduid.sum.ba) ----
@@ -415,7 +425,7 @@ function rateOk(key, max, windowMs) {
 // ---------------- HTTP ----------------
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const SEC_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Permissions-Policy': 'camera=(self), geolocation=(), microphone=()', 'Cross-Origin-Opener-Policy': 'same-origin' };
-const CSP_APP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const CSP_APP = "default-src 'self'; script-src 'self'; frame-src https://maps.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 const CSP_PITCH = CSP_APP.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'");
 function secHeaders(req, extra = {}) {
   const h = { ...SEC_HEADERS, ...extra };

@@ -15,6 +15,7 @@ import Vodic from './Vodic';
 import Postavke from './Postavke';
 import AI from './AI';
 import Agent from './Agent';
+import Put from './Put';
 
 const Ctx = createContext(null);
 export const useStudent = () => useContext(Ctx);
@@ -24,7 +25,7 @@ const NAV = [
   { to: '/studij', label: 'Studij', icon: CalendarDays },
   { to: '/iskaznica', label: 'Iskaznica', icon: CreditCard, center: true },
   { to: '/kampus', label: 'Kampus', icon: Utensils },
-  { to: '/vodic', label: 'Vodič', icon: Compass },
+  { to: '/put', label: 'Moj put', icon: Compass },
 ];
 
 export default function StudentApp() {
@@ -103,6 +104,7 @@ export default function StudentApp() {
                 <Route path="/iskaznica" element={<Iskaznica />} />
                 <Route path="/kampus" element={<Kampus />} />
                 <Route path="/vodic" element={<Vodic />} />
+                <Route path="/put" element={<Put />} />
                 <Route path="/ai" element={<AI />} />
                 <Route path="/agent" element={<Agent />} />
                 <Route path="/postavke" element={<Postavke />} />

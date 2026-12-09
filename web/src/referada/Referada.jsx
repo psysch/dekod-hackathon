@@ -1,7 +1,7 @@
 // Referada / SUM admin: pregled uživo, studenti (opoziv iskaznice), obavijesti, javni lanac.
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Activity, Blocks, CheckCircle2, CreditCard, LayoutGrid, LogOut, Megaphone, Search, ShieldCheck, Users, Utensils, XCircle } from 'lucide-react';
+import { Activity, Blocks, CheckCircle2, CreditCard, LayoutGrid, LogOut, Megaphone, Search, ShieldCheck, Users, Utensils, XCircle, Inbox, Check, X } from 'lucide-react';
 import { api, getToken, live, setToken } from '../lib/api';
 import { Button, Pill, SectionTitle, Wordmark, cx, useDialog, useToast } from '../ui';
 
@@ -30,7 +30,7 @@ function AdminLogin({ onDone }) {
   );
 }
 
-const TABS = [{ id: 'pregled', label: 'Pregled', icon: LayoutGrid }, { id: 'studenti', label: 'Studenti', icon: Users }, { id: 'obavijesti', label: 'Obavijesti', icon: Megaphone }, { id: 'lanac', label: 'Javni lanac', icon: Blocks }];
+const TABS = [{ id: 'molbe', label: 'Molbe agenata', icon: Inbox },{ id: 'pregled', label: 'Pregled', icon: LayoutGrid }, { id: 'studenti', label: 'Studenti', icon: Users }, { id: 'obavijesti', label: 'Obavijesti', icon: Megaphone }, { id: 'lanac', label: 'Javni lanac', icon: Blocks }];
 
 function Dashboard({ onLogout }) {
   const [tab, setTab] = useState('pregled');
@@ -54,6 +54,7 @@ function Dashboard({ onLogout }) {
         {tab === 'studenti' && <Studenti onChange={load} />}
         {tab === 'obavijesti' && <Obavijesti />}
         {tab === 'lanac' && <Lanac />}
+        {tab === 'molbe' && <Molbe />}
       </main>
     </div>
   );
@@ -199,6 +200,47 @@ function Lanac() {
             <Pill tone={tone[b.type]}>{b.type.replaceAll('_', ' ').toLowerCase().replace('punomoci', 'punomoći')}</Pill>
             <span className="col-span-2 sm:col-span-1 font-mono text-[12px] text-ink-3 truncate">{b.type === 'OPOZIV' ? b.data.credHash : b.type === 'IZDAVANJE' ? `ukupno izdano: ${b.data.ukupnoIzdano}` : b.data.hash ? `otisak punomoći ${b.data.hash}` : b.data.did} · {b.hash.slice(0, 16)}…</span>
           </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+// Molbe koje su AI agenti poslali u ime studenata. Za svaku referada vidi provjeru e-Punomoći uživo.
+function Molbe() {
+  const [list, setList] = useState(null);
+  const toast = useToast();
+  const load = () => api('/admin/zahtjevi', { role: 'admin' }).then(setList).catch(() => setList([]));
+  useEffect(() => { load(); const t = setInterval(load, 4000); return () => clearInterval(t); }, []);
+  async function rijesi(z) {
+    await api('/admin/zahtjevi/rijesi', { body: { id: z.id }, role: 'admin' });
+    toast({ tone: 'ok', title: 'Riješeno', text: 'Student je dobio obavijest u aplikaciji.' }); load();
+  }
+  return (
+    <>
+      <h1 className="display text-[34px]">Molbe agenata</h1>
+      <p className="mt-1 text-[14.5px] text-ink-3">Agent šalje molbu u ime studenta samo uz e-Punomoć. Prije obrade sustav provjerava potpis, javni lanac, opoziv i opseg.</p>
+      <div className="mt-6 flex flex-col gap-4">
+        {list?.length === 0 && <div className="card p-6 text-ink-3">Još nema molbi. U aplikaciji: SUM AI → "Treba mi potvrda o statusu studenta" → Neka agent pošalje.</div>}
+        {list?.map((z) => (
+          <motion.div key={z.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="card p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="text-[17px] font-semibold">{z.vrsta}</div>
+                <div className="text-[13.5px] text-ink-3">{z.ime} {z.prezime} · za: {z.primatelj} · {new Date(z.ts).toLocaleString('hr-HR')}</div>
+              </div>
+              <div className={cx('rounded-full px-3 py-1 text-[13px] font-semibold', z.vrijedi ? 'bg-ok-soft text-ok' : 'bg-bad-soft text-bad')}>{z.vrijedi ? 'Punomoć vrijedi' : 'Punomoć NE vrijedi'}</div>
+            </div>
+            <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_300px]">
+              <pre className="whitespace-pre-wrap rounded-xl bg-paper p-3 font-sans text-[13px] leading-relaxed text-ink-2">{z.tekst}</pre>
+              <div>
+                <ul className="grid gap-1.5">{z.provjera.map((p, i) => <li key={i} className="flex items-center gap-2 text-[13.5px]">{p.ok ? <Check size={15} className="text-ok" /> : <X size={15} className="text-bad" />} {p.title}</li>)}</ul>
+                <div className="mt-3 font-mono text-[11px] text-ink-3 break-all">punomoć #{(z.mandate_hash || '').slice(0, 24)}…</div>
+                {z.status !== 'riješeno' ? <Button className="mt-4 w-full" disabled={!z.vrijedi} onClick={() => rijesi(z)}><Check size={16} /> Odobri i riješi</Button>
+                  : <div className="mt-4 text-[14px] font-medium text-ok">Riješeno</div>}
+              </div>
+            </div>
+          </motion.div>
         ))}
       </div>
     </>

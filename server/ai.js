@@ -3,6 +3,9 @@
 // Bez ključa odgovara iz ugrađene baze pitanja, da demo radi i offline.
 const Anthropic = require('@anthropic-ai/sdk');
 const SUM = require('./content/sum');
+const TIM = require('./tim');
+const PUT = require('./content/put.json');
+const MOSTAR = TIM.MOSTAR;
 
 const MODEL = process.env.DEKOD_AI_MODEL || 'claude-opus-5-5';
 const hasKey = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
@@ -33,7 +36,24 @@ SVEUČILIŠTE U MOSTARU
 - Sustavi: ${SUM.SYSTEMS.map((s) => `${s.naziv} (${s.url}): ${s.opis}`).join('; ')}.
 - Mjesta: ${SUM.PLACES.map((p) => `${p.naziv}: ${p.adresa}${p.opis ? ' — ' + p.opis : ''}${p.radnoVrijeme ? ', radno vrijeme ' + p.radnoVrijeme : ''}`).join('; ')}.
 - eduID: preuzima se na eduid.sum.ba; u roku od 48 sati promijeni lozinku i učitaj fotografiju. Studentski e-mail je ime.prezime@sastavnica.sum.ba.
-- Vodič za brucoše: ${SUM.GUIDE.flatMap((g) => g.items.map((i) => `${i.naslov}: ${i.tekst}`)).join(' ')}`;
+- Vodič za brucoše: ${SUM.GUIDE.flatMap((g) => g.items.map((i) => `${i.naslov}: ${i.tekst}`)).join(' ')}
+
+TIM AGENATA (ti si jedan od njih, piše ti se tko u uputi ispod)
+${TIM.AGENTI.map((a) => `- ${a.ime} (${a.uloga}): ${a.opis}`).join('\n')}
+Kad student traži da se nešto POŠALJE ili OBAVI u njegovo ime (molba, potvrda, mirovanje, prijava u dom, stipendija, žalba), objasni u 2 rečenice što treba i reci da to agent može poslati za njega: dodirne "Neka agent pošalje", potvrdi licem, a agent dobije e-Punomoć samo za tu jednu molbu. Referada na svom ekranu vidi da je punomoć prava i neopozvana. Nikad ne tvrdi da je nešto već poslano.
+
+STUDENTSKI PUT PO GODINAMA (koncept tima)
+${PUT.godine.map((g) => `${g.godina} — ${g.naslov}. Cilj: ${g.cilj} Treba: ${g.kategorije.map((k) => k.naziv + ' (' + k.treba + ')').join(', ')}.`).join('\n')}
+
+MJESTA U MOSTARU (javni izvori; "provjeriti" znači da nije potvrđeno)
+${(MOSTAR.mjesta || []).map((m) => `- ${m.naziv} [${m.vrsta}]: ${m.adresa || ''}${m.radnoVrijeme ? ', ' + m.radnoVrijeme : ''}${m.kontakt ? ', ' + m.kontakt : ''}${m.provjeriti ? ' (provjeriti)' : ''}`).join('\n')}
+Za "gdje je" pitanja daj adresu i reci da je karta u aplikaciji (Kampus → Karta) s gumbom za upute u Google Mapsu.
+
+OBRASCI I POSTUPCI
+${(MOSTAR.obrasci || []).map((o) => `- ${o.naziv} (${o.tko}): ${o.kada || ''} Prilozi: ${(o.prilozi || []).join(', ') || '—'}. ${o.cijena ? 'Cijena: ' + o.cijena + '. ' : ''}${o.rok ? 'Rok: ' + o.rok + '. ' : ''}Koraci: ${(o.kako || []).join(' → ')}${o.provjeriti ? ' (provjeriti)' : ''}`).join('\n')}
+
+GRAD MOSTAR ZA STUDENTE
+${(MOSTAR.grad || []).map((g) => `- ${g.naziv}: ${g.opis || ''} ${g.url || ''}${g.provjeriti ? ' (provjeriti)' : ''}`).join('\n')}`;
 
 // ---------- offline odgovori (kad nema ključa) ----------
 const FAQ = [
@@ -52,6 +72,10 @@ const FAQ = [
 ];
 function offlineAnswer(q) {
   const t = q.toLowerCase();
+  const ob = TIM.obrazac(t);
+  if (ob) return `To je **${ob.naziv}** (${ob.tko}). Mogu je napisati i poslati umjesto tebe: dodirni **Neka agent pošalje**, potvrdi licem i agent dobije e-Punomoć samo za tu molbu. Podatke uzima iz tvoje iskaznice, a ${ob.tko === 'referada' ? 'referada' : ob.tko} vidi da je punomoć prava.`;
+  const mj = (MOSTAR.mjesta || []).find((m) => m.naziv && t.includes(m.naziv.toLowerCase().split(' ').slice(-1)[0].slice(0, 6)));
+  if (/gdje|kako do/.test(t) && mj) return `**${mj.naziv}**: ${mj.adresa}${mj.radnoVrijeme ? ', ' + mj.radnoVrijeme : ''}. Otvori **Kampus → Karta** za upute u Google Mapsu.`;
   const hit = FAQ.find(([re]) => re.test(t));
   return hit ? hit[1] : 'Mogu ti pomoći s iskaznicom, menzom, rasporedom, ispitima, ocjenama, instalacijom aplikacije i snalaženjem na SUM-u. Pitaj, npr. "Kako prijavim ispit?" ili "Kako platim u menzi?"';
 }
@@ -75,6 +99,10 @@ async function chat(req, res, { messages, student }) {
     else clean.push(msg);
   }
   if (!clean.length || clean[clean.length - 1].role !== 'user') { send('error', { message: 'Prazno pitanje' }); return res.end(); }
+  const zadnje = clean[clean.length - 1].content;
+  const agent = TIM.odaberi(zadnje);
+  const ob = TIM.obrazac(zadnje);
+  send('agent', { id: agent.id, ime: agent.ime, uloga: agent.uloga, boja: agent.boja, akcija: ob ? { naziv: ob.naziv, tekst: `Pošalji ${ob.tko === 'referada' ? 'referadi' : ob.tko} molbu: ${ob.naziv}` } : null });
 
   if (!hasKey()) {
     const text = offlineAnswer(clean[clean.length - 1].content);
@@ -94,6 +122,7 @@ async function chat(req, res, { messages, student }) {
       system: [
         { type: 'text', text: KNOWLEDGE, cache_control: { type: 'ephemeral' } },
         ...(context ? [{ type: 'text', text: context }] : []),
+        { type: 'text', text: `Vito je pitanje proslijedio tebi: ti si ${agent.ime}, agent za: ${agent.uloga}. ${agent.opis} Počni odgovor bez predstavljanja.` },
       ],
       messages: clean,
     });

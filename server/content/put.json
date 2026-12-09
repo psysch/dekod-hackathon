@@ -1,0 +1,529 @@
+{
+ "izvor": "Studentski život od A do Ž (koncept tima, Ante)",
+ "godine": [
+  {
+   "godina": "1. GODINA",
+   "naslov": "Upis, snalaženje i prilagodba",
+   "opis": "Prva godina donosi najviše administrativnih i organizacijskih pitanja.",
+   "kategorije": [
+    {
+     "naziv": "Upis",
+     "treba": "Dokumentacija, rokovi, troškovi upisa, potvrde"
+    },
+    {
+     "naziv": "Smještaj",
+     "treba": "Traženje stana, cijene stanova, pronalazak cimera"
+    },
+    {
+     "naziv": "Studentski dom",
+     "treba": "Prijava, dokumentacija, bodovanje, rezultati natječaja"
+    },
+    {
+     "naziv": "Menza",
+     "treba": "Iskaznica, pravo na prehranu, cijene, jelovnik, radno vrijeme"
+    },
+    {
+     "naziv": "EduID",
+     "treba": "Aktivacija računa, prijava, zaboravljena lozinka"
+    },
+    {
+     "naziv": "Studentski sustavi",
+     "treba": "ISS, ISVU, Studomat, e-učenje, Moodle, SUMARUM"
+    },
+    {
+     "naziv": "Studentski e-mail",
+     "treba": "Aktivacija, pristup, komunikacija s profesorima"
+    },
+    {
+     "naziv": "Raspored",
+     "treba": "Predavanja, vježbe, promjene termina i učionica"
+    },
+    {
+     "naziv": "Snalaženje",
+     "treba": "Lokacije fakulteta, kabineta, referade i knjižnice"
+    },
+    {
+     "naziv": "Financije",
+     "treba": "Stipendije, školarina, troškovi života"
+    },
+    {
+     "naziv": "Prijevoz",
+     "treba": "Autobusne linije, studentski popusti, parking"
+    },
+    {
+     "naziv": "Učenje",
+     "treba": "Skripte, knjige, stari kolokviji, instrukcije"
+    },
+    {
+     "naziv": "Pravila fakulteta",
+     "treba": "ECTS, parcijale, kolokviji, ispitni rokovi"
+    },
+    {
+     "naziv": "Društveni život",
+     "treba": "Kolege, studentske udruge, događaji"
+    },
+    {
+     "naziv": "Zdravlje",
+     "treba": "Osiguranje, liječnik, psihološko savjetovanje"
+    },
+    {
+     "naziv": "Tehnologija",
+     "treba": "Wi-Fi, eduroam, licence za programe"
+    },
+    {
+     "naziv": "Oprema",
+     "treba": "Laptop, kalkulator, pribor, programi"
+    },
+    {
+     "naziv": "Studentska prava",
+     "treba": "Izostanci, žalbe, subvencije, promjena studija"
+    }
+   ],
+   "pitanja": [
+    "Kako aktivirati EduID?",
+    "Gdje pronaći stan ili cimera?",
+    "Kako se prijaviti u studentski dom?",
+    "Kako koristiti menzu?",
+    "Gdje je moja učionica?",
+    "Što je kolokvij, a što parcijala?",
+    "Koliko bodova trebam za prolaz?",
+    "Kako prijaviti ispit?",
+    "Kako kontaktirati profesora?",
+    "Gdje pronaći skripte?",
+    "Imam li pravo na stipendiju?",
+    "Što ako padnem predmet?",
+    "Kako se prebaciti na drugi fakultet?",
+    "Kako dobiti potvrdu o studiranju?",
+    "Gdje pronaći studentski posao?"
+   ],
+   "cilj": "Snaći se, prilagoditi i ostvariti uvjete za drugu godinu."
+  },
+  {
+   "godina": "2. GODINA",
+   "naslov": "Napredovanje i organizacija",
+   "opis": "Student poznaje fakultet, ali pojavljuju se zahtjevniji akademski i financijski problemi.",
+   "kategorije": [
+    {
+     "naziv": "Upis godine",
+     "treba": "Uvjeti, ECTS, dokumentacija"
+    },
+    {
+     "naziv": "Preneseni predmeti",
+     "treba": "Ponovno polaganje, troškovi, preduvjeti"
+    },
+    {
+     "naziv": "Stipendije",
+     "treba": "Obnova stipendije, nove stipendije"
+    },
+    {
+     "naziv": "Studentski posao",
+     "treba": "Pronalazak posla uz studiranje"
+    },
+    {
+     "naziv": "Organizacija vremena",
+     "treba": "Fakultet, posao i privatni život"
+    },
+    {
+     "naziv": "Stručna praksa",
+     "treba": "Tvrtke i prvo iskustvo"
+    },
+    {
+     "naziv": "Erasmus+",
+     "treba": "Razmjene i studiranje u inozemstvu"
+    },
+    {
+     "naziv": "Projekti",
+     "treba": "Pronalazak članova tima i suradnja"
+    },
+    {
+     "naziv": "Hakatoni",
+     "treba": "Natjecanja, prijave, ekipe"
+    },
+    {
+     "naziv": "Dodatno obrazovanje",
+     "treba": "Tečajevi, radionice, certifikati"
+    },
+    {
+     "naziv": "Smještaj",
+     "treba": "Obnova ugovora, promjena stana ili doma"
+    },
+    {
+     "naziv": "Studentske udruge",
+     "treba": "Članstvo, volontiranje, umrežavanje"
+    },
+    {
+     "naziv": "Izborni predmeti",
+     "treba": "Odabir prema interesima"
+    },
+    {
+     "naziv": "Karijera",
+     "treba": "Istraživanje budućih zanimanja"
+    }
+   ],
+   "pitanja": [
+    "Koliko ECTS bodova trebam za treću godinu?",
+    "Mogu li prenijeti predmet?",
+    "Gdje mogu raditi kao student?",
+    "Kako otići na Erasmus?",
+    "Koji izborni predmet odabrati?",
+    "Kako pronaći stručnu praksu?",
+    "Gdje se održavaju studentska natjecanja?",
+    "Kako steći iskustvo prije diplome?",
+    "Kako poboljšati prosjek?",
+    "Mogu li studirati i raditi istovremeno?"
+   ],
+   "cilj": "Redovno napredovati, razvijati znanje i stjecati iskustvo."
+  },
+  {
+   "godina": "3. GODINA",
+   "naslov": "Završetak prijediplomskog studija",
+   "opis": "Student razmišlja o zaposlenju i nastavku obrazovanja.",
+   "kategorije": [
+    {
+     "naziv": "Završni rad",
+     "treba": "Tema, pisanje i obrana"
+    },
+    {
+     "naziv": "Mentor",
+     "treba": "Pronalazak i kontaktiranje mentora"
+    },
+    {
+     "naziv": "Stručna praksa",
+     "treba": "Prijava, dokumentacija, evidencija rada"
+    },
+    {
+     "naziv": "Zaposlenje",
+     "treba": "Prvi posao u struci"
+    },
+    {
+     "naziv": "Životopis",
+     "treba": "Izrada profesionalnog CV-a"
+    },
+    {
+     "naziv": "LinkedIn",
+     "treba": "Profil i povezivanje s poslodavcima"
+    },
+    {
+     "naziv": "Portfolio",
+     "treba": "Predstavljanje projekata i vještina"
+    },
+    {
+     "naziv": "Diplomski studij",
+     "treba": "Uvjeti, upisi, smjerovi"
+    },
+    {
+     "naziv": "Inozemstvo",
+     "treba": "Prijave na strana sveučilišta"
+    },
+    {
+     "naziv": "Plaće",
+     "treba": "Informacije o plaćama u zanimanjima"
+    },
+    {
+     "naziv": "Intervju",
+     "treba": "Priprema za razgovor s poslodavcem"
+    },
+    {
+     "naziv": "Certifikati",
+     "treba": "Dodatne kvalifikacije"
+    },
+    {
+     "naziv": "Poduzetništvo",
+     "treba": "Razvoj poslovne ideje"
+    },
+    {
+     "naziv": "Diploma",
+     "treba": "Dokumentacija, promocija, potvrde"
+    },
+    {
+     "naziv": "Studentska prava",
+     "treba": "Prava nakon završetka prijediplomskog"
+    }
+   ],
+   "pitanja": [
+    "Kako odabrati temu završnog rada?",
+    "Kako pronaći mentora?",
+    "Kako napisati završni rad?",
+    "Isplati li se nastaviti studirati?",
+    "Koji diplomski studij odabrati?",
+    "Mogu li upisati diplomski na drugom fakultetu?",
+    "Koliku plaću mogu očekivati?",
+    "Kako pronaći posao bez iskustva?",
+    "Kako napraviti životopis?",
+    "Kako raditi za stranu tvrtku?",
+    "Kako pokrenuti posao?",
+    "Što se događa sa studentskim pravima nakon diplome?"
+   ],
+   "cilj": "Završiti studij i odlučiti o nastavku obrazovanja ili zaposlenju."
+  },
+  {
+   "godina": "4. GODINA",
+   "naslov": "Specijalizacija i profesionalni razvoj",
+   "opis": "Student se usmjerava prema konkretnom zanimanju.",
+   "kategorije": [
+    {
+     "naziv": "Diplomski studij",
+     "treba": "Upis, predmeti, usmjerenja"
+    },
+    {
+     "naziv": "Specijalizacija",
+     "treba": "Odabir područja struke"
+    },
+    {
+     "naziv": "Razlikovni predmeti",
+     "treba": "Obveze nakon promjene fakulteta ili smjera"
+    },
+    {
+     "naziv": "Profesionalno iskustvo",
+     "treba": "Posao u struci uz studiranje"
+    },
+    {
+     "naziv": "Napredna praksa",
+     "treba": "Domaće i strane tvrtke"
+    },
+    {
+     "naziv": "Poslovni kontakti",
+     "treba": "Povezivanje s poslodavcima"
+    },
+    {
+     "naziv": "Konferencije",
+     "treba": "Stručni događaji, seminari, edukacije"
+    },
+    {
+     "naziv": "Istraživanje",
+     "treba": "Znanstveni projekti"
+    },
+    {
+     "naziv": "Međunarodne prilike",
+     "treba": "Erasmus+, međunarodna praksa"
+    },
+    {
+     "naziv": "Stipendije",
+     "treba": "Stipendije za diplomske studije"
+    },
+    {
+     "naziv": "Startup",
+     "treba": "Poslovna ideja i partneri"
+    },
+    {
+     "naziv": "Profesionalni certifikati",
+     "treba": "Specijalizirane kvalifikacije"
+    },
+    {
+     "naziv": "Diplomski rad",
+     "treba": "Istraživanje potencijalnih tema"
+    },
+    {
+     "naziv": "Financije",
+     "treba": "Usklađivanje zaposlenja i troškova studiranja"
+    }
+   ],
+   "pitanja": [
+    "U kojem području se specijalizirati?",
+    "Kako pronaći kvalitetan posao u struci?",
+    "Koji certifikati vrijede kod poslodavaca?",
+    "Kako pronaći praksu u inozemstvu?",
+    "Mogu li raditi puno radno vrijeme uz fakultet?",
+    "Kako sudjelovati u znanstvenim projektima?",
+    "Gdje pronaći poslovne partnere?",
+    "Kako pokrenuti startup?",
+    "Koje vještine traže poslodavci?",
+    "Kako povećati konkurentnost?"
+   ],
+   "cilj": "Specijalizirati se i pripremiti za profesionalnu karijeru."
+  },
+  {
+   "godina": "5. GODINA",
+   "naslov": "Diploma i poslovni život",
+   "opis": "Priprema za završetak obrazovanja i samostalan život.",
+   "kategorije": [
+    {
+     "naziv": "Diplomski rad",
+     "treba": "Tema, mentor, pisanje, istraživanje"
+    },
+    {
+     "naziv": "Obrana rada",
+     "treba": "Prezentacija i izlaganje"
+    },
+    {
+     "naziv": "Završetak studija",
+     "treba": "Provjera obveza i ECTS bodova"
+    },
+    {
+     "naziv": "Diploma",
+     "treba": "Preuzimanje diplome i dopunske isprave"
+    },
+    {
+     "naziv": "Zaposlenje",
+     "treba": "Stalni posao"
+    },
+    {
+     "naziv": "Ugovor o radu",
+     "treba": "Plaća, uvjeti, radno vrijeme, prava"
+    },
+    {
+     "naziv": "Tržište rada",
+     "treba": "Tražena zanimanja, dostupni poslovi"
+    },
+    {
+     "naziv": "Rad u inozemstvu",
+     "treba": "Dozvole, dokumentacija, priznavanje diplome"
+    },
+    {
+     "naziv": "Doktorski studij",
+     "treba": "Uvjeti, prijave, financiranje"
+    },
+    {
+     "naziv": "Zdravstveno osiguranje",
+     "treba": "Reguliranje statusa nakon studija"
+    },
+    {
+     "naziv": "Studentska prava",
+     "treba": "Prestanak ili promjena prava"
+    },
+    {
+     "naziv": "Burza rada",
+     "treba": "Prijava nakon završetka fakulteta"
+    },
+    {
+     "naziv": "Stanovanje",
+     "treba": "Dugoročni smještaj"
+    },
+    {
+     "naziv": "Poduzetništvo",
+     "treba": "Pokretanje tvrtke"
+    },
+    {
+     "naziv": "Alumni zajednica",
+     "treba": "Kontakti s bivšim studentima"
+    },
+    {
+     "naziv": "Stručni ispiti",
+     "treba": "Licence i dodatni uvjeti ovisno o struci"
+    }
+   ],
+   "pitanja": [
+    "Kako obraniti diplomski rad?",
+    "Kada dobivam diplomu?",
+    "Kako pronaći stalni posao?",
+    "Kako pregovarati o plaći?",
+    "Na što paziti pri potpisivanju ugovora?",
+    "Kako priznati diplomu u drugoj državi?",
+    "Kada gubim pravo na menzu i dom?",
+    "Kako regulirati zdravstveno osiguranje?",
+    "Kako se prijaviti na burzu rada?",
+    "Isplati li se doktorat?",
+    "Kako otvoriti tvrtku?",
+    "Kako pronaći posao u inozemstvu?"
+   ],
+   "cilj": "Završiti fakultet i prijeći u profesionalni život."
+  },
+  {
+   "godina": "6. GODINA I DALJE",
+   "naslov": "Dodatne situacije",
+   "opis": "Medicina, integrirani studiji, produženo studiranje i poslijediplomsko obrazovanje.",
+   "kategorije": [
+    {
+     "naziv": "Produžetak studija",
+     "treba": "Uvjeti, troškovi, preostali predmeti"
+    },
+    {
+     "naziv": "Apsolventski status",
+     "treba": "Prava i obveze"
+    },
+    {
+     "naziv": "Mirovanje studija",
+     "treba": "Zahtjevi i dokumentacija"
+    },
+    {
+     "naziv": "Povratak na studij",
+     "treba": "Nastavak nakon prekida"
+    },
+    {
+     "naziv": "Integrirani studiji",
+     "treba": "Posebne obveze, klinička i stručna praksa"
+    },
+    {
+     "naziv": "Doktorat",
+     "treba": "Mentor, istraživanje, financiranje"
+    },
+    {
+     "naziv": "Znanstvena karijera",
+     "treba": "Objavljivanje radova, konferencije"
+    },
+    {
+     "naziv": "Stručno usavršavanje",
+     "treba": "Licence, specijalizacije, stručni ispiti"
+    }
+   ],
+   "pitanja": [],
+   "cilj": ""
+  }
+ ],
+ "sveGodine": [
+  {
+   "naziv": "Smještaj",
+   "treba": "Stanovi, cimeri, domovi, najamnine"
+  },
+  {
+   "naziv": "Prehrana",
+   "treba": "Menze, jelovnici, cijene, popusti"
+  },
+  {
+   "naziv": "Fakultet",
+   "treba": "Predmeti, ispiti, rasporedi, ECTS"
+  },
+  {
+   "naziv": "Financije",
+   "treba": "Stipendije, školarine, subvencije"
+  },
+  {
+   "naziv": "Posao",
+   "treba": "Studentski poslovi, prakse, karijera"
+  },
+  {
+   "naziv": "Prijevoz",
+   "treba": "Autobusi, parking, studentski popusti"
+  },
+  {
+   "naziv": "Učenje",
+   "treba": "Skripte, instrukcije, literatura"
+  },
+  {
+   "naziv": "Administracija",
+   "treba": "Potvrde, obrasci, dokumentacija"
+  },
+  {
+   "naziv": "Događaji",
+   "treba": "Hakatoni, konferencije, zabave"
+  },
+  {
+   "naziv": "Zdravlje",
+   "treba": "Liječnici, osiguranje, savjetovanje"
+  },
+  {
+   "naziv": "Zajednica",
+   "treba": "Kolege, udruge, timovi"
+  },
+  {
+   "naziv": "Inozemstvo",
+   "treba": "Erasmus, razmjene, mobilnost"
+  },
+  {
+   "naziv": "Digitalni pristup",
+   "treba": "EduID, e-mail, Wi-Fi, platforme"
+  },
+  {
+   "naziv": "Studentska prava",
+   "treba": "Pravilnici, žalbe, obveze"
+  },
+  {
+   "naziv": "Sport",
+   "treba": "Teretane, turniri, rekreacija"
+  },
+  {
+   "naziv": "Studentske pogodnosti",
+   "treba": "Popusti, licence, povoljne usluge"
+  }
+ ]
+}
