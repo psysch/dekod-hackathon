@@ -333,7 +333,13 @@ const routes = {
 
   // Sve za demo ekran: ovlasti građanina + zahtjevi koje je općina primila.
   'POST /api/v2/stanje': (b) => {
-    const ovlasti = all("SELECT * FROM mandates WHERE user_id=? AND json_extract(payload,'$.v')=2 ORDER BY created DESC LIMIT 5", String(b.gradjanin)).map(viewOvlast);
+    const ovlasti = all("SELECT * FROM mandates WHERE user_id=? AND json_extract(payload,'$.v')=2 ORDER BY created DESC LIMIT 20", String(b.gradjanin)).map(viewOvlast);
+    return { ovlasti };
+  },
+
+  // Zastupnik: ovlasti koje je primio (bez tajnih podataka; QR potpisuje sam svojim ključem).
+  'POST /api/v2/primljene': (b) => {
+    const ovlasti = all("SELECT * FROM mandates WHERE agent_id=? AND json_extract(payload,'$.v')=2 ORDER BY created DESC LIMIT 20", String(b.agent)).map(viewOvlast);
     return { ovlasti };
   },
 

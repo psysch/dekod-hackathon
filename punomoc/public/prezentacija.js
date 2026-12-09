@@ -4,11 +4,11 @@ document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('nex
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
 // brojevi slajdova sami
 S.forEach((s,k)=>{const n=s.querySelector('.foot span:last-child');if(n)n.textContent=k+1;});
-// živa aplikacija: skaliraj 1400x900 u okvir slajda
-const fr=document.getElementById('appFrame'),ifr=document.getElementById('appIframe');
-function fit(){if(!fr.offsetWidth)return;const sc=Math.min(fr.clientWidth/1200,fr.clientHeight/680);ifr.style.transform='scale('+sc+')';ifr.style.left=((fr.clientWidth-1200*sc)/2)+'px';}
-new ResizeObserver(fit).observe(fr);addEventListener('resize',fit);
+// žive aplikacije: skaliraj 1200x680 u okvir slajda
+const FR=[...document.querySelectorAll('.app-frame')];
+function fit(){FR.forEach(fr=>{const ifr=fr.querySelector('iframe');if(!fr.offsetWidth||!ifr)return;const sc=Math.min(fr.clientWidth/1200,fr.clientHeight/680);ifr.style.transform='scale('+sc+')';ifr.style.left=((fr.clientWidth-1200*sc)/2)+'px';});}
+FR.forEach(fr=>new ResizeObserver(fit).observe(fr));addEventListener('resize',fit);
 // strelice rade i kad je fokus u aplikaciji (osim kad se piše u polje)
-ifr.addEventListener('load',()=>{try{ifr.contentWindow.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});}catch{}});
+FR.forEach(fr=>{const ifr=fr.querySelector('iframe');ifr.addEventListener('load',()=>{try{ifr.contentWindow.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});}catch{}});});
 const _go=go;go=function(n){_go(n);requestAnimationFrame(fit);};
 go(i);

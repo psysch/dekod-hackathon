@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punomoć</title>
+<meta name="description" content="Daj nekome ovlast za jednu stvar na šalteru. Bez papira, ovjere i puta.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<style>
+:root{
+  --p:#0b57d0;--pc:#d3e3fd;--opc:#041e49;--s:#fff;--sc:#f0f4f9;--sch:#e9eef6;--bg:#f8fafd;
+  --t:#1f1f1f;--t2:#444746;--t3:#747775;--o:#c4c7c5;--o2:#e1e3e1;
+  --ok:#146c2e;--okc:#c4eed0;--err:#b3261e;--errc:#f9dedc;--warn:#7a5900;--warnc:#ffefc2;
+  --f:"Google Sans","Product Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#1b1f24;color:var(--t);font:16px/1.45 var(--f);-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;gap:48px;padding:24px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* okvir mobitela na računalu */
+.device{width:390px;height:min(844px,calc(100vh - 48px));background:var(--s);border-radius:48px;box-shadow:0 0 0 10px #0d0f12,0 0 0 11px #3a3f46,0 30px 80px rgba(0,0,0,.5);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.side{color:#c9ced6;max-width:300px;font-size:15px}
+.side h1{color:#fff;font-weight:400;font-size:28px;margin:10px 0 6px;display:flex;align-items:center;gap:10px}
+.side p{margin:0 0 16px;color:#9aa1ab}
+.side a{display:block;color:#cfe0ff;text-decoration:none;padding:12px 14px;border:1px solid #39404a;border-radius:14px;margin-bottom:10px}
+.side a:hover{background:#252b33}
+.side small{display:block;color:#7d848e;font-size:13px}
+@media(max-width:760px){
+  body{padding:0;background:var(--s);display:block}
+  .device{width:100%;height:100%;height:100dvh;border-radius:0;box-shadow:none}
+  .side{display:none}
+}
+.embed body{background:transparent;padding:0}
+.embed .side{display:none}
+.embed .device{height:calc(100vh - 24px);max-height:760px;box-shadow:0 0 0 8px #0d0f12,0 20px 50px rgba(0,0,0,.35)}
+
+/* status bar */
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:500}
+.sb i{font-style:normal;letter-spacing:1px;font-size:12px}
+.screen{flex:1;overflow:auto;display:flex;flex-direction:column;position:relative}
+.pad{padding:8px 20px 24px;display:flex;flex-direction:column;gap:14px}
+.pad>*{flex-shrink:0}
+.appbar{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 8px;min-height:56px;flex:none}
+.appbar h2{flex:1;margin:0;font-size:22px;font-weight:400}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--t2)}
+.iconbtn:hover{background:var(--sc)}
+.hello{padding:10px 20px 4px}
+.hello small{color:var(--t3);font-size:14px}
+.hello h1{margin:2px 0 0;font-size:28px;font-weight:400;letter-spacing:-.01em}
+
+/* nav */
+.nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--sc);padding:8px 6px 18px;border-top:1px solid var(--o2)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--t2)}
+.nav button span.ico{width:60px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav button.on span.ico{background:var(--pc);color:var(--opc)}
+.nav button.on{color:var(--t)}
+
+/* kartice i gumbi */
+.card{background:var(--sc);border-radius:24px;padding:18px}
+.card.white{background:var(--s);border:1px solid var(--o2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;background:var(--p);color:#fff;font-weight:500;font-size:16px}
+.btn.full{width:100%}
+.btn.tonal{background:var(--pc);color:var(--opc)}
+.btn.out{background:none;border:1px solid var(--o);color:var(--p)}
+.btn.red{background:var(--err);color:#fff}
+.btn.redout{background:none;border:1px solid var(--o);color:var(--err)}
+.btn:disabled{opacity:.4;cursor:default}
+.lbl{font-size:13px;font-weight:500;color:var(--t2);letter-spacing:.02em;margin:6px 4px 0}
+.note{font-size:13.5px;color:var(--t3);line-height:1.5}
+
+.voice{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0b57d0,#3c7be6);color:#fff;border-radius:28px;padding:18px 20px;text-align:left;width:100%}
+.voice .m{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.voice .m svg{width:28px;height:28px}
+.voice b{display:block;font-size:19px;font-weight:500}
+.voice span{font-size:14px;opacity:.9}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:var(--sc);border-radius:22px;padding:16px;text-align:left;font-size:16px;font-weight:500}
+.qa .b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--pc);color:var(--opc)}
+.qa small{display:block;font-weight:400;color:var(--t3);font-size:13px}
+
+.ov{display:flex;gap:14px;align-items:center;background:var(--s);border:1px solid var(--o2);border-radius:20px;padding:14px;text-align:left;width:100%}
+.ov .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:500;font-size:17px;flex:none}
+.ov .tx{flex:1;min-width:0}
+.ov b{display:block;font-weight:500;font-size:16px}
+.ov small{display:block;color:var(--t3);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.pill.ok{background:var(--okc);color:var(--ok)}
+.pill.off{background:var(--sch);color:var(--t2)}
+.pill.warn{background:var(--warnc);color:var(--warn)}
+.av.a1{background:#fbd8ce;color:#7a2a12}.av.a2{background:#d3e3fd;color:#041e49}.av.a3{background:#c4eed0;color:#0a3818}.av.a4{background:#ffdf99;color:#5a3d00}
+
+.ev{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--o2)}
+.ev:first-child{border-top:0}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.dot svg{width:18px;height:18px}
+.dot.ok{background:var(--okc);color:var(--ok)}.dot.no{background:var(--errc);color:var(--err)}.dot.in{background:var(--pc);color:var(--opc)}
+.ev .tx{flex:1;font-size:15px}
+.ev small{display:block;color:var(--t3);font-size:13px}
+.ev small.no{color:var(--err)}
+.ev time{font-size:12.5px;color:var(--t3)}
+
+/* čarobnjak */
+.steps{display:flex;gap:6px;padding:0 20px}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--o2)}
+.steps i.on{background:var(--p)}
+.q{font-size:24px;font-weight:400;margin:6px 4px 0;line-height:1.25}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:18px;border:1.5px solid var(--o2);background:var(--s);font-size:16px}
+.opt.on{border-color:var(--p);background:#eef3fd}
+.opt .b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sc);color:var(--t2);flex:none}
+.opt.on .b{background:var(--p);color:#fff}
+.opt small{display:block;color:var(--t3);font-size:13px}
+.grp{font-size:13px;font-weight:500;color:var(--t3);margin:8px 4px -4px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{flex:1;min-height:56px;border-radius:16px;border:1.5px solid var(--o2);font-size:16px;font-weight:500;background:var(--s)}
+.chip.on{border-color:var(--p);background:#eef3fd;color:var(--opc)}
+.field{height:52px;width:100%;border:1px solid var(--o);border-radius:14px;padding:0 16px;background:var(--s);outline:none;font-size:16px}
+.field:focus{border:2px solid var(--p);padding:0 15px}
+.foot{flex:none;padding:12px 20px 18px;display:flex;gap:10px;border-top:1px solid var(--o2);background:var(--s)}
+.rows{display:grid;gap:14px}
+.r{display:flex;gap:14px;align-items:flex-start}
+.r svg{color:var(--t2);margin-top:2px}
+.r small{display:block;color:var(--t3);font-size:13px}
+.r span{font-size:16px}
+.r .no{color:var(--err)}
+.prog{height:6px;background:var(--sch);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--p)}
+
+/* otisak, uspjeh */
+.overlay{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:5;text-align:center;padding:30px}
+.fp{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:var(--p);animation:fp 1s ease-in-out infinite}
+.fp svg{width:60px;height:60px}
+.fp.done{background:var(--okc);color:var(--ok);animation:none}
+@keyframes fp{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(11,87,208,.12)}}
+.big-ok{width:96px;height:96px;border-radius:50%;background:var(--okc);color:var(--ok);display:grid;place-items:center;margin:30px auto 0}
+.big-ok svg{width:52px;height:52px}
+.center{text-align:center}
+.center h2{font-weight:400;font-size:26px;margin:14px 0 6px}
+.reg{font-family:var(--mono);font-size:12.5px;background:var(--sc);border-radius:12px;padding:10px 12px;color:var(--t2);word-break:break-all}
+
+/* QR */
+.qrwrap{background:#fff;border-radius:24px;padding:14px;border:1px solid var(--o2);width:290px;height:290px;margin:4px auto 0}
+.qrwrap svg{width:100%;height:100%}
+.timer{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--t2);font-size:14px}
+.timer b{font-family:var(--mono)}
+
+/* pomoćnik */
+.chat{flex:1;overflow:auto;padding:10px 16px;display:flex;flex-direction:column;gap:10px}
+.chat>*{flex-shrink:0}
+.msg{max-width:88%;padding:12px 16px;border-radius:22px;font-size:17px;line-height:1.45}
+.msg.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--sc);border-bottom-left-radius:6px}
+.msg.ok{background:var(--okc);color:#0a3818}
+.msg.no{background:var(--errc);color:#410e0b}
+.cchips{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.cchip{min-height:50px;padding:10px 16px;border-radius:18px;border:1.5px solid var(--p);color:var(--p);font-size:16px;font-weight:500;text-align:left;background:var(--s)}
+.cbar{flex:none;padding:12px 16px 16px;border-top:1px solid var(--o2);display:flex;flex-direction:column;gap:10px;background:var(--s)}
+.microw{display:flex;align-items:center;gap:14px}
+.mic{width:68px;height:68px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px rgba(11,87,208,.35)}
+.mic svg{width:32px;height:32px}
+.mic.on{background:var(--err);animation:sl 1.2s infinite}
+@keyframes sl{0%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}70%{box-shadow:0 0 0 18px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+.miclbl b{display:block;font-size:17px;font-weight:500}
+.miclbl{font-size:14px;color:var(--t2)}
+.inrow{display:flex;gap:8px}
+.inrow .field{height:46px}
+.inrow .btn{width:46px;min-height:46px;padding:0}
+
+/* uvod */
+.intro{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:30px 26px 28px}
+.intro .logo{width:84px;height:84px;margin-top:40px}
+.intro h1{font-size:40px;font-weight:400;margin:22px 0 10px;letter-spacing:-.02em}
+.intro p{font-size:18px;color:var(--t2);margin:0}
+.intro ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.intro li{display:flex;gap:12px;align-items:center;font-size:16px}
+.intro li span{width:36px;height:36px;border-radius:12px;background:var(--pc);color:var(--opc);display:grid;place-items:center;flex:none}
+
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:6;display:flex;align-items:flex-end}
+.sheet{background:var(--s);width:100%;border-radius:28px 28px 0 0;padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.sheet h3{margin:0;font-size:22px;font-weight:400}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#303030;color:#f2f2f2;padding:14px 16px;border-radius:14px;font-size:15px;opacity:0;transform:translateY(10px);transition:.2s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.banner{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 14px;font-size:15px}
+.banner.no{background:var(--errc);color:#410e0b}
+.banner.ok{background:var(--okc);color:#0a3818}
+.empty{text-align:center;color:var(--t3);padding:24px 10px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="sb"><span id="sat">9:41</span><i>●●●● 5G ▮</i></div>
+  <div class="screen" id="screen"></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="toast" id="toast"></div>
+</div>
+<aside class="side">
+  <h1><img src="/logo.svg" width="34" height="34" alt=""> Punomoć</h1>
+  <p>Ovo je aplikacija kakvu građanin ima u mobitelu. Prijavi se, daj ovlast, pa se u Profilu prebaci na Ivanov mobitel i pokaži QR.</p>
+  <a href="/provjera.html" target="_blank" rel="noopener">Ekran za šalter<small>Skenira QR i kaže smije ili ne smije</small></a>
+  <a href="/" target="_blank" rel="noopener">Kako radi iza<small>Tri strane odjednom: vlasnik, zastupnik, šalter</small></a>
+  <a href="/prezentacija.html">Prezentacija<small>12 slajdova za žiri</small></a>
+</aside>
+<script src="/vendor/qrcode.js"></script>
+<script src="/aplikacija.js" type="module"></script>
+</body>
+</html>
