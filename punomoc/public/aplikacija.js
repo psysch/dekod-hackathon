@@ -167,7 +167,7 @@ function renderNav() {
   const tabs = jeVlasnik() ? [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Ovlasti'], ['pomocnik', 'mic', 'Pomoćnik'], ['profil', 'user', 'Profil']]
     : [['pocetna', 'home', 'Početna'], ['ovlasti', 'shield', 'Primljene'], ['profil', 'user', 'Profil']];
   const nav = $('#nav');
-  const skrij = !store.get('prijavljen') || ['nova', 'qr', 'detalj', 'gotovo', 'registar'].includes(E.ime);
+  const skrij = !store.get('prijavljen') || ['nova', 'qr', 'detalj', 'gotovo', 'registar', 'osobe', 'povezi', 'mojkod'].includes(E.ime);
   nav.style.display = skrij ? 'none' : '';
   nav.style.gridTemplateColumns = `repeat(${tabs.length},1fr)`;
   nav.innerHTML = tabs.map(([k, i, t]) => `<button data-k="${k}" class="${E.ime === k ? 'on' : ''}"><span class="ico">${ic(i)}</span>${t}</button>`).join('');
@@ -176,11 +176,12 @@ function renderNav() {
 function render() {
   const el = $('#screen');
   if (!store.get('prijavljen')) { el.innerHTML = uvod(); vezi(); renderNav(); return; }
-  const f = { pocetna, ovlasti, pomocnik, profil, nova, detalj, gotovo, qr, registar }[E.ime] || pocetna;
+  const f = { pocetna, ovlasti, pomocnik, profil, nova, detalj, gotovo, qr, registar, osobe, povezi, mojkod }[E.ime] || pocetna;
   el.innerHTML = f();
   vezi();
   renderNav();
   if (E.ime === 'qr') crtajQR();
+  if (E.ime === 'mojkod') crtajKod();
   if (E.ime === 'pomocnik') { const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; }
 }
 // gumbi s data-go / data-act
@@ -194,7 +195,7 @@ function vezi() {
 function uvod() {
   return `<div class="intro"><div>
     <img class="logo" src="/logo.svg" alt="">
-    <h1>e-Punomoć</h1>
+    <h1><span class="gt-txt">e-</span>Punomoć</h1>
     <p>Daj nekome ovlast za <b style="font-weight:500;color:var(--t)">jednu stvar</b> na šalteru. Bez papira, ovjere i puta.</p>
     <ul>
       <li><span>${ic('mic')}</span>Kažeš pomoćniku što treba, i gotovo.</li>
@@ -403,6 +404,51 @@ function registar() {
 }
 
 // ---------- profil ----------
+// ---------- povezivanje osoba ----------
+function kontrolni(k) { let h = 0; for (const c of String(R[k]?.id || k)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return String(h % 10000).padStart(4, '0').split('').join(' '); }
+function osobe() {
+  const moje = jeVlasnik() ? ['ivan', 'marko', 'asistent'] : ['ana'];
+  return `<div class="appbar"><button class="iconbtn" data-go="profil">${ic('back')}</button><h2>Moje osobe</h2></div>
+  <div class="pad" style="padding-top:0">
+    <p class="note" style="margin:0">${jeVlasnik() ? 'Osobe kojima možete dati ovlast. Povezivanje samo po sebi ne daje nikakvo pravo.' : 'Osobe koje vam mogu dati ovlast.'}</p>
+    ${moje.map((k) => { const p = LJUDI[k]; return `<div class="opt" style="cursor:default"><span class="av ${p.cls}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:500">${p.av}</span><span>${esc(p.ime)}<small>${p.ai ? 'AI asistent · povezan ključem, bez lozinke' : esc(p.odnos || p.opis) + ' · povezani skeniranjem koda'} · ${ic('lock')} ${esc((R[k]?.fp || R[k]?.id || '').slice(0, 8))}</small></span></div>`; }).join('')}
+    ${jeVlasnik() ? `<button class="btn full" data-go="povezi">${ic('plus')} Dodaj osobu</button>` : `<button class="btn full" data-go="mojkod">${ic('qr')} Moj kod za povezivanje</button>`}
+    <div class="card" style="padding:16px 18px"><div style="font-weight:500;margin-bottom:8px">Kako se povezujete</div>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;color:var(--t2)">
+        <li>Ivan u svojoj aplikaciji otvori <b style="font-weight:500;color:var(--t)">Profil → Moj kod</b>.</li>
+        <li>Ana ga skenira uživo, ili joj Ivan pošalje link na WhatsApp ili SMS.</li>
+        <li>Oba mobitela pokažu isti kontrolni broj. Ako je isti, potvrde.</li>
+        <li>Od tada Ana Ivanu daje ovlast u tri dodira.</li></ol></div>
+    <div class="card" style="padding:16px 18px"><div style="font-weight:500;margin-bottom:8px">A baka?</div>
+      <div style="font-size:15px;color:var(--t2);display:grid;gap:8px">
+        <div><b style="font-weight:500;color:var(--t)">Ima pametni mobitel:</b> Marko joj jednom instalira aplikaciju i ona se prijavi e-osobnom. Onda skenira Markov kod i kaže glasom: „Neka Marko podigne moje pismo.”</div>
+        <div><b style="font-weight:500;color:var(--t)">Nema pametni mobitel:</b> jednom dođe na šalter općine. Službenik provjeri osobnu i u njeno ime izda ovlast Marku. Marko dalje sve vidi u svojoj aplikaciji.</div></div></div>
+  </div>`;
+}
+function povezi() {
+  return `<div class="appbar"><button class="iconbtn" data-go="osobe">${ic('back')}</button><h2>Dodaj osobu</h2></div>
+  <div class="pad" style="padding-top:0">
+    <button class="opt" data-act="skeniraj"><span class="b">${ic('qr')}</span><span>Skeniraj njen kod<small>Kad ste zajedno: ona otvori Profil → Moj kod</small></span></button>
+    <button class="opt" data-act="pozivnica"><span class="b">${ic('send')}</span><span>Pošalji pozivnicu<small>WhatsApp, Viber ili SMS, kad ste daleko</small></span></button>
+    <button class="opt" data-act="dodajai"><span class="b">${ic('chain')}</span><span>Poveži AI asistenta<small>Asistent dobije svoj ključ, nikad vašu lozinku</small></span></button>
+    <p class="note" style="margin:0">Druga osoba mora imati e-Punomoć i biti prijavljena e-osobnom. Tako znate da je to stvarno ona.</p>
+  </div>`;
+}
+function mojkod() {
+  return `<div class="appbar"><button class="iconbtn" data-go="osobe">${ic('back')}</button><h2>Moj kod</h2></div>
+  <div class="pad" style="padding-top:0">
+    <div class="center"><div style="font-size:22px">${esc(ja().ime)}</div><div class="note">Pokažite ovo osobi koja vam želi dati ovlast</div></div>
+    <div class="qrwrap" id="kodbox"></div>
+    <div class="center"><div class="note">Kontrolni broj</div><div style="font-family:var(--mono);font-size:30px;letter-spacing:.08em">${kontrolni(JA)}</div></div>
+    <p class="note center" style="margin:0">Kod sadrži samo vaš javni ključ, ne osobne podatke. Isti broj mora pisati i na drugom mobitelu.</p>
+    <button class="btn out full" data-act="pozivnica">${ic('send')} Pošalji kao link</button>
+  </div>`;
+}
+function crtajKod() {
+  const box = $('#kodbox'); if (!box || !window.qrcode) return;
+  const q = window.qrcode(0, 'L'); q.addData(location.origin + '/aplikacija.html#povezi=' + encodeURIComponent(R[JA]?.id || JA)); q.make();
+  box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+}
 function profil() {
   return `<div class="appbar"><h2 style="padding-left:12px">Profil</h2></div>
   <div class="pad">
@@ -411,6 +457,7 @@ function profil() {
       <div class="r">${ic('id')}<div><small>Identitet</small><span>Potvrđen (e-IDDEEA, demo)</span></div></div>
       <div class="r">${ic('lock')}<div><small>Ključ ovog mobitela</small><span style="font-family:var(--mono);font-size:14px">${esc((R[JA]?.fp || R[JA]?.id || '').slice(0, 16))}</span></div></div>
     </div></div>
+    <button class="opt" data-go="osobe"><span class="b">${ic('user')}</span><span>${jeVlasnik() ? 'Moje osobe' : 'Moj kod i osobe'}<small>${jeVlasnik() ? 'Ivan, Marko, AI asistent · dodaj novu osobu' : 'Kako vas netko poveže sa sobom'}</small></span></button>
     <button class="opt" data-act="glas"><span class="b">${ic(glas ? 'vol' : 'mute')}</span><span>Pomoćnik govori naglas<small>${glas ? 'Uključeno' : 'Isključeno'}</small></span></button>
     <div class="grp">${ic('swap')} Demo: čiji je ovo mobitel?</div>
     ${Object.entries(LJUDI).map(([k, p]) => `<button class="opt ${JA === k ? 'on' : ''}" data-act="racun" data-k="${k}"><span class="av ${p.cls}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:500">${p.av}</span><span>${esc(p.ime)}<small>${k === 'ana' ? 'daje ovlasti' : p.ai ? 'AI: prima ovlasti, šalje zahtjeve elektronski' : 'prima ovlasti, pokazuje QR'}</small></span></button>`).join('')}
@@ -569,6 +616,26 @@ const AKCIJE = {
   },
   glas() { glas = !glas; store.set('glas', glas); if (!glas) try { speechSynthesis.cancel(); } catch {} render(); },
   async racun(b) { JA = b.dataset.k; store.set('ja', JA); toast(`Sad je ovo mobitel: ${ja().ime}`); E = { ime: 'pocetna' }; await osvjezi(); },
+  skeniraj() {
+    const s = sheet(`<div class="center" style="display:grid;gap:10px"><div class="note">Kamera je pronašla kod (demo)</div>
+      <span class="av a2" style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:24px;margin:0 auto">I</span>
+      <div style="font-size:22px">Ivan Marić</div><div class="note">prijavljen e-osobnom · Mostar</div>
+      <div class="note" style="margin-top:6px">Kontrolni broj</div><div style="font-family:var(--mono);font-size:30px;letter-spacing:.08em">${kontrolni('ivan')}</div>
+      <div class="note">Piše li isti broj na Ivanovom mobitelu?</div>
+      <button class="btn full" id="sk-da">Da, poveži</button><button class="btn out full" id="sk-ne">Nije isti</button></div>`);
+    s.querySelector('#sk-da').onclick = () => { s.remove(); toast('Ivan je povezan. Sad mu možete dati ovlast.'); idi('osobe'); };
+    s.querySelector('#sk-ne').onclick = () => { s.remove(); toast('Nije povezano. Netko možda pokazuje tuđi kod.'); };
+  },
+  pozivnica() {
+    const link = location.origin + '/aplikacija.html#povezi=' + encodeURIComponent(R[JA]?.id || JA);
+    const t = `${ja().kratko} te želi povezati u e-Punomoći. Otvori link i prijavi se e-osobnom: ${link}`;
+    const s = sheet(`<div style="display:grid;gap:12px"><div style="font-size:20px">Pozivnica</div>
+      <div class="card" style="padding:14px 16px;font-size:15px;word-break:break-all">${esc(t)}</div>
+      <p class="note" style="margin:0">Kad druga osoba otvori link i prijavi se, oboje vidite isti kontrolni broj (npr. preko poziva) i potvrdite.</p>
+      <button class="btn full" id="pz-kopiraj">Kopiraj poruku</button></div>`);
+    s.querySelector('#pz-kopiraj').onclick = async () => { try { await navigator.clipboard.writeText(t); } catch {} s.remove(); toast('Poruka kopirana. Zalijepite je u WhatsApp ili SMS.'); };
+  },
+  dodajai() { toast('AI asistent je već povezan svojim ključem (demo).'); idi('osobe'); },
   ocisti() { Object.keys(localStorage).filter((k) => k.startsWith('pa.')).forEach((k) => localStorage.removeItem(k)); location.reload(); },
   chip(b) { pomUlaz(b.dataset.c); },
   lanac() { LANAC = null; render(); },
