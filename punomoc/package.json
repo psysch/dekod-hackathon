@@ -1,0 +1,9 @@
+{
+  "name": "punomoc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Punomoć: digitalna ovlast za zastupnika (osobu ili AI), provjera na šalteru",
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js", "test": "node --test test.mjs" },
+  "engines": { "node": ">=22.13" }
+}
