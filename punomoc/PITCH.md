@@ -1,87 +1,79 @@
-# e-Punomoć · pitch (3 minute) · SUMIT 2026, 10.12. u 12 h
+# e-Punomoć · pitch 5 minuta · SUMIT 2026, 10.12.
 
-Tko što radi: **govornik** priča, **demo** drži laptop s prezentacijom (strelice) i mobitel s otvorenom `/aplikacija.html`.
-Prije izlaska: u aplikaciji klikni Profil → Očisti demo, pa se prijavi kao Ana. Na drugom tabu otvori `/provjera.html`.
+Struktura je ona koju traži žiri: Problem 1 min · Za koga 30 s · Rješenje i demo 2 min · Primjenjivost 1 min · Što dalje 30 s.
+Nakon 5 minuta prekidaju. Glavnih slajdova je 8. Iza slajda „Rezerva” su slajdovi samo za pitanja.
+
+**Prije izlaska**
+- Aplikacija (`/aplikacija.html`): Profil → Očisti demo → prijava kao Ana. Glas pomoćnika isključi ako je dvorana bučna.
+- Drugi tab: `/provjera.html` (ekran šaltera).
+- **Snimite demo kao video** (QuickTime → Snimanje zaslona, 60–90 s) i držite ga otvorenog u slučaju da internet ili server zakaže.
+- Upišite imena tima na slajd 8.
+
+**Bodovanje** (100): usmena prezentacija 20 · odgovori na pitanja 20 · istraživanje 20 · primjenjivost 20 · izgled 10 · funkcionalnost 10. Istraživanje i primjenjivost nose 40, zato slajd 6 ne preskačite.
 
 ---
 
-## 0:00 – 0:25 · Problem (slajd 1 → 2)
+## Slajd 1 → 2 · Problem (1:00)
 
 > Ovo je Ana. Živi u Njemačkoj, a auto joj je u Mostaru i registracija ističe.
 > Brat Ivan može otići na šalter, ali treba mu punomoć.
-> Danas Ana ide u konzulat i plati 18 dolara po potpisu, ili ide njemačkom notaru i čeka apostille do dva tjedna. Onda papir šalje poštom.
-> A kad je papir jednom poslan, Ana ga više ne može povući.
-> Iz BiH vani živi oko 1,8 milijuna ljudi. Svatko od njih ima nekoga doma tko mu nešto obavlja.
+> Danas Ana ide u konzulat i plati 18 dolara po potpisu, ili kod njemačkog notara čeka apostille do dva tjedna. Onda papir šalje poštom.
+> Kad je papir poslan, Ana ga više ne može povući. A službenik na šalteru ne može brzo provjeriti je li papir pravi.
+> I sve više ljudi ima AI asistenta. Ako mu želiš dati da nešto obavi, danas mu daješ lozinku. To je kao da daš cijeli novčanik.
 
-## 0:25 – 0:45 · Rješenje (slajd 3)
+## Slajd 3 · Za koga (0:30)
 
-> e-Punomoć je aplikacija za jednu stvar.
-> Ana kaže: Ivan smije samo produžiti registraciju, samo jednom, samo ovaj tjedan.
-> Ivan na šalteru pokaže QR. Šalter skenira i odmah vidi zeleno ili crveno.
+> Za dijasporu: iz BiH vani živi oko 1,8 milijuna ljudi.
+> Za starije, koji ne mogu do pošte.
+> Za ljude koji koriste AI asistente.
+> A s druge strane za šaltere, koji danas ne mogu provjeriti punomoć.
 
-## 0:45 – 1:50 · Demo uživo (slajd 5, aplikacija)
+## Slajd 4 → 5 · Rješenje i demo (2:00)
 
-1. **Ana** (pokaži mobitel): „Dobar dan, Ana.” Klik **Daj ovlast** → Ivan → *Produženje registracije auta* → Jednom, tjedan dana → **Potvrdi otiskom**.
-   > Ivan ne dobiva njezinu lozinku ni PIN. Dobiva samo ovo.
-2. **AI agent, glasom:** tab **Pomoćnik** → „Neka asistent izvadi moj rodni list, jednom” → „Da, dopusti”.
-   > Ana ne mora ništa tipkati, kao i naša baka. Asistent ne dobiva lozinku. Dobiva samo ovo, i svaki zahtjev potpisuje svojim ključem.
-   Profil → **AI asistent** → **Pošalji zahtjev elektronski** (zeleno), pa **Pokušaj i: uvjerenje o nekažnjavanju** (crveno).
-   > Agent je pokušao više nego što smije. Sustav ga je zaustavio, a Ana je dobila obavijest.
-3. **Profil → Ivan Marić** (prebaci mobitel) → **Pokaži QR na šalteru**.
-   > QR se mijenja svake minute i potpisan je ključem iz Ivanovog mobitela. Fotografija ne vrijedi.
-4. **Otvori ekran šaltera** → zeleno „Smije”, s popisom provjera.
-5. Natrag na **Anu**: na početnoj je obavijest „Ivan: produženje registracije, odobreno”.
-   > Ana u Njemačkoj točno zna što se dogodilo i kad.
-6. Ana → ovlast → **Povuci ovlast**.
-   > Jedan dodir. Svaki šalter to vidi odmah.
-7. Profil → **Javni registar (Web3)**: blokovi „izdana” i „povučena”, i zeleno „lanac je cijel”.
-   > Ovo je Web3 dio. Ni mi ne možemo tiho obrisati da je Ana ovlast povukla.
+> e-Punomoć je ovlast za jednu stvar. Ana kaže tko, što, koliko puta i do kada. Potpiše je, a može je povući jednim dodirom.
 
-Ako nešto zapne, idi na slajd 6 (tri mobitela) i odvrti crvene gumbe: krivi posao, ukradeni QR, povučeno.
+Demo na slajdu 5 (ili na pravom mobitelu):
+1. Ana → **Daj ovlast** → Ivan → Produženje registracije auta → Jednom, tjedan dana → **Potvrdi otiskom** (~20 s).
+2. Profil → **Ivan** → **Pokaži QR** → **Otvori ekran šaltera** → zeleno „Smije” (~20 s).
+   > QR je potpisan ključem iz Ivanovog mobitela i mijenja se svake minute. Fotografija ne vrijedi.
+3. Profil → **Ana** → **Pomoćnik**: „Neka asistent izvadi moj rodni list, jednom” → „Da, dopusti” (~20 s).
+4. Profil → **AI asistent** → **Pošalji zahtjev elektronski** (zeleno), pa **Pokušaj i: uvjerenje o nekažnjavanju** (crveno) (~20 s).
+   > Agent je pokušao više nego što smije. Sustav ga je zaustavio, a Ana je odmah dobila obavijest.
+5. Profil → **Ana** → **Javni registar (Web3)**: „Lanac je cijel” (~15 s).
+   > Ovo je Web3 dio: registar koji nitko od nas ne posjeduje. Ni mi ne možemo tiho obrisati da je Ana ovlast povukla. U njemu nema imena, samo otisci.
 
-## 1:50 – 2:15 · Zašto Web3 (slajd 10)
+Ako demo zapne: pustite snimljeni video.
 
-> MUP, općina i pošta moraju provjeravati istu ovlast, a nitko od njih ne smije biti vlasnik tog registra.
-> Zato su u javnom registru samo otisci: „izdano” i „povučeno”. Nema imena ni dokumenta.
-> Ni mi ni ustanova ne možemo tiho obrisati da je Ana ovlast povukla.
+## Slajd 6 → 7 · Primjenjivost (1:00)
 
-## 2:15 – 2:40 · Pravo, posao i iskrenost (slajd 8 → 11 → 12)
-
-> Građanin plaća po punomoći, jer je treba rijetko. Ustanove i banke plaćaju malo po provjeri, kao Smart-ID u Estoniji.
+> Istražili smo zakone. e-Punomoć pravno prolazi za izvode iz matične knjige, uvjerenje o državljanstvu, registraciju, mirovinu i poštu.
+> Ne ide za osobnu i putovnicu, jer se otisci uzimaju uživo, ni za nekretnine, nasljedstvo i brak, jer tu treba notar.
 > Punomoć se potpisuje državnim e-potpisom (e-IDDEEA), pa vrijedi kao papirnata. JMBG kaže o kome je riječ, a e-Punomoć kaže da je ta osoba pristala.
-> Gdje ne idemo: osobna i putovnica (otisci uživo), nekretnine, nasljedstvo, brak (notar).
-> Idemo tamo gdje upravni postupak dopušta punomoć i gdje je to danas skup put za dijasporu.
+> Uvodi se bez spajanja sustava: šalter samo skenira QR. Plaća se po korištenju.
 
-## 2:40 – 3:00 · Što tražimo (slajd 14)
+## Slajd 8 · Što dalje (0:30)
 
-> Tražimo jedan šalter i jedan postupak u Mostaru, na tri mjeseca, s dijasporom.
-> Ako radi na jednom šalteru, radi na svakom, jer je registar isti.
-> Mi smo Dekod. Ovo je e-Punomoć. Hvala.
+> Tražimo jedan šalter i jedan postupak u Mostaru, na tri mjeseca. Zatim poštu, PIO i općine u HNŽ, na istom registru.
+> Mi smo Dekod [imena]. Ovo je e-Punomoć. Hvala.
 
 ---
 
-## Pitanja žirija: kratki odgovori
+## Pitanja žirija: kratki odgovori (odgovara cijeli tim, kratko i iskreno)
 
 | Pitanje | Odgovor |
 |---|---|
-| Je li ovo zakonito? | Za upravni postupak FBiH punomoć može biti i neovjerena, ako službenik nema sumnju. Mi mu dajemo način da provjeri. Za notarske stvari ne idemo. |
-| Zašto ne obična baza? | Kad više ustanova provjerava istu ovlast, nitko ne smije biti vlasnik registra opoziva. Na lancu nema osobnih podataka. |
-| Je li ovo pravi blockchain? | U demu je lanac otisaka na našem serveru, svaki blok veže prethodni. U pilotu ga sidrimo na javni lanac ili ga dijelimo s ustanovama. Iskreno to kažemo. |
-| Što ako Ivanu ukradu mobitel? | QR je potpisan ključem iz mobitela i vrijedi minutu. Ana povuče ovlast jednim dodirom i šalter to vidi odmah. |
-| Kako znate da je Ana stvarno Ana? | Identitet potvrđuje država preko e-osobne (IDDEEA). Mi ne izdajemo identitet. U demu je prijava simulirana. |
-| Zar obitelj ne može i bez punomoći? | Za izvod iz matične knjige može, i to iskreno kažemo. Punomoć treba AI asistentu i osobama izvan obitelji, a za registraciju, mirovinu i pošiljke treba i bratu. |
-| Može li AI potpisati punomoć? | Ne. Po zakonu potpisuje samo čovjek, državnim e-potpisom. Ključ asistenta samo dokazuje da zahtjev šalje baš on. |
-| Što je s osobnom i putovnicom? | Ne može nitko umjesto tebe, jer se slika i otisci uzimaju uživo. Aplikacija to i kaže kad je pitaš. |
-| Je li zakon o e-potpisu još na snazi? | Da, Sl. glasnik BiH 91/06, bez izmjena. Novi zakon najavljen je 2017., ali nije donesen (provjereno s pravnom bazom do 30.9.2026.). |
+| Je li ovo zakonito? | Kvalificirani e-potpis vrijedi kao vlastoručni (Zakon o el. potpisu BiH, čl. 5). Matični ured i upravni postupak dopuštaju punomoćnika. Za notarske stvari ne idemo. |
+| Zar obitelj ne može i bez punomoći? | Za izvod iz matične knjige može, i to kažemo. Punomoć treba AI asistentu i osobama izvan obitelji, a za registraciju, mirovinu i poštu treba i bratu. |
+| Može li AI potpisati punomoć? | Ne. Po zakonu potpisuje samo čovjek. Ključ asistenta samo dokazuje da zahtjev šalje baš on. |
+| Zašto ne obična baza? | MUP, općina i pošta provjeravaju istu ovlast, a nitko od njih ne smije biti vlasnik registra opoziva. U registru nema osobnih podataka. |
+| Je li ovo pravi blockchain? | U demu je lanac otisaka na našem serveru, svaki blok veže prethodni. U pilotu ga dijelimo s ustanovama ili sidrimo na javni lanac. To još nismo riješili, ali planiramo. |
+| Što ako Ivanu ukradu mobitel? | QR je potpisan ključem iz mobitela i vrijedi minutu. Ana povuče ovlast jednim dodirom i šalter to odmah vidi. |
+| Kako znate da je Ana stvarno Ana? | Identitet potvrđuje država preko e-osobne (IDDEEA). U demu je prijava simulirana. |
+| Što je s osobnom i putovnicom? | Ne može nitko umjesto tebe, jer se slika i otisci uzimaju uživo. Aplikacija to i kaže. |
+| Je li zakon o e-potpisu još na snazi? | Da, Sl. glasnik BiH 91/06, bez izmjena. Novi zakon je najavljen 2017., ali nije donesen. |
 | Tko plaća? | Građanin po punomoći (dijaspora više), ustanove i banke po provjeri. Pilot preko UNDP-a ili EU programa digitalizacije. |
-| Što je simulirano? | Prijava s e-osobnom, otisak prsta i ekran šaltera. Potpisi, pravila, provjera i registar su stvarni i rade. |
+| Što je simulirano? | Prijava s e-osobnom, otisak prsta, ekran šaltera i AI asistent. Potpisi, pravila, provjera i registar su stvarni i rade. |
 
 ## Linkovi
-
-- Aplikacija: `/aplikacija.html`
-- Ekran za šalter: `/provjera.html`
-- Tri mobitela (kako radi iza): `/`
-- Prezentacija: `/prezentacija.html`
-- Brand, 5 varijacija: `/brand.html`
-- Javni registar u aplikaciji: Profil → Javni registar (Web3)
+- Aplikacija: `/aplikacija.html` · Šalter: `/provjera.html` · Tri mobitela: `/` · Prezentacija: `/prezentacija.html` · Brand: `/brand.html`
 - Prije pitcha nazvati MUP HNŽ: smije li registraciju obaviti punomoćnik i treba li za uvjerenje o nekažnjavanju notar.

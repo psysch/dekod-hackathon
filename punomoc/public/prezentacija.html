@@ -82,6 +82,18 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
 </section>
 
 <section class="slide">
+  <p class="kick">Za koga</p>
+  <h2>Za svakoga tko treba da netko drugi obavi stvar umjesto njega</h2>
+  <div class="grid" style="--c:3">
+    <div class="box"><h3>Dijaspora</h3><p>Oko 1,8 milijuna ljudi rođenih u BiH živi vani. Auto, mirovina, izvodi i pošta ostaju doma.</p></div>
+    <div class="box"><h3>Stariji</h3><p>Baka ne može do pošte. Kaže glasom: „Neka Marko podigne moje pismo.”</p></div>
+    <div class="box"><h3>Ljudi s AI asistentima</h3><p>Asistent smije tražiti dokument umjesto tebe, a ne dobiva lozinku ni PIN.</p></div>
+  </div>
+  <p class="lead">S druge strane su <b style="font-weight:500;color:var(--t)">šalteri</b> (matični ured, MUP, PIO, pošta): oni danas ne mogu brzo provjeriti je li papirnata punomoć prava i je li povučena.</p>
+  <div class="foot"><span>Izvor za dijasporu: istraživanje tima, vidi rezervne slajdove</span><span></span></div>
+</section>
+
+<section class="slide">
   <p class="kick">Rješenje</p>
   <h2>Tri koraka, kao kod notara, ali u 10 sekundi</h2>
   <div class="flow">
@@ -95,6 +107,62 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   <div class="foot"><span>Isti mehanizam radi i za AI asistenta</span><span>3</span></div>
 </section>
 
+<section class="slide app-slide">
+  <div class="app-head"><div><p class="kick" style="margin:0">Proizvod</p><h2 style="margin:4px 0 0;font-size:clamp(22px,2.4vw,30px)">Ovo građanin ima u mobitelu</h2></div>
+  <a class="app-open" href="/aplikacija.html" target="_blank" rel="noopener">Otvori preko cijelog ekrana ↗</a></div>
+  <div class="app-frame"><iframe allow="microphone" src="/aplikacija.html?embed=1" title="e-Punomoć, aplikacija" loading="lazy"></iframe></div>
+  <div class="foot"><span>Prijava → Daj ovlast → otisak → Profil: Ivanov mobitel → Pokaži QR → ekran šaltera</span><span></span></div>
+</section>
+
+<section class="slide">
+  <p class="kick">Primjenjivost · istraživanje</p>
+  <h2>Gdje e-Punomoć pravno prolazi (FBiH)</h2>
+  <table style="font-size:13.5px">
+    <tr><th>Dokument</th><th></th><th>Zašto</th></tr>
+    <tr><td>Izvod iz MK rođenih, vjenčanih, umrlih · uvjerenje o državljanstvu</td><td>✅</td><td>Zakon o matičnim knjigama FBiH (čl. 64) dopušta punomoćnika, bez notara. Obitelj može i bez punomoći, pa je ovo za <b>AI asistenta</b> i osobe izvan obitelji.</td></tr>
+    <tr><td>Registracija auta, mirovina, uvjerenja općine · pošta</td><td>✅</td><td>Upravni postupak: punomoć ne mora biti ovjerena, službenik je provjeri (ZUP FBiH). Pošta punomoć smije ovjeriti sama.</td></tr>
+    <tr><td>Uvjerenje o nekažnjavanju · porezne prijave</td><td>🟡</td><td>Provjeriti u MUP-u HNŽ i Poreznoj smije li punomoćnik i treba li notar.</td></tr>
+    <tr><td>Osobna, putovnica, vozačka</td><td>❌</td><td>Slika i otisci uzimaju se uživo, propisanim skenerom.</td></tr>
+    <tr><td>Nekretnine, katastar, nasljedstvo, brak, sudski registar</td><td>❌</td><td>Zakon o el. potpisu (čl. 5 st. 2): tu e-potpis ne zamjenjuje papir i notara.</td></tr>
+  </table>
+  <p class="lead" style="font-size:15px;margin-top:8px">Punomoć građanin potpisuje <b style="font-weight:500;color:var(--t)">državnim e-potpisom (e-IDDEEA)</b>, pa vrijedi kao papirnata (Zakon o el. potpisu BiH, Sl. gl. 91/06, čl. 5). AI ne potpisuje ništa: njegov ključ je zaštita. <b style="font-weight:500;color:var(--t)">JMBG kaže o kome je riječ. e-Punomoć kaže da je ta osoba pristala.</b></p>
+  <p class="lead" style="font-size:15px;margin-top:4px"><b style="font-weight:500;color:var(--t)">Kako se uvodi:</b> faza 1, šalter samo skenira QR mobitelom ili na web stranici, bez spajanja na svoj sustav. Faza 2: modul u njihovom programu i elektronski ulaz za AI asistenta.</p>
+  <div class="foot"><span>Nisu pravni savjeti · provjeriti s pravnim mentorom · RS i Brčko imaju svoje zakone</span><span></span></div>
+</section>
+
+<section class="slide">
+  <p class="kick">Zašto Web3 i AI agenti</p>
+  <h2>Registar koji ne posjeduje nitko od nas</h2>
+  <div class="grid" style="--c:4">
+    <div class="box"><h3>Više ustanova, jedan registar</h3><p>MUP, općina i pošta provjeravaju istu ovlast bez međusobnog povezivanja baza.</p></div>
+    <div class="box"><h3>Nitko ne može tiho brisati</h3><p>Ni mi, ni ustanova ne mogu sakriti da je Ana ovlast povukla.</p></div>
+    <div class="box"><h3>AI agent bez lozinke</h3><p>Agent ima svoj ključ i ovlast s limitom i rokom. Svaki zahtjev potpiše, pa se zna tko je što tražio.</p></div>
+    <div class="box"><h3>Bez osobnih podataka</h3><p>Na lancu su samo otisci: "izdano" i "povučeno". Ime, dokument i svrha ostaju kod Ane.</p></div>
+  </div>
+  <p class="lead">Iskreno: blockchain ne jamči da je zahtjev točan ni zakonit. To radi provjera kod ustanove.</p>
+  <div class="foot"><span>Digitalni potpis + registar opoziva</span><span></span></div>
+</section>
+
+<section class="slide">
+  <p class="kick">Što dalje</p>
+  <h2>Jedan šalter i jedan postupak</h2>
+  <p class="big">e-Punomoć omogućuje građanima da sigurno daju <em>ograničene ovlasti</em> bližnjima i asistentima, a ustanovama daje način da ih <em>provjere i opozovu</em>.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="box"><span class="n">1</span><h3>Mostar</h3><p>Registracija ili drugi upravni postupak, dijaspora, 3 mjeseca.</p></div>
+    <div class="box"><span class="n">2</span><h3>Više šaltera</h3><p>Pošta, PIO, općine u HNŽ, isti registar.</p></div>
+    <div class="box"><span class="n">3</span><h3>Međunarodno</h3><p>Isti model za druge zemlje izvan EU s velikom dijasporom.</p></div>
+  </div>
+  <p class="lead" style="margin-top:18px"><b style="font-weight:500;color:var(--t)">Tim Dekod:</b> IMENA ČLANOVA TIMA I ULOGE</p>
+  <div class="foot"><span>Dekod · e-Punomoć · hvala</span><span></span></div>
+</section>
+
+<section class="slide">
+  <p class="kick">Rezerva</p>
+  <h2>Za pitanja žirija</h2>
+  <p class="big">Slajdovi iza ovoga nisu dio pitcha. Otvaramo ih samo ako žiri pita: tri mobitela, primjene, uvođenje, tko plaća, rizici i odgovori.</p>
+  <div class="foot"><span>Rezervni slajdovi</span><span></span></div>
+</section>
+
 <section class="slide">
   <p class="kick">Demo uživo</p>
   <h2>Jedno zeleno, tri crvena</h2>
@@ -106,13 +174,6 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   </div>
   <p class="lead">Šalter je simuliran. Provjera potpisa, pravila i registra je stvarna i radi.</p>
   <div class="foot"><span>localhost:4520</span><span>4</span></div>
-</section>
-
-<section class="slide app-slide">
-  <div class="app-head"><div><p class="kick" style="margin:0">Proizvod</p><h2 style="margin:4px 0 0;font-size:clamp(22px,2.4vw,30px)">Ovo građanin ima u mobitelu</h2></div>
-  <a class="app-open" href="/aplikacija.html" target="_blank" rel="noopener">Otvori preko cijelog ekrana ↗</a></div>
-  <div class="app-frame"><iframe allow="microphone" src="/aplikacija.html?embed=1" title="e-Punomoć, aplikacija" loading="lazy"></iframe></div>
-  <div class="foot"><span>Prijava → Daj ovlast → otisak → Profil: Ivanov mobitel → Pokaži QR → ekran šaltera</span><span></span></div>
 </section>
 
 <section class="slide app-slide">
@@ -137,22 +198,6 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
 </section>
 
 <section class="slide">
-  <p class="kick">Što može, a što ne</p>
-  <h2>Gdje e-Punomoć pravno prolazi (FBiH)</h2>
-  <table style="font-size:14.5px">
-    <tr><th>Dokument</th><th></th><th>Zašto</th></tr>
-    <tr><td>Izvod iz MK rođenih, vjenčanih, umrlih · uvjerenje o državljanstvu</td><td>✅</td><td>Zakon o matičnim knjigama FBiH (čl. 64) dopušta punomoćnika, bez notara. Obitelj može i bez punomoći, pa je ovo za <b>AI asistenta</b> i osobe izvan obitelji.</td></tr>
-    <tr><td>Registracija auta, zahtjev za mirovinu, uvjerenja općine</td><td>✅</td><td>Upravni postupak: punomoć ne mora biti ovjerena, a službenik je može provjeriti (ZUP FBiH).</td></tr>
-    <tr><td>Pošta: preporučena, paket, uputnica</td><td>✅</td><td>Pošta prima punomoć i smije je sama ovjeriti.</td></tr>
-    <tr><td>Uvjerenje o nekažnjavanju · porezne prijave</td><td>🟡</td><td>Provjeriti u MUP-u HNŽ i Poreznoj smije li punomoćnik i treba li notar.</td></tr>
-    <tr><td>Osobna, putovnica, vozačka</td><td>❌</td><td>Slika i otisci uzimaju se uživo, propisanim skenerom.</td></tr>
-    <tr><td>Nekretnine, katastar, nasljedstvo, brak, sudski registar</td><td>❌</td><td>Zakon o el. potpisu (čl. 5 st. 2): tu e-potpis ne zamjenjuje papir i notara.</td></tr>
-  </table>
-  <p class="lead" style="font-size:16.5px">Punomoć građanin potpisuje <b style="font-weight:500;color:var(--t)">državnim e-potpisom (e-IDDEEA)</b>, pa vrijedi kao papirnata (Zakon o el. potpisu BiH, Sl. gl. 91/06, čl. 5). AI ne potpisuje ništa: njegov ključ je zaštita. <b style="font-weight:500;color:var(--t)">JMBG kaže o kome je riječ. e-Punomoć kaže da je ta osoba pristala.</b></p>
-  <div class="foot"><span>Nisu pravni savjeti · provjeriti s pravnim mentorom · RS i Brčko imaju svoje zakone</span><span></span></div>
-</section>
-
-<section class="slide">
   <p class="kick">Uvođenje u ustanovu</p>
   <h2>Nadogradnja ispred postojećeg sustava, ne zamjena</h2>
   <table>
@@ -164,18 +209,6 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   </table>
   <p class="lead" style="font-size:17px"><b style="font-weight:500;color:var(--t)">Pilot:</b> jedan šalter u Mostaru, jedan postupak (npr. registracija vozila), ograničena skupina iz dijaspore, mjerimo prije i poslije.</p>
   <div class="foot"><span>Preduvjeti: službeno odobrenje, API ili testno okruženje, pravna analiza</span><span>5</span></div>
-</section>
-
-<section class="slide">
-  <p class="kick">Zašto Web3</p>
-  <h2>Registar opoziva koji ne posjeduje nitko od nas</h2>
-  <div class="grid">
-    <div class="box"><h3>Više ustanova, jedan registar</h3><p>MUP, općina i pošta provjeravaju istu ovlast bez međusobnog povezivanja baza.</p></div>
-    <div class="box"><h3>Nitko ne može tiho brisati</h3><p>Ni mi, ni ustanova ne mogu sakriti da je Ana ovlast povukla.</p></div>
-    <div class="box"><h3>Bez osobnih podataka</h3><p>Na lancu su samo otisci: "izdano" i "povučeno". Ime, dokument i svrha ostaju kod Ane.</p></div>
-  </div>
-  <p class="lead">Iskreno: blockchain ne jamči da je zahtjev točan ni zakonit. To radi provjera kod ustanove.</p>
-  <div class="foot"><span>Digitalni potpis + registar opoziva</span><span>6</span></div>
 </section>
 
 <section class="slide">
@@ -218,18 +251,6 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
     <div><b>Koji je prvi korak sutra?</b><span>Razgovor s Gradom Mostarom, MUP-om HNŽ i poštom: koji šalter prvi, i provjera njihove prakse s punomoćima.</span></div>
   </div>
   <div class="foot"><span>Svatko u timu zna ove odgovore</span><span>9</span></div>
-</section>
-
-<section class="slide">
-  <p class="kick">Što tražimo</p>
-  <h2>Jedan šalter i jedan postupak</h2>
-  <p class="big">e-Punomoć omogućuje građanima da sigurno daju <em>ograničene ovlasti</em> bližnjima i asistentima, a ustanovama daje način da ih <em>provjere i opozovu</em>.</p>
-  <div class="grid" style="margin-top:28px">
-    <div class="box"><span class="n">1</span><h3>Mostar</h3><p>Registracija ili drugi upravni postupak, dijaspora, 3 mjeseca.</p></div>
-    <div class="box"><span class="n">2</span><h3>Više šaltera</h3><p>Pošta, PIO, općine u HNŽ, isti registar.</p></div>
-    <div class="box"><span class="n">3</span><h3>Međunarodno</h3><p>Isti model za druge zemlje izvan EU s velikom dijasporom.</p></div>
-  </div>
-  <div class="foot"><span>Dekod · e-Punomoć</span><span>10</span></div>
 </section>
 
 </div>
