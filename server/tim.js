@@ -27,6 +27,9 @@ const AGENTI = [
 
 function odaberi(text) {
   const t = String(text || '').toLowerCase();
+  const at = /@([a-zčćšđž]+)/.exec(t)?.[1];
+  const izbor = at && AGENTI.find((a) => a.ime.toLowerCase() === at || a.id === at);
+  if (izbor) return izbor;
   // karta ima prednost kad se pita "gdje je ..."
   if (/^gdje|gdje je|kako do[ćc]i/.test(t)) return AGENTI.find((a) => a.id === 'karta');
   return AGENTI.find((a) => a.re && a.re.test(t)) || AGENTI[0];

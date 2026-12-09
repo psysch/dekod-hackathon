@@ -16,12 +16,13 @@ import Postavke from './Postavke';
 import AI from './AI';
 import Agent from './Agent';
 import Put from './Put';
+import Pocetna from './Pocetna';
 
 const Ctx = createContext(null);
 export const useStudent = () => useContext(Ctx);
 
 const NAV = [
-  { to: '/', label: 'Danas', icon: House },
+  { to: '/', label: 'Početna', icon: House },
   { to: '/studij', label: 'Studij', icon: CalendarDays },
   { to: '/iskaznica', label: 'Iskaznica', icon: CreditCard, center: true },
   { to: '/kampus', label: 'Kampus', icon: Utensils },
@@ -99,7 +100,8 @@ export default function StudentApp() {
               poput Studij → Ispiti ponekad nisu osvježili.) */}
           <motion.div key={loc.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
               <Routes>
-                <Route path="/" element={<Danas />} />
+                <Route path="/" element={<Pocetna />} />
+                <Route path="/danas" element={<Danas />} />
                 <Route path="/studij" element={<Studij />} />
                 <Route path="/iskaznica" element={<Iskaznica />} />
                 <Route path="/kampus" element={<Kampus />} />
