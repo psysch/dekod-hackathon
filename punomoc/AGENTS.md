@@ -4,7 +4,7 @@ Ovaj dokument pročitaj prije bilo kakve izmjene u mapi `punomoc/`. Pisan je da 
 
 ## Što je projekt (za laika)
 
-Digitalna punomoć na mobitelu. Vlasnik (npr. mama Mara) u aplikaciji dopusti zastupniku (sin Ivan ili AI asistent) **jednu stvar** (npr. lijekove za tlak, ovaj tjedan). Zastupnik na šalteru pokaže **QR kod**, šalter ga skenira i vidi zeleno ili crveno. Vlasnik ovlast povlači jednim dodirom.
+Digitalna punomoć na mobitelu. Vlasnik (npr. Ana iz Njemačke) u aplikaciji dopusti zastupniku (brat Ivan ili AI agent) **jednu stvar** (npr. produženje registracije auta, jednom). Zastupnik na šalteru pokaže **QR kod**, šalter ga skenira i vidi zeleno ili crveno. Vlasnik ovlast povlači jednim dodirom.
 
 Usporedba za žiri: **kao COVID potvrda**. Osoba pokaže QR, šalter skenira, ne treba spajanje na sustav ustanove. Integracija u njihov program je tek faza 2.
 
@@ -33,7 +33,7 @@ node --test test.mjs             # testovi, moraju proći prije commita
 | Datoteka | Što radi |
 |---|---|
 | `server.js` | HTTP server bez frameworka + SQLite + javni registar (hash lanac). Sva pravila provjere su u `provjeriZahtjev()`. |
-| `public/index.html` + `public/app.js` | Demo s tri mobitela. Primjene su u objektu `SCEN` u `app.js`. `?embed=1` je kompaktna verzija za slajd, `?primjena=ljekarna` otvara određenu primjenu. |
+| `public/index.html` + `public/app.js` | Demo s tri mobitela. Primjene su u objektu `SCEN` u `app.js`. `?embed=1` je kompaktna verzija za slajd, `?primjena=posta` otvara određenu primjenu. |
 | `public/provjera.html` + `provjera.js` | Ekran za šalter: kamera (jsQR) ili link iz QR-a → `POST /api/v2/zahtjev` → zeleno ili crveno. |
 | `public/prezentacija.html` + `prezentacija.js` | Slajdovi. Slajd 5 je živa aplikacija u iframeu. Brojevi slajdova se postavljaju sami. |
 | `public/vendor/` | qrcode-generator 1.4.4 (MIT), jsQR 1.4.0 (Apache-2.0). Ne mijenjati. |
@@ -81,4 +81,12 @@ Baza je u kontejneru (`/data`), pa se nakon novog deploya demo vraća na prazno.
 - Pravi testnet za registar opoziva (npr. jedan smart contract s `izdana(hash)` / `povucena(hash)`).
 - Prijava vlasnika preko e-identiteta (u BiH e-IDDEEA). Za sada je demo.
 - Pravi AI asistent (npr. lokalni model preko Ollame) umjesto simuliranog chata.
-- Slajd 2: točan broj ljudi iz BiH u inozemstvu s izvorom (sad piše "BROJ PROVJERITI").
+- Provjeriti praksu MUP-a HNŽ i pošte s punomoćima (pozivom), i taksu za ovjeru u Gradu Mostaru.
+
+## Činjenice iz istraživanja (9.12.)
+
+- Ne koristiti ljekarnu ni izvode iz matične knjige kao primjer: za lijekove nema izvora da treba punomoć, a izvode član obitelji podiže bez punomoći (Zakon o matičnim knjigama FBiH, čl. 64).
+- Upravni postupak FBiH (ZUP čl. 58, 59, 63): punomoć pisana ili usmena, ovjera samo kad organ sumnja, e-potpisan podnesak vrijedi.
+- Pošta: ovjerena punomoć, smije je ovjeriti i sama pošta.
+- Nekretnine, nasljedstvo, brak: notar, e-potpis to ne zamjenjuje (Zakon o el. potpisu BiH 2006, čl. 5(2)).
+- 6 KM godišnje × korisnici ne daje milijun u HNŽ (treba ~93 % odraslih). Model: po punomoći + po provjeri.

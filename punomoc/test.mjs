@@ -104,11 +104,11 @@ test('v2: dijaspora → AI asistent → općina: dopušteno, odbijeno, povučeno
   const ana = await key(); const ag = await key(); const lopov = await key();
   const u = await call('v2/kljuc', { jwk: ana.pub, ime: 'Ana' });
   const a = await call('v2/kljuc', { jwk: ag.pub, ime: 'AI asistent', vrsta: 'agent' });
-  const o = { gradjanin: u.id, gradjaninIme: 'Ana', agent: a.id, agentKljuc: a.fp, dokument: 'rodni_list', ustanova: 'maticni', svrha: 'Vjenčanje u Njemačkoj', maxPuta: 1, vrijediDo: new Date(Date.now() + 7 * 864e5).toISOString(), nonce: 'n1' };
+  const o = { gradjanin: u.id, gradjaninIme: 'Ana', agent: a.id, agentKljuc: a.fp, dokument: 'registracija', ustanova: 'mup', svrha: 'Vjenčanje u Njemačkoj', maxPuta: 1, vrijediDo: new Date(Date.now() + 7 * 864e5).toISOString(), nonce: 'n1' };
   assert.equal((await call('v2/ovlast', { ovlast: o, potpis: await sign(lopov.k, canonOvlast(o)) })).status, 401);
   const m = await call('v2/ovlast', { ovlast: o, potpis: await sign(ana.k, canonOvlast(o)) });
   assert.equal(m.status, 'aktivna');
-  const zah = async (k, extra = {}) => { const z = { ovlast: m.id, dokument: 'rodni_list', ustanova: 'maticni', svrha: 'Vjenčanje', nonce: wc.randomUUID(), ts: Date.now(), ...extra }; z.potpis = await sign(k, canonZahtjev(z)); return z; };
+  const zah = async (k, extra = {}) => { const z = { ovlast: m.id, dokument: 'registracija', ustanova: 'mup', svrha: 'Vjenčanje', nonce: wc.randomUUID(), ts: Date.now(), ...extra }; z.potpis = await sign(k, canonZahtjev(z)); return z; };
 
   const r1 = await call('v2/zahtjev', await zah(ag.k));
   assert.equal(r1.ok, true); assert.ok(r1.broj);
@@ -128,5 +128,5 @@ test('v2: dijaspora → AI asistent → općina: dopušteno, odbijeno, povučeno
   assert.equal(r5.ok, false); assert.match(r5.razlog, /povukao/);
   const l = await call('lanac');
   assert.equal(l.integritet.ok, true);
-  assert.ok(!JSON.stringify(l.blokovi).includes('Ana') && !JSON.stringify(l.blokovi).includes('rodni'));
+  assert.ok(!JSON.stringify(l.blokovi).includes('Ana') && !JSON.stringify(l.blokovi).includes('registracija'));
 });

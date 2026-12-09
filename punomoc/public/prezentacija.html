@@ -64,47 +64,47 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
 <section class="slide">
   <p class="kick">Dekod · Hackathon SUMIT 2026</p>
   <h1>Punomoć</h1>
-  <p class="lead" style="font-size:clamp(22px,2.6vw,32px);color:var(--t)">Daj asistentu ovlast za <b style="font-weight:500">jedan dokument</b>.<br>Ne lozinku, ne osobnu, ne put u BiH.</p>
-  <p class="lead">Građanin određuje ovlast. Asistent priprema zahtjev. Ustanova neovisno provjeri dopuštenje.</p>
+  <p class="lead" style="font-size:clamp(22px,2.6vw,32px);color:var(--t)">Daj bratu ovlast za <b style="font-weight:500">jednu stvar</b> na šalteru.<br>Bez ovjere, bez konzulata, bez puta u BiH.</p>
+  <p class="lead">Građanin određuje ovlast. Zastupnik pokaže QR. Šalter neovisno provjeri dopuštenje.</p>
   <div class="foot"><span>Prijedlog koncepta · pilot nije potvrđen</span><span>1</span></div>
 </section>
 
 <section class="slide">
   <p class="kick">Problem</p>
-  <h2>Ana živi u Njemačkoj. Za vjenčanje treba rodni list iz BiH.</h2>
+  <h2>Ana živi u Njemačkoj. Auto joj je u Mostaru i registracija ističe.</h2>
   <div class="grid">
-    <div class="box no"><h3>Danas: putuje</h3><p>Dan ili dva puta, godišnji odmor, red na šalteru, za jedan papir.</p></div>
-    <div class="box no"><h3>Danas: šalje nekoga</h3><p>Brat ide umjesto nje, s papirnatom punomoći koju je ovjerila. Papir se ne može povući, a službenik ga teško provjeri.</p></div>
-    <div class="box no"><h3>Sutra: AI asistent</h3><p>Asistent bi to mogao obaviti, ali danas bi mu morala dati lozinku ili e-identitet. Tada može <b>sve</b>.</p></div>
+    <div class="box no"><h3>Danas: putuje</h3><p>Dan ili dva puta, godišnji odmor i red na šalteru, za jedan posao.</p></div>
+    <div class="box no"><h3>Danas: ovjera pa pošta</h3><p>Potpis ovjeri u konzulatu BiH (npr. 18 USD po potpisu) ili kod njemačkog notara uz apostille (25 €, do 2 tjedna). Onda papir šalje bratu poštom.</p></div>
+    <div class="box no"><h3>Papir se ne povlači</h3><p>Jednom poslana punomoć vrijedi dok ne istekne. Službenik teško provjeri je li prava.</p></div>
   </div>
-  <p class="lead" style="margin-top:auto">Ljudi iz BiH u inozemstvu: stotine tisuća <span class="tag">BROJ PROVJERITI</span></p>
-  <div class="foot"><span>Problem koji svatko u dvorani poznaje</span><span>2</span></div>
+  <p class="lead" style="margin-top:auto">Oko <b style="font-weight:500;color:var(--t)">1,8 milijuna</b> ljudi rođenih u BiH živi u inozemstvu (procjena Ministarstva za ljudska prava i izbjeglice BiH).</p>
+  <div class="foot"><span>Izvori: konzularna tarifa BiH, Landgericht apostille, MLJPI BiH</span><span>2</span></div>
 </section>
 
 <section class="slide">
   <p class="kick">Rješenje</p>
   <h2>Tri koraka, kao kod notara, ali u 10 sekundi</h2>
   <div class="flow">
-    <div class="box"><span class="n">1</span><h3>Ana daje ovlast</h3><p>U aplikaciji odabere: koji dokument, od koje ustanove, svrha, koliko puta, do kada. Potvrdi otiskom.</p></div>
+    <div class="box"><span class="n">1</span><h3>Ana daje ovlast</h3><p>U aplikaciji odabere: koji posao, kod koje ustanove, svrha, koliko puta, do kada. Potvrdi otiskom.</p></div>
     <span class="arrow">→</span>
-    <div class="box"><span class="n">2</span><h3>Asistent traži</h3><p>Pošalje zahtjev općini, potpisan <b>svojim</b> ključem. Lozinku nikad ne vidi.</p></div>
+    <div class="box"><span class="n">2</span><h3>Ivan pokaže QR</h3><p>Na šalteru pokaže QR s mobitela, potpisan <b>svojim</b> ključem. QR se mijenja svake minute.</p></div>
     <span class="arrow">→</span>
-    <div class="box"><span class="n">3</span><h3>Općina provjeri</h3><p>Prije izdavanja sustav provjeri: je li Ana to dopustila, baš ovom asistentu, za baš ovaj dokument.</p></div>
+    <div class="box"><span class="n">3</span><h3>Šalter skenira</h3><p>Odmah vidi zeleno ili crveno: je li Ana to dopustila, baš Ivanu, baš za ovaj posao.</p></div>
   </div>
-  <p class="lead">Ana jednim dodirom povlači ovlast. Vidi sve što je asistent pokušao.</p>
-  <div class="foot"><span>Isti mehanizam radi i kad umjesto asistenta ide brat</span><span>3</span></div>
+  <p class="lead">Ana jednim dodirom povlači ovlast. Vidi sve što je Ivan pokušao.</p>
+  <div class="foot"><span>Isti mehanizam radi i za AI asistenta</span><span>3</span></div>
 </section>
 
 <section class="slide">
   <p class="kick">Demo uživo</p>
   <h2>Jedno zeleno, tri crvena</h2>
   <div class="grid" style="--c:4">
-    <div class="box ok"><h3>Izdano</h3><p>Asistent traži rodni list. Sve provjere prolaze.</p></div>
-    <div class="box no"><h3>Drugi dokument</h3><p>Asistent "usput" traži uvjerenje o nekretninama. Odbijeno.</p></div>
-    <div class="box no"><h3>Ukradena ovlast</h3><p>Netko drugi pošalje zahtjev s njezinom ovlasti. Odbijeno, nema asistentov ključ.</p></div>
+    <div class="box ok"><h3>Izdano</h3><p>Ivan traži produženje registracije. Sve provjere prolaze.</p></div>
+    <div class="box no"><h3>Drugi posao</h3><p>Ivan "usput" hoće odjaviti i prodati auto. Odbijeno.</p></div>
+    <div class="box no"><h3>Ukradena ovlast</h3><p>Netko drugi pokaže snimku Ivanovog QR-a. Odbijeno, nema njegov ključ.</p></div>
     <div class="box no"><h3>Povučeno</h3><p>Ana povuče ovlast. Sljedeći zahtjev odmah pada.</p></div>
   </div>
-  <p class="lead">Asistent i sustav općine su simulirani. Provjera potpisa, pravila i registra je stvarna i radi.</p>
+  <p class="lead">Šalter je simuliran. Provjera potpisa, pravila i registra je stvarna i radi.</p>
   <div class="foot"><span>localhost:4520</span><span>4</span></div>
 </section>
 
@@ -120,13 +120,12 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   <h2>Jedan mehanizam, svugdje gdje netko djeluje umjesto tebe</h2>
   <table>
     <tr><th>Tko daje</th><th>Kome</th><th>Smije samo</th><th>Ne smije</th><th>Tko provjerava</th></tr>
-    <tr><td><b>Ana</b>, dijaspora</td><td>AI asistent</td><td>rodni list, jednom</td><td>papire za nekretnine</td><td>općina</td></tr>
-    <tr><td><b>Mara</b>, 68 godina</td><td>sin Ivan</td><td>lijekove za tlak, ovaj tjedan</td><td>njezine nalaze</td><td>ljekarna</td></tr>
+    <tr><td><b>Ana</b>, dijaspora</td><td>brat Ivan</td><td>produženje registracije, jednom</td><td>odjaviti i prodati auto</td><td>šalter za registraciju</td></tr>
+    <tr><td><b>Baka Mara</b>, 74 godine</td><td>unuk Marko</td><td>pošiljku s povratnicom</td><td>uputnicu s novcem</td><td>pošta</td></tr>
     <tr><td><b>Stolarija</b> d.o.o.</td><td>AI agent za nabavu</td><td>materijal do 500 KM</td><td>plaćati s računa firme</td><td>dobavljač</td></tr>
-    <tr><td><b>Lana</b>, Erasmus</td><td>kolega Petar</td><td>potvrdu o studiranju</td><td>ispis s fakulteta</td><td>referada</td></tr>
   </table>
-  <p class="lead">Zastupnik može biti čovjek ili AI. Pravila, provjera i opoziv su isti. <b style="font-weight:500;color:var(--t)">Pilot počinjemo s jednim: dijaspora i općina.</b></p>
-  <div class="foot"><span>Sve četiri primjene rade u demu</span><span></span></div>
+  <p class="lead" style="font-size:17px">Zašto baš ovdje: u upravnom postupku FBiH punomoć ne mora biti ovjerena, a e-potpisan podnesak vrijedi (ZUP FBiH čl. 58, 59, 63). Pošta traži ovjerenu punomoć, ali je smije ovjeriti i sama. <b style="font-weight:500;color:var(--t)">Ne idemo na nekretnine, nasljedstvo ni brak: tu ostaje notar.</b></p>
+  <div class="foot"><span>Sve tri primjene rade u demu · pilot: dijaspora i šalter</span><span></span></div>
 </section>
 
 <section class="slide">
@@ -134,12 +133,12 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   <h2>Nadogradnja ispred postojećeg sustava, ne zamjena</h2>
   <table>
     <tr><th>Dio</th><th>Tko</th><th>Što radi</th></tr>
-    <tr><td><b>Identitet</b></td><td>e-IDDEEA (država)</td><td>Potvrđuje da je Ana stvarno Ana. Mi ne izdajemo identitet.</td></tr>
+    <tr><td><b>Identitet</b></td><td>e-IDDEEA (država)</td><td>Potvrđuje da je Ana stvarno Ana (e-identitet i besplatni e-potpis od 2024.). Mi ne izdajemo identitet.</td></tr>
     <tr><td><b>Ovlast</b></td><td>Punomoć (mi)</td><td>Ana daje, gleda i povlači ovlasti. Registar opoziva.</td></tr>
-    <tr><td><b>Provjera</b></td><td>Naš adapter kod općine</td><td>Mali modul ispred matičnog ureda: provjeri ovlast prije nego zahtjev dođe službeniku.</td></tr>
-    <tr><td><b>Izdavanje</b></td><td>Općinski sustav</td><td>Radi kao i do sad. Dobije samo zahtjeve koji su prošli provjeru.</td></tr>
+    <tr><td><b>Provjera</b></td><td>Skener na šalteru</td><td>Faza 1: mobitel ili web stranica skenira QR, ništa se ne spaja. Faza 2: modul u njihovom programu.</td></tr>
+    <tr><td><b>Izdavanje</b></td><td>Sustav ustanove</td><td>Radi kao i do sad. Dobije samo zahtjeve koji su prošli provjeru.</td></tr>
   </table>
-  <p class="lead" style="font-size:17px"><b style="font-weight:500;color:var(--t)">Pilot:</b> jedna općina, jedan dokument (izvod iz matične knjige rođenih), ograničena skupina iz dijaspore, mjerimo prije i poslije.</p>
+  <p class="lead" style="font-size:17px"><b style="font-weight:500;color:var(--t)">Pilot:</b> jedan šalter u Mostaru, jedan postupak (npr. registracija vozila), ograničena skupina iz dijaspore, mjerimo prije i poslije.</p>
   <div class="foot"><span>Preduvjeti: službeno odobrenje, API ili testno okruženje, pravna analiza</span><span>5</span></div>
 </section>
 
@@ -147,7 +146,7 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   <p class="kick">Zašto Web3</p>
   <h2>Registar opoziva koji ne posjeduje nitko od nas</h2>
   <div class="grid">
-    <div class="box"><h3>Više ustanova, jedan registar</h3><p>Općina, porezna i konzulat provjeravaju istu ovlast bez međusobnog povezivanja baza.</p></div>
+    <div class="box"><h3>Više ustanova, jedan registar</h3><p>MUP, općina i pošta provjeravaju istu ovlast bez međusobnog povezivanja baza.</p></div>
     <div class="box"><h3>Nitko ne može tiho brisati</h3><p>Ni mi, ni ustanova ne mogu sakriti da je Ana ovlast povukla.</p></div>
     <div class="box"><h3>Bez osobnih podataka</h3><p>Na lancu su samo otisci: "izdano" i "povučeno". Ime, dokument i svrha ostaju kod Ane.</p></div>
   </div>
@@ -157,26 +156,26 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
 
 <section class="slide">
   <p class="kick">Tko plaća</p>
-  <h2>Građaninu besplatno. Plaća ustanova kojoj štedimo posao.</h2>
+  <h2>Plaća se po korištenju, ne pretplatom</h2>
   <div class="grid">
-    <div class="box"><h3>Kupac</h3><p>Općina, grad ili javna ustanova: integracija + godišnja licenca + održavanje, kroz javnu nabavu.</p></div>
-    <div class="box"><h3>Razvojni partner</h3><p>UNDP, EU programi digitalizacije: pilot ili bespovratna sredstva, ovisno o pozivima.</p></div>
-    <div class="box"><h3>Ulagač</h3><p>GovTech, AI i cyber fondovi, tek nakon uspješnog pilota.</p></div>
+    <div class="box"><h3>Građanin, po punomoći</h3><p>Punomoć treba rijetko, pa godišnja pretplata ne drži. Dijaspora danas plaća konzulat ili notar i apostille, i to uz put ili poštu.</p></div>
+    <div class="box"><h3>Ustanova, po provjeri</h3><p>Banke, pošta, ustanove plaćaju malo po provjeri. Tako radi Smart-ID u Estoniji (oko 0,10 € po transakciji).</p></div>
+    <div class="box"><h3>Pilot</h3><p>UNDP i EU programi digitalizacije: pilot ili bespovratna sredstva. Ulagači tek nakon pilota.</p></div>
   </div>
-  <p class="lead">Mjerimo: vrijeme obrade, broj ručnih koraka, broj odbijenih zahtjeva, zadovoljstvo građana. Cijene tek nakon razgovora s kupcem.</p>
-  <div class="foot"><span>Potencijalni dionici, nijedan još nije potvrđen</span><span>7</span></div>
+  <p class="lead">Iskreno: 6 KM godišnje po korisniku samo u HNŽ ne daje milijun. Za to treba 166.667 plaćenih korisnika, oko 93 % odraslih u kantonu. Zato cijela BiH i dijaspora, i naplata po korištenju.</p>
+  <div class="foot"><span>Cijene nakon pilota · nijedan partner još nije potvrđen</span><span>7</span></div>
 </section>
 
 <section class="slide">
   <p class="kick">Iskreno</p>
   <h2>Mane i rizici</h2>
   <div class="grid" style="--c:3">
-    <div class="box warn"><h3>Pravna valjanost</h3><p>Digitalna ovlast još nije isto što i zakonska punomoć. Treba pravna analiza i volja ustanove.</p></div>
-    <div class="box warn"><h3>Ovisimo o državi</h3><p>Identitet daje IDDEEA, izdavanje općina. Bez njihovog API-ja nema pilota.</p></div>
+    <div class="box warn"><h3>Pravna granica</h3><p>Zakon o e-potpisu iz 2006. ne pokriva punomoći kojima treba ovjera ili notar: nekretnine, nasljedstvo, brak. Tu ne idemo.</p></div>
+    <div class="box warn"><h3>Ustanova mora pristati</h3><p>Vrhovni sud FBiH odbio je punomoć poslanu e-mailom. Porezna ne prima svaki e-potpis. Bez dogovora sa šalterom nema pilota.</p></div>
     <div class="box warn"><h3>Sporo tržište</h3><p>Javna nabava traje mjesecima. Zato prvo pilot uz razvojnog partnera.</p></div>
-    <div class="box warn"><h3>Simulirano u demu</h3><p>AI asistent i općinski sustav glumimo. Ključevi su u pregledniku, u stvarnosti u mobitelu.</p></div>
-    <div class="box warn"><h3>Već postoji nešto slično</h3><p>Hrvatska ima e-Građane i Certiliju, EU sprema digitalni novčanik. Ništa od toga ne pokriva BiH ni AI asistente.</p></div>
-    <div class="box warn"><h3>Greška unutar ovlasti</h3><p>Kontroliramo što asistent smije, ne je li dobro odlučio. Šteta je ograničena na ono što je Ana dopustila.</p></div>
+    <div class="box warn"><h3>Simulirano u demu</h3><p>Šalter i AI agenta glumimo. Ključevi su u pregledniku, u stvarnosti u mobitelu.</p></div>
+    <div class="box warn"><h3>Država to može sama</h3><p>Hrvatska (e-Ovlaštenja), Slovenija i Estonija to nude besplatno. U BiH ne postoji ništa slično, ali država može izgraditi svoje.</p></div>
+    <div class="box warn"><h3>Greška unutar ovlasti</h3><p>Kontroliramo što zastupnik smije, ne je li dobro odlučio. Šteta je ograničena na ono što je Ana dopustila.</p></div>
   </div>
   <div class="foot"><span>Bolje da ih kažemo mi nego žiri</span><span>8</span></div>
 </section>
@@ -186,24 +185,24 @@ nav a{color:#8ab4f8;margin-right:8px;text-decoration:none}
   <h2 style="margin-bottom:14px">Što će pitati i što odgovaramo</h2>
   <div class="qa">
     <div><b>Zašto ne obična baza?</b><span>Kad je provjerava više ustanova, nitko ne smije biti vlasnik registra opoziva. Na lancu nema osobnih podataka.</span></div>
-    <div><b>Zašto AI asistent, a ne Ana sama?</b><span>Ne mora asistent: isti tok radi za brata. Asistent samo ubrzava. Bitno je da ovlast bude uska i povlačiva.</span></div>
-    <div><b>Zašto bi općina platila?</b><span>Manje ručnih provjera papirnatih punomoći i manje dolazaka na šalter. To mjerimo u pilotu.</span></div>
-    <div><b>Je li to pravno valjano?</b><span>Danas ne u potpunosti. Zato pilot s ustanovom i pravna analiza, a ne prodaja odmah.</span></div>
-    <div><b>Što ako asistent pogriješi?</b><span>Može pogriješiti samo unutar ovlasti: jedan dokument, jednom, do roka. Sve drugo sustav odbija.</span></div>
+    <div><b>Zar obitelj ne može i bez punomoći?</b><span>Za izvode iz matične knjige može, zato to ne ciljamo. Za registraciju, mirovinu i pošiljke izvan kućanstva treba punomoć.</span></div>
+    <div><b>Kako zarađujete?</b><span>Po punomoći od građana, više za dijasporu, i po provjeri od banaka i ustanova. Pretplata od par KM godišnje ne drži.</span></div>
+    <div><b>Je li to pravno valjano?</b><span>U upravnom postupku FBiH da: punomoć ne mora biti ovjerena, e-potpis vrijedi. Za nekretnine, nasljedstvo i brak ne, tu ostaje notar.</span></div>
+    <div><b>Što ako zastupnik pogriješi?</b><span>Može samo unutar ovlasti: jedan posao, jednom, do roka. Sve drugo sustav odbija.</span></div>
     <div><b>Po čemu ste drukčiji od EU novčanika?</b><span>EU novčanik dokazuje tko si. Mi upravljamo time tko smije djelovati umjesto tebe. Možemo se nadograditi na njega.</span></div>
     <div><b>Privatnost i GDPR?</b><span>Ana dijeli samo ono što je za zahtjev nužno. Na lancu su samo otisci, nikad ime ni dokument.</span></div>
-    <div><b>Koji je prvi korak sutra?</b><span>Razgovor s jednom općinom i UNDP-om: koji dokument, postoji li testno okruženje.</span></div>
+    <div><b>Koji je prvi korak sutra?</b><span>Razgovor s Gradom Mostarom, MUP-om HNŽ i poštom: koji šalter prvi, i provjera njihove prakse s punomoćima.</span></div>
   </div>
   <div class="foot"><span>Svatko u timu zna ove odgovore</span><span>9</span></div>
 </section>
 
 <section class="slide">
   <p class="kick">Što tražimo</p>
-  <h2>Jednu općinu i jedan dokument</h2>
-  <p class="big">Punomoć omogućuje građanima da sigurno daju <em>ograničene ovlasti</em> asistentima i bližnjima, a ustanovama daje način da ih <em>provjere i opozovu</em>.</p>
+  <h2>Jedan šalter i jedan postupak</h2>
+  <p class="big">Punomoć omogućuje građanima da sigurno daju <em>ograničene ovlasti</em> bližnjima i asistentima, a ustanovama daje način da ih <em>provjere i opozovu</em>.</p>
   <div class="grid" style="margin-top:28px">
-    <div class="box"><span class="n">1</span><h3>Lokalna općina</h3><p>Izvod iz matične knjige, dijaspora, 3 mjeseca.</p></div>
-    <div class="box"><span class="n">2</span><h3>Više ustanova</h3><p>Porezna, konzulati, katastar, isti registar.</p></div>
+    <div class="box"><span class="n">1</span><h3>Mostar</h3><p>Registracija ili drugi upravni postupak, dijaspora, 3 mjeseca.</p></div>
+    <div class="box"><span class="n">2</span><h3>Više šaltera</h3><p>Pošta, PIO, općine u HNŽ, isti registar.</p></div>
     <div class="box"><span class="n">3</span><h3>Međunarodno</h3><p>Isti model za druge zemlje izvan EU s velikom dijasporom.</p></div>
   </div>
   <div class="foot"><span>Dekod · Punomoć</span><span>10</span></div>

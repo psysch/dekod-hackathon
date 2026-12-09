@@ -153,29 +153,24 @@ function view(m) {
 
 // ================= v2: dokumenti, ustanove, provjera zahtjeva =================
 const DOKUMENTI = {
-  // dijaspora → općina
-  rodni_list: 'Izvod iz matične knjige rođenih',
-  vjencani_list: 'Izvod iz matične knjige vjenčanih',
-  prebivaliste: 'Uvjerenje o prebivalištu',
-  nekretnine: 'Uvjerenje o posjedovanju nekretnina',
-  // mama → sin → ljekarna
-  lijek_tlak: 'Lijekovi na recept za tlak',
-  svi_lijekovi: 'Svi lijekovi na njezin recept',
-  nalazi: 'Laboratorijski nalazi',
+  // dijaspora → brat → šalter u upravnom postupku (ZUP FBiH: punomoć ne mora biti ovjerena)
+  registracija: 'Produženje registracije auta',
+  osobna_preuzimanje: 'Preuzimanje gotove osobne iskaznice',
+  pio_zahtjev: 'Predaja zahtjeva za mirovinu (PIO)',
+  prodaja_auta: 'Odjava i prodaja auta',
+  // baka → unuk → pošta (Pravilnik o poštanskim uslugama: ovjerena punomoć, smije je ovjeriti i pošta)
+  povratnica: 'Preporučena pošiljka s povratnicom',
+  paket: 'Paket koji čeka u pošti',
+  uputnica: 'Novčana uputnica preko 100 KM',
   // firma → AI agent → dobavljač
   materijal: 'Narudžba materijala do 500 KM',
   alat: 'Narudžba alata',
   placanje: 'Plaćanje računa s firminog računa',
-  // studentica → kolega → referada
-  potvrda_studij: 'Potvrda o statusu studenta',
-  prijepis: 'Prijepis ocjena',
-  ispis: 'Ispis s fakulteta',
 };
 const USTANOVE = {
-  maticni: 'Matični ured, općina (demo)', porezna: 'Porezna uprava (demo)',
-  ljekarna: 'Gradska ljekarna (demo)', dom_zdravlja: 'Dom zdravlja (demo)',
+  mup: 'Šalter za registraciju vozila (demo)', opcina: 'Općina, šalter upravnog postupka (demo)',
+  pio: 'PIO/MIO, šalter (demo)', posta: 'Pošta, šalter (demo)',
   dobavljac: 'Dobavljač građevinskog materijala (demo)', banka: 'Poslovna banka (demo)',
-  referada: 'Studentska služba (demo)',
 };
 const canonOvlast = (p) => JSON.stringify({ v: 2, gradjanin: p.gradjanin, gradjaninIme: p.gradjaninIme, agent: p.agent, agentKljuc: p.agentKljuc, dokument: p.dokument, ustanova: p.ustanova, svrha: p.svrha, maxPuta: p.maxPuta, vrijediDo: p.vrijediDo, nonce: p.nonce });
 const canonZahtjev = (z) => JSON.stringify({ ovlast: z.ovlast, dokument: z.dokument, ustanova: z.ustanova, svrha: z.svrha, nonce: z.nonce, ts: z.ts });
